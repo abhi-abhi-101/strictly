@@ -1,0 +1,47 @@
+{
+  "target": {
+    "repoDir": "../forks/swagger",
+    "githubRepo": "abhi-abhi-101/swagger",
+    "baseBranch": "main",
+    "buildTsconfig": "tsconfig.build.json",
+    "testCommand": "npm test"
+  },
+  "jobs": {
+    "shortcut": { "enabled": true },
+    "ratchet": { "enabled": true },
+    "sonar": { "enabled": true, "rules": [] },
+    "types": { "enabled": false }
+  },
+  "git": {
+    "authorName": "Strictly crew",
+    "authorEmail": "CHANGE_ME"
+  },
+  "ratchet": {
+    "flags": ["noImplicitAny", "strictNullChecks"]
+  },
+  "limits": {
+    "nightHours": 8,
+    "untouchedHours": 6,
+    "maxItemsPerNight": 40,
+    "maxAttemptsPerItem": 3,
+    "maxRepairRounds": 2,
+    "tirionTimeoutMin": 15,
+    "itemTimeboxMin": 30,
+    "gateTimeoutMin": 25,
+    "maxMergesPerNight": 25,
+    "maxModelRequestsPerNight": 400,
+    "paceSecondsBetweenItems": 60
+  },
+  "sonar": {
+    "host": "https://sonarcloud.io",
+    "organization": "CHANGE_ME",
+    "projectKeyTarget": "CHANGE_ME",
+    "projectKeyCrew": "CHANGE_ME"
+  },
+  "tiers": {
+    "maxPlainCastsForTierA": 3
+  },
+  "gate": {
+    "requiredChecks": ["build-test", "strictly-ratchet", "strictly-proof"]
+  }
+}
