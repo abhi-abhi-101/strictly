@@ -191,10 +191,13 @@ Receipts per head SHA (Omega cookbook, recipe 59):
 | Local Prover result | Crew | Not independent of the crew | Informational |
 | Reviewer notes (Tier B) | LLM | Yes, but weak | Advisory only |
 
-- `decidePromotion` promotes only with independent passing receipts. It rejects self-authored graders and LLM-only evidence, and returns "needs human" when evidence is missing.
+- `decidePromotion` takes ground-truth receipts made with `createGroundTruthReceipt`. Each receipt names its verifier: an id, an oracle kind, a trust tier, and whether it is independent of the producer (Tirion).
+  - The CI proof re-check is an `execution` verifier at `strong`, and the SonarQube gate a `static_analysis` verifier at `medium`; both are independent.
+  - The Reviewer is a `model_judge` at `weak`, not independent.
+  - A contract for subject kind `code` requires `medium` and allows only `execution` and `static_analysis`.
+- With both high receipts passing, the kernel promotes. A failed receipt rejects (`failed_receipt`), a model-only review rejects (`weak_only_verification`), and no receipts return "needs human" (`no_receipt`). The spike in `spikes/k2-omega.ts` checks all four cases.
 - Tier A needs both high receipts passed; Tier B always ends as "needs human".
-- Each decision is appended to a hash-chained ledger (`verifyChain` in `verify-run`). Omega 1.7.0 doesn't export `createPromotionLedger`, so the ledger uses another 1.7.0 API, for example `createMemoryEventLog` from `@future-agi/omega-memory`, whose log has `verifyChain`; the choice is recorded in `docs/omega-notes.md`. If none fits, the ledger is our own hash-chained JSONL, with the same tamper test.
-- If Omega's promotion API doesn't behave as described, the fallback is our own pure function with the same rules, tested against the same table.
+- Each decision is appended to the promotion ledger from `createPromotionLedger`: a hash-chained JSONL file in `state/` with its own `verifyChain`, which `verify-run` calls. It detects an edited entry but not a removed last entry, so the morning report records the ledger size and the hash of the last entry.
 
 ### 6.5 Three locks on merging
 1. GitHub branch protection on the fork's `main` requires `build-test`, `strictly-ratchet`, `strictly-proof` and the SonarQube check.
@@ -219,7 +222,9 @@ Receipts per head SHA (Omega cookbook, recipe 59):
   - resume with `runner.resume(workflow, {input}, {checkpoint})`;
   - expensive tool calls go through the SQLite tool journal (`runId = <night>:<item>:a<attempt>`, Omega cookbook, recipe 39).
 - The step that was in flight re-runs after a crash, so every step is idempotent.
-  - `fix` after a kill: if the ledger holds an intent row with a Tirion session ID, try `--resume <id>` with "you were interrupted; continue". Otherwise reset the worktree to the base SHA and start a fresh session.
+  - Omega enforces this: on resume, the item runner's journal refuses to run a started tool step again unless its tool is annotated `idempotent` or read-only ("its external effect is indeterminate"). Every tool step carries the annotation, and `fix` earns it by resetting the worktree first.
+  - A night epoch step that was running when the process died keeps its claim for ten minutes. The supervisor checks that the old process is gone (the lock file names a process that no longer exists) and passes that step in `takeOverStepIds`, so the night goes on at once.
+  - `fix` after a kill: reset the worktree to the base SHA and start a fresh Tirion session with the same brief. Resuming the interrupted session would give Tirion a history that no longer matches the files. The interrupted session ID stays in the ledger.
   - Either way, no finished step is repeated.
 
 ### 7.2 Side effects (no duplicates)
