@@ -14,7 +14,7 @@
   },
   "git": {
     "authorName": "Strictly crew",
-    "authorEmail": "CHANGE_ME"
+    "authorEmail": "178576050+abhi-abhi-101@users.noreply.github.com"
   },
   "ratchet": {
     "flags": ["noImplicitAny", "strictNullChecks"]
