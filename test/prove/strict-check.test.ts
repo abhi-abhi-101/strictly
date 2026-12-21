@@ -80,6 +80,24 @@ describe("strict check", { timeout: 60000 }, () => {
     expect(res.buildOk).toBe(true);
   });
 
+  it("counts a ratchet item's own flag at the base and records only that flag", () => {
+    writeProject(baseDir, { "src/a.ts": "export function f(x) { return x; }\n" });
+    writeProject(headDir, { "src/a.ts": "export function f(x: number) { return x; }\n" });
+    const res = strictCheck(ts, {
+      baseDir,
+      headDir,
+      tsconfig: "tsconfig.json",
+      job: "ratchet",
+      flag: "noImplicitAny",
+      target: "src/a.ts",
+      flags: ["noImplicitAny", "strictNullChecks"],
+      strictFilesHead: { noImplicitAny: ["src/a.ts"], strictNullChecks: [] },
+    });
+    expect(Object.keys(res.flags)).toEqual(["noImplicitAny"]);
+    expect(res.flags.noImplicitAny.base["src/a.ts"]).toBe(1);
+    expect(res.flags.noImplicitAny.head["src/a.ts"] ?? 0).toBe(0);
+  });
+
   it("ratchet fail", () => {
     writeProject(baseDir, { "src/a.ts": "export function f(x) { return x; }\n" });
     writeProject(headDir, { "src/a.ts": "export function f(x) { return x; }\n" });
