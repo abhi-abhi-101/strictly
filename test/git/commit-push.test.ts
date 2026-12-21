@@ -38,7 +38,7 @@ describe("commits and pushes", { timeout: 30000 }, () => {
     fs.rmSync(tmp, { recursive: true, force: true });
   });
 
-  it("stageAndWriteTree and changedPaths", async () => {
+  it("stages the worktree without the Tirion folder and lists the changed paths, renames included", async () => {
     fs.writeFileSync(path.join(wt, "a.ts"), "export const a: number = 1;\n");
     fs.mkdirSync(path.join(wt, "lib"), { recursive: true });
     fs.writeFileSync(path.join(wt, "lib/b.ts"), "export const b = 2;\n");
@@ -56,7 +56,7 @@ describe("commits and pushes", { timeout: 30000 }, () => {
     expect(paths2).toEqual(["a.ts", "c.ts", "lib/b.ts"]);
   });
 
-  it("commitTree and treeOf", async () => {
+  it("writes the same commit again for the same input and refuses an empty message", async () => {
     const tree = await stageAndWriteTree(wt);
     const commit = await commitTree(wt, tree, sha, "Fix types in a.ts\n\nTirion-Session: sess_test\n", author, date);
     const show = await git(clone, ["cat-file", "-p", commit]);
@@ -71,7 +71,7 @@ describe("commits and pushes", { timeout: 30000 }, () => {
     expect(await treeOf(clone, commit)).toBe(tree);
   });
 
-  it("pushBranch", async () => {
+  it("pushes new and fast-forward commits, refuses a diverged branch and reports a failed push", async () => {
     const tree = await stageAndWriteTree(wt);
     const commit = await commitTree(wt, tree, sha, "msg", author, date);
     const branch = "strictly/2026-12-21/shortcut/a-ts";
@@ -97,7 +97,7 @@ describe("commits and pushes", { timeout: 30000 }, () => {
     expect(await remoteBranchSha(wt, "origin", "strictly/none")).toBeUndefined();
   });
 
-  it("invalid inputs", async () => {
+  it("refuses unsafe branch names, remotes that look like options and short commit names", async () => {
     await expect(pushBranch(wt, "origin", "-x", sha)).rejects.toThrow();
     await expect(pushBranch(wt, "origin", "a..b", sha)).rejects.toThrow();
     await expect(pushBranch(wt, "origin", "a/", sha)).rejects.toThrow();

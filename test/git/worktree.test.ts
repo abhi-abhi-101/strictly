@@ -28,7 +28,7 @@ describe("worktree", { timeout: 30000 }, () => {
     fs.rmSync(tmp, { recursive: true, force: true });
   });
 
-  it("ensureClone", async () => {
+  it("clones once, reuses the clone and refuses one with another remote", async () => {
     const clone = path.join(tmp, "clone");
     await ensureClone(clone, remote);
     expect(fs.existsSync(path.join(clone, ".git"))).toBe(true);
@@ -36,7 +36,7 @@ describe("worktree", { timeout: 30000 }, () => {
     await expect(ensureClone(clone, "file:///other")).rejects.toThrow();
   });
 
-  it("fetchBase", async () => {
+  it("fetches the newest base commit and refuses a branch that looks like an option", async () => {
     const clone = path.join(tmp, "clone");
     await ensureClone(clone, remote);
     const sha = await git(seed, ["rev-parse", "HEAD"]);
@@ -52,7 +52,7 @@ describe("worktree", { timeout: 30000 }, () => {
     await expect(fetchBase(clone, "--upload-pack=x")).rejects.toThrow();
   });
 
-  it("addWorktree", async () => {
+  it("adds a worktree at the base, writes the excludes once and reuses a half-made folder", async () => {
     const clone = path.join(tmp, "clone");
     await ensureClone(clone, remote);
     const sha = await git(seed, ["rev-parse", "HEAD"]);
@@ -85,7 +85,7 @@ describe("worktree", { timeout: 30000 }, () => {
     expect(await git(clone, ["status", "--porcelain"])).toBe("");
   });
 
-  it("resetWorktree", async () => {
+  it("resets a worktree to its base, keeps ignored files and refuses folders that are not worktrees", async () => {
     const clone = path.join(tmp, "clone");
     await ensureClone(clone, remote);
     const sha = await git(seed, ["rev-parse", "HEAD"]);
@@ -110,7 +110,7 @@ describe("worktree", { timeout: 30000 }, () => {
     expect(fs.readFileSync(path.join(clone, "a.ts"), "utf-8")).toBe("export const a = 1;\n");
   });
 
-  it("removeWorktree", async () => {
+  it("removes the worktree folder and its git entry", async () => {
     const clone = path.join(tmp, "clone");
     await ensureClone(clone, remote);
     const sha = await git(seed, ["rev-parse", "HEAD"]);
@@ -121,7 +121,7 @@ describe("worktree", { timeout: 30000 }, () => {
     expect(list).not.toContain("item1");
   });
 
-  it("branchName", () => {
+  it("builds safe, short and stable branch names from the night and the item", () => {
     expect(branchName("2026-12-21", { job: "ratchet", flag: "noImplicitAny", path: "lib/services/swagger-explorer.ts" }))
       .toBe("strictly/2026-12-21/ratchet-noImplicitAny/lib-services-swagger-explorer-ts");
     expect(() => branchName("21-12-2026", { job: "x", path: "y" })).toThrow();
@@ -140,7 +140,7 @@ describe("worktree", { timeout: 30000 }, () => {
     expect(emptyName).toMatch(/^[A-Za-z0-9_/-]+$/);
   });
 
-  it("assertSha", () => {
+  it("accepts only full lowercase commit hashes", () => {
     const valid = "a".repeat(40);
     expect(() => assertSha(valid)).not.toThrow();
     expect(() => assertSha("--help")).toThrow();
