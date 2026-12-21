@@ -116,11 +116,11 @@ export function strictCheck(tsm: TsModule, input: StrictCheckInput): StrictCheck
 
   for (const F of orderedFlags) {
     const head = projectDiagnostics(tsm, input.headDir, input.tsconfig, { [F]: true });
-    let base: FileCounts = {};
-    if (input.job !== "ratchet") {
-      base = projectDiagnostics(tsm, input.baseDir, input.tsconfig, { [F]: true }).counts;
+    const counted = input.job !== "ratchet" || F === input.flag;
+    const base: FileCounts = counted ? projectDiagnostics(tsm, input.baseDir, input.tsconfig, { [F]: true }).counts : {};
+    if (counted) {
+      result.flags[F] = { base, head: head.counts };
     }
-    result.flags[F] = { base, head: head.counts };
 
     for (const L of input.strictFilesHead[F] ?? []) {
       const n = head.counts[L] ?? 0;
