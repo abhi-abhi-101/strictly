@@ -44,9 +44,9 @@
   },
   "sonar": {
     "host": "https://sonarcloud.io",
-    "organization": "CHANGE_ME",
-    "projectKeyTarget": "CHANGE_ME",
-    "projectKeyCrew": "CHANGE_ME"
+    "organization": "agentic-coders",
+    "projectKeyTarget": "agentic-coders_swagger",
+    "projectKeyCrew": "agentic-coders_strictly"
   },
   "tiers": {
     "maxPlainCastsForTierA": 3
