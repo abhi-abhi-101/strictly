@@ -27,7 +27,7 @@ This is the checklist for the person who starts a night. After the start there i
 
 3. Check that Issues are switched on in the target repository (Settings, General, Features). A fork has them off by default, and the crew posts the morning report there and opens an issue for every change it could not make safely.
 
-4. Check Tirion: `tirion --version` must work, and the file named by `tirion.authFrom` in the config (by default `~/.config/strictly/tirion-auth.toml`) must hold the key block of your Tirion settings. The crew copies only that block into each item's settings file and never prints it.
+4. Check Tirion: `tirion --version` must work, and the file named by `tirion.authFrom` in the config (by default `~/.config/strictly/tirion-auth.toml`) must hold the key block of your Tirion settings. The crew copies only that block into each item's settings file and never prints it. The night and the plug test both start the command in `tirion.command`, which is `tirion` found through PATH unless you give a full path; give one if anyone else can write to a folder on your PATH.
 
 5. Check `strictly.config.json`: the target folder and GitHub name, the build tsconfig, the flags, and the limits. `limits.maxModelRequestsPerNight` must be above 0, or the night refuses to start. Set `report.agent` to `true` if the Reporter agent should write the report's paragraph.
 
