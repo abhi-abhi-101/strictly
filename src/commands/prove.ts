@@ -20,7 +20,9 @@ function isFlag(v: string): v is StrictFlag {
   return v === "noImplicitAny" || v === "strictNullChecks";
 }
 
-export async function proveCommand(args: string[], io: Io, deps: ProveDeps = { loadTypeScript }): Promise<number> {
+const DEFAULT_DEPS: ProveDeps = { loadTypeScript };
+
+export async function proveCommand(args: string[], io: Io, deps: ProveDeps = DEFAULT_DEPS): Promise<number> {
   let parsed;
   try {
     parsed = parseArgs({

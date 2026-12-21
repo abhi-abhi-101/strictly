@@ -10,7 +10,9 @@ export type RatchetDeps = { loadTypeScript: (dir: string) => { ts: TsModule } };
 
 const USAGE = "Usage: strictly ratchet-check [--repo-dir <dir>] [--tsconfig <file>]";
 
-export async function ratchetCheckCommand(args: string[], io: Io, deps: RatchetDeps = { loadTypeScript }): Promise<number> {
+const DEFAULT_DEPS: RatchetDeps = { loadTypeScript };
+
+export async function ratchetCheckCommand(args: string[], io: Io, deps: RatchetDeps = DEFAULT_DEPS): Promise<number> {
   let parsed;
   try {
     parsed = parseArgs({
