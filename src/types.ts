@@ -11,8 +11,3 @@ export type ItemStatus = "merged" | "needs_human" | "issue" | "skipped" | "error
 export type ItemOutcome = { id: string; status: ItemStatus; tier: Tier; prNumber?: number; rounds: number; durationMs: number };
 export type Brief = { itemId: string; job: Job; path: string; text: string; round: number };
 export type EffectState = "new" | "intent" | "done";
-
-export interface NightFacts {
-  night: string;
-  // The report step adds fields here.
-}
