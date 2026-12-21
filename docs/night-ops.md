@@ -47,7 +47,7 @@ In a terminal that will stay open (tmux is a good idea):
 npm run night
 ```
 
-The supervisor starts the shift and starts it again if it crashes, up to five times, with longer pauses each time. From here on, leave it alone: a keypress, a restart or a config edit ends the untouched stretch.
+The supervisor starts the shift and starts it again if it crashes, up to five times, with longer pauses each time. From here on, leave it alone: a keypress, a restart or a config edit ends the untouched stretch. Node prints an ExperimentalWarning for its built-in SQLite module each time the shift starts; that is expected.
 
 ## Watch
 
