@@ -36,7 +36,7 @@ describe("Ledger", () => {
     expect(db.prepare("PRAGMA journal_mode").get()).toEqual({ journal_mode: "wal" });
   });
 
-  it("handles the effect journal", () => {
+  it("records an effect as intent, then as done with its result", () => {
     const l = current();
     expect(l.beginEffect("n1:item:push", "push")).toEqual({ state: "new" });
     expect(l.beginEffect("n1:item:push", "push")).toEqual({ state: "intent" });
@@ -46,7 +46,7 @@ describe("Ledger", () => {
     expect(() => l.completeEffect("missing", 1)).toThrow("Effect missing not found");
   });
 
-  it("handles items", () => {
+  it("updates the status of an item and keeps it when the item is saved again", () => {
     const l = current();
     l.upsertItem({ night: "2025-01-01", id: "item1", job: "ratchet", flag: null, path: "src/a.ts" });
     l.setItemStatus("2025-01-01", "item1", "merged", { tier: "A", prNumber: 7 });

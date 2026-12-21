@@ -4,56 +4,56 @@ import os from "node:os";
 import fs from "node:fs";
 
 describe("exec", () => {
-  it("runs success", async () => {
+  it("returns the exit code and output of a command that succeeds", async () => {
     const res = await run(process.execPath, ["-e", "process.stdout.write('hi')"]);
     expect(res).toMatchObject({ ok: true, code: 0, stdout: "hi" });
   });
 
-  it("runs error code", async () => {
+  it("marks a non-zero exit as failed and keeps the code", async () => {
     const res = await run(process.execPath, ["-e", "process.exit(3)"]);
     expect(res).toMatchObject({ ok: false, code: 3 });
   });
 
-  it("runs stderr", async () => {
+  it("captures what the command writes to stderr", async () => {
     const res = await run(process.execPath, ["-e", "process.stderr.write('err')"]);
     expect(res).toMatchObject({ stderr: "err" });
   });
 
-  it("handles input", async () => {
+  it("passes input to the command on stdin", async () => {
     const res = await run(process.execPath, ["-e", "process.stdin.pipe(process.stdout)"], { input: "abc" });
     expect(res.stdout).toBe("abc");
   });
 
-  it("handles large input", async () => {
+  it("survives a command that exits before reading a large input", async () => {
     const res = await run(process.execPath, ["-e", "process.exit(0)"], { input: "x".repeat(1024 * 1024) });
     expect(res.ok).toBe(true);
   });
 
-  it("handles timeout", async () => {
+  it("stops a command that runs past its timeout", async () => {
     const res = await run(process.execPath, ["-e", "setTimeout(() => {}, 10000)"], { timeoutMs: 200 });
     expect(res.timedOut).toBe(true);
     expect(res.ok).toBe(false);
   });
 
-  it("handles maxBuffer", async () => {
+  it("cuts the output at maxBuffer", async () => {
     const res = await run(process.execPath, ["-e", "process.stdout.write('x'.repeat(100))"], { maxBuffer: 10 });
     expect(res.stdout.length).toBe(10);
   });
 
-  it("handles cwd", async () => {
+  it("runs the command in the given folder", async () => {
     const tmp = os.tmpdir();
     const res = await run(process.execPath, ["-e", "process.stdout.write(process.cwd())"], { cwd: tmp });
     expect(res.stdout).toBe(fs.realpathSync(tmp));
   });
 
-  it("handles missing command", async () => {
+  it("reports a command that does not exist as failed, with no exit code", async () => {
     const res = await run("strictly-no-such-command-xyz", []);
     expect(res.ok).toBe(false);
     expect(res.code).toBeNull();
     expect(res.stderr.length).toBeGreaterThan(0);
   });
 
-  it("scrubbedEnv", () => {
+  it("builds a small environment from PATH, HOME, fixed values and the given variables", () => {
     process.env.STRICTLY_TEST_ONLY = "1";
     const env = scrubbedEnv({ FOO: "bar", SKIP: undefined });
     delete process.env.STRICTLY_TEST_ONLY;
@@ -63,7 +63,7 @@ describe("exec", () => {
     expect(env).not.toHaveProperty("STRICTLY_TEST_ONLY");
   });
 
-  it("uses env", async () => {
+  it("passes the given environment to the command", async () => {
     const env = scrubbedEnv({ FOO: "bar" });
     const res = await run(process.execPath, ["-e", "process.stdout.write(process.env.FOO ?? '')"], { env });
     expect(res.stdout).toBe("bar");

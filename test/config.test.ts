@@ -71,7 +71,7 @@ describe("config", () => {
     expect(() => loadConfig({ path: p })).toThrow(/target.githubRepo/);
   });
 
-  it("handles parse error", () => {
+  it("names the file when the config is not valid JSON", () => {
     tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "strictly-config-"));
     const p = path.join(tmpDir, "bad.json");
     fs.writeFileSync(p, "{ not json");
@@ -83,11 +83,11 @@ describe("config", () => {
     expect(config).toBeDefined();
   });
 
-  it("secretValues", () => {
+  it("lists only the secrets that are set", () => {
     expect(secretValues({ GITHUB_TOKEN: "x".repeat(12), SONAR_TOKEN: "", OTHER: "y" })).toEqual(["x".repeat(12)]);
   });
 
-  it("requireNightLimits", () => {
+  it("refuses a real night without a model request cap", () => {
     const config = {
       target: { repoDir: "a", githubRepo: "o/r" },
       git: { authorEmail: "a@b.c" },
