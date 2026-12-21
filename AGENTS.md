@@ -75,13 +75,18 @@ Write code, comments, docs and commit messages the way a careful maintainer woul
 - Comment only where the reason isn't obvious from the code. No comments that narrate each step.
 - No emoji, banner comments or decorative headings.
 - Plain ASCII punctuation in code, logs and docs: `->`, `>=` and `...`, not arrows, special symbols or typographic dashes.
-- No dates, "last updated" lines or tool stamps in code and docs. Run logs, ledger rows and `docs/tirion-log.md` keep their timestamps, and the crew's commits keep the `Tirion-Session:` trailer: those are data.
+- No dates, "last updated" lines or tool stamps in code and docs. Run logs and ledger rows keep their timestamps, and the crew's commits keep the `Tirion-Session:` trailer: those are data.
 - Commit messages: a short imperative subject line, and a body only when it adds something.
 - Keep docs plain: short sentences, short lists, little bold.
 
 ## Definition of done (every session)
-1. `npm run build`, `npm test` and `npm run lint` pass. Coverage stays at 80% or more.
-2. No secrets in the diff. New steps have log lines.
-3. The PR is opened, and the SonarQube check on the PR passes. Any SonarQube issue on the PR is fixed in this session.
-4. Append to `docs/tirion-log.md`: date, prompt ID, Tirion session ID, PR number, what was built, problems hit.
-5. If you notice anything about Tirion or Omega worth reporting (bugs, missing docs, gotchas), append it to `docs/tool-feedback.md`.
+In the session:
+1. The code is complete and working, with tests. No placeholders, no empty bodies.
+2. `npm run build`, `npm test` and `npm run lint` pass, and coverage stays at 80% or more. In a headless turn the operator runs them after the turn and sends any failure back to the same session.
+3. No secrets in the diff. New steps have log lines.
+4. Only the files the task names change. If you notice anything about Tirion or Omega worth reporting (bugs, missing docs, gotchas), say it in your final reply.
+
+After the session, done by the operator, who is the only one who sees the session ID and the PR number:
+5. The commit carries a `Tirion-Session:` trailer, the PR is opened, and the SonarQube check on it passes. Any SonarQube issue on the PR goes back to the same session.
+6. The session's row goes into `docs/tirion-log.md`: the part, the sessions, the PR, what was built and the problems hit.
+7. Tool feedback goes into `docs/tool-feedback.md`.
