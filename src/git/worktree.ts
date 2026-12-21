@@ -184,3 +184,102 @@ export async function removeWorktree(repoDir: string, name: string): Promise<voi
   }
   await git(repoDir, ["worktree", "prune"]);
 }
+
+export type PushResult = { ok: true } | { ok: false; reason: "branch-diverged" | "push-failed"; detail: string };
+
+export async function stageAndWriteTree(wtPath: string): Promise<string> {
+  await assertWorktreeRoot(wtPath);
+  await git(wtPath, ["add", "-A"]);
+  const tree = await git(wtPath, ["write-tree"]);
+  assertSha(tree);
+  return tree;
+}
+
+export async function changedPaths(wtPath: string, baseSha: string, tree: string): Promise<string[]> {
+  assertSha(baseSha);
+  assertSha(tree);
+  const out = await git(wtPath, ["diff-tree", "-r", "--no-renames", "--name-only", "-z", baseSha, tree]);
+  return out.split("\0").filter((s) => s.length > 0).sort();
+}
+
+export async function commitTree(
+  wtPath: string,
+  tree: string,
+  parentSha: string,
+  message: string,
+  author: { name: string; email: string },
+  date?: string
+): Promise<string> {
+  assertSha(tree);
+  assertSha(parentSha);
+  if (message.trim() === "") throw new Error("empty commit message");
+
+  const env: Record<string, string> = {
+    GIT_AUTHOR_NAME: author.name,
+    GIT_COMMITTER_NAME: author.name,
+    GIT_AUTHOR_EMAIL: author.email,
+    GIT_COMMITTER_EMAIL: author.email,
+  };
+  if (date) {
+    env.GIT_AUTHOR_DATE = date;
+    env.GIT_COMMITTER_DATE = date;
+  }
+
+  const commitSha = await git(wtPath, ["commit-tree", tree, "-p", parentSha, "-F", "-"], { input: message, env });
+  assertSha(commitSha);
+  return commitSha;
+}
+
+export async function treeOf(repoDir: string, sha: string): Promise<string> {
+  assertSha(sha);
+  const tree = await git(repoDir, ["rev-parse", "--verify", sha + "^{tree}"]);
+  assertSha(tree);
+  return tree;
+}
+
+export function assertBranch(branch: string): void {
+  if (!/^[A-Za-z0-9._/-]+$/.test(branch) || branch.startsWith("-") || branch.startsWith("/") || branch.endsWith("/") || branch.endsWith(".lock") || branch.includes("..") || branch.includes("//")) {
+    throw new Error("invalid branch name: " + branch);
+  }
+}
+
+export function assertRemote(remote: string): void {
+  if (!/^[A-Za-z0-9._-]+$/.test(remote) || remote.startsWith("-")) {
+    throw new Error("invalid remote name: " + remote);
+  }
+}
+
+export async function remoteBranchSha(wtPath: string, remote: string, branch: string): Promise<string | undefined> {
+  assertRemote(remote);
+  assertBranch(branch);
+  try {
+    const out = await git(wtPath, ["ls-remote", remote, "refs/heads/" + branch]);
+    for (const line of out.split("\n")) {
+      const [sha, ref] = line.split("\t");
+      if (ref === "refs/heads/" + branch) return sha;
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
+export async function pushBranch(wtPath: string, remote: string, branch: string, sha: string): Promise<PushResult> {
+  assertSha(sha);
+  assertRemote(remote);
+  assertBranch(branch);
+
+  try {
+    await git(wtPath, ["push", remote, sha + ":refs/heads/" + branch]);
+    return { ok: true };
+  } catch (e) {
+    if (e instanceof GitError) {
+      const current = await remoteBranchSha(wtPath, remote, branch);
+
+      if (current === sha) return { ok: true };
+      if (current) return { ok: false, reason: "branch-diverged", detail: "remote branch is at " + current };
+      return { ok: false, reason: "push-failed", detail: e.message };
+    }
+    throw e;
+  }
+}
