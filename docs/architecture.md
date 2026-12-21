@@ -3,8 +3,8 @@
 This is the design the crew was built from. Where the build differs, the code wins:
 
 - The Reviewer agent and the dashboard were not built. A tier B change goes to a person with the evidence card in its pull request, and the morning report and the run log take the place of the dashboard.
-- The Planner orders the queue by fixed rules. The check for an agent's proposed order is there, but no agent is wired to it. Its history of earlier nights comes from the ledger: an item that failed on two earlier nights is set aside, and a file whose crew pull request is still open is left out of the survey. No lessons are carried from one night to the next.
-- The Reporter agent is a Tirion turn with no tools, not an Omega agent step. Its paragraph must pass the number check, and the fixed template is the fallback.
+- The Planner orders the queue by fixed rules. The check for an agent's proposed order is there, but no agent is wired to it. Its history of earlier nights comes from the ledger: an item that failed on two earlier nights is set aside, and a file whose crew pull request from an earlier night still waits for a person is left out of the survey. No lessons are carried from one night to the next.
+- The Reporter agent is a Tirion turn that may read files but not change any, started through Omega's subagent runner in the night's last step, instead of an Omega agent step. Its paragraph must pass the number check, and the fixed template is the fallback.
 - A night has one pass over its queue; there is no second pass.
 - The state lives in several SQLite files under `state/` (items, ledger, night journal) instead of one database.
 - `verify-run` checks the run log: the hash chain, the order, the times and the untouched span. The promotion ledger's chain is checked when the morning report is written, and the provenance check runs before every merge.
