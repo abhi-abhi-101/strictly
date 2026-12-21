@@ -1,15 +1,17 @@
 #!/usr/bin/env node
-import { parseArgs } from 'node:util';
 import process from 'node:process';
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { version } from './version.js';
+import type { Io } from './commands/io.js';
+import { verifyRunCommand } from './commands/verify-run.js';
 
-const usage = `Usage: strictly [command]
+const usage = `Usage: strictly <command>
 
 Commands:
-  --version  Show version
-  help       Show this help
+  version
+  help
+  verify-run <run-dir>
 `;
 
 export function isMain(metaUrl: string, argv1: string): boolean {
@@ -20,30 +22,40 @@ export function isMain(metaUrl: string, argv1: string): boolean {
   }
 }
 
-export function run(args: string[], stdout: NodeJS.WritableStream, stderr: NodeJS.WritableStream): number {
-  const { values, positionals } = parseArgs({
-    args,
-    options: {
-      version: { type: 'boolean' }
-    },
-    allowPositionals: true
-  });
+const commands: Record<string, (args: string[], io: Io) => number | Promise<number>> = {
+  "verify-run": verifyRunCommand,
+};
 
-  if (values.version) {
+export async function run(args: string[], stdout: NodeJS.WritableStream, stderr: NodeJS.WritableStream): Promise<number> {
+  const io = { stdout, stderr };
+  const cmd = args[0];
+
+  if (cmd === "--version" || cmd === "version") {
     stdout.write(`${version}\n`);
     return 0;
   }
 
-  const command = positionals[0];
-  if (!command || command === 'help') {
+  if (cmd === "help" || !cmd) {
     stdout.write(usage);
     return 0;
   }
 
-  stderr.write(`Unknown command: ${command}\n`);
+  if (Object.hasOwn(commands, cmd)) {
+    return await commands[cmd](args.slice(1), io);
+  }
+
+  stderr.write(`Unknown command: ${cmd}\n${usage}`);
   return 2;
 }
 
 if (isMain(import.meta.url, process.argv[1])) {
-  process.exit(run(process.argv.slice(2), process.stdout, process.stderr));
+  run(process.argv.slice(2), process.stdout, process.stderr).then(
+    (code) => {
+      process.exitCode = code;
+    },
+    (e: unknown) => {
+      process.stderr.write(`strictly: ${e instanceof Error ? e.message : String(e)}\n`);
+      process.exitCode = 1;
+    },
+  );
 }

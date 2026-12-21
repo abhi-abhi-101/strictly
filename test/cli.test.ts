@@ -39,25 +39,33 @@ describe('CLI', () => {
     });
   });
 
-  it('should return version', () => {
+  it('should return version', async () => {
     let output = '';
     const stdout = { write: (s: string) => { output += s; return true; } } as NodeJS.WritableStream;
-    expect(run(['--version'], stdout, {} as NodeJS.WritableStream)).toBe(0);
+    expect(await run(['--version'], stdout, {} as NodeJS.WritableStream)).toBe(0);
     expect(output).toBe(`${version}\n`);
     expect(version).toBe(pkg.version);
   });
 
-  it('should show help', () => {
+  it('should show help', async () => {
     let output = '';
     const stdout = { write: (s: string) => { output += s; return true; } } as NodeJS.WritableStream;
-    expect(run(['help'], stdout, {} as NodeJS.WritableStream)).toBe(0);
+    expect(await run(['help'], stdout, {} as NodeJS.WritableStream)).toBe(0);
     expect(output).toContain('Usage:');
   });
 
-  it('should handle unknown command', () => {
+  it('should handle unknown command', async () => {
     let error = '';
     const stderr = { write: (s: string) => { error += s; return true; } } as NodeJS.WritableStream;
-    expect(run(['foo'], {} as NodeJS.WritableStream, stderr)).toBe(2);
+    expect(await run(['foo'], {} as NodeJS.WritableStream, stderr)).toBe(2);
+    expect(error).toContain('Unknown command');
+  });
+
+  it('does not treat object prototype names as commands', async () => {
+    let error = '';
+    const stderr = { write: (s: string) => { error += s; return true; } } as NodeJS.WritableStream;
+    expect(await run(['toString'], {} as NodeJS.WritableStream, stderr)).toBe(2);
+    expect(await run(['constructor'], {} as NodeJS.WritableStream, stderr)).toBe(2);
     expect(error).toContain('Unknown command');
   });
 });
