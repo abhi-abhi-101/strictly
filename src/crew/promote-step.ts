@@ -31,7 +31,7 @@ export function locksOf(gate: GateOutput, proofCheck: string): Locks {
       ? undefined
       : {
           passed: ci.conclusion === "success" && gate.tier === "A",
-          detail: proofCheck + " " + ci.conclusion
+          detail: proofCheck + " " + ci.conclusion + ", tier " + gate.tier
         };
   const sonarGate =
     gate.sonar === undefined

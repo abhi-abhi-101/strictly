@@ -96,6 +96,9 @@ function walk(value: unknown, result: Set<string>): void {
 export function allowedNumbers(facts: NightFacts): Set<string> {
   const result = new Set<string>();
   walk(facts, result);
+  for (const n of [facts.items.length, facts.setAside.length, facts.counts.skipped + facts.counts.errors]) {
+    result.add(String(n));
+  }
   return result;
 }
 
@@ -104,11 +107,19 @@ export function numbersIn(text: string): string[] {
   return matches ? matches.map((m) => String(Number(m))) : [];
 }
 
+const UNITS = "zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve";
+const TEENS = "thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen";
+const TENS = "twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|dozen|twice";
+const NUMBER_WORDS = new RegExp("\\b(?:" + UNITS + "|" + TEENS + "|" + TENS + ")(?:-[a-z]+)?\\b", "gi");
+
+export function numberWords(text: string): string[] {
+  return text.match(NUMBER_WORDS) ?? [];
+}
+
 export function validateNumbers(text: string, facts: NightFacts): string[] {
   const allowed = allowedNumbers(facts);
-  const found = numbersIn(text);
-  const invalid = new Set<string>();
-  for (const n of found) {
+  const invalid = new Set<string>(numberWords(text));
+  for (const n of numbersIn(text)) {
     if (!allowed.has(n)) {
       invalid.add(n);
     }

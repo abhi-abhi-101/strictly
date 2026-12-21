@@ -83,6 +83,27 @@ describe("reporter", { timeout: 60000 }, () => {
     expect(result.problem).toContain("numbers that are not in the facts: 41");
   });
 
+  it("asks once more when a number is written in words", async () => {
+    const turns = [
+      { scenario: "ok", reply: "Forty-nine items were set aside." },
+      { scenario: "ok", reply: "2 fixes merged on their own." },
+    ];
+    const result = await writeNarrative(facts(), setup(tmpDir, turns));
+    expect(result.narrative).toEqual({ text: "2 fixes merged on their own.", source: "reporter" });
+    expect(result.attempts).toBe(2);
+  });
+
+  it("falls back to the template when a forbidden word stays in", async () => {
+    const turns = [
+      { scenario: "ok", reply: "2 fixes merged successfully." },
+      { scenario: "ok", reply: "2 fixes were successfully merged." },
+    ];
+    const result = await writeNarrative(facts(), setup(tmpDir, turns));
+    expect(result.narrative.source).toBe("template");
+    expect(result.attempts).toBe(2);
+    expect(result.problem).toBe("words the rules forbid: successfully");
+  });
+
   it("falls back to the template when Tirion cannot run", async () => {
     const turns = [{ scenario: "ratelimit" }];
     const result = await writeNarrative(facts(), setup(tmpDir, turns));
@@ -112,10 +133,21 @@ describe("reporter", { timeout: 60000 }, () => {
     const task = reporterTask(facts(), []);
     expect(task).toContain("Use only numbers that appear in the facts below");
     expect(task).toContain("an engineer's status note");
-    expect(task).toContain(JSON.stringify(facts(), null, 2));
+    expect(task).toContain("Never use these words: successfully, steady, committed, efforts.");
+    expect(task).toContain(JSON.stringify({ ...facts(), setAside: 0 }, null, 2));
     expect(task).not.toContain("Your last paragraph");
-    const taskRetry = reporterTask(facts(), ["40", "7"]);
-    expect(taskRetry).toContain("Your last paragraph used numbers that are not in the facts: 40, 7. Write it again without them.");
+    const taskRetry = reporterTask(facts(), ["40", "seven"], ["successfully"]);
+    expect(taskRetry).toContain(
+      "Your last paragraph used numbers that are not in the facts or are written in words: 40, seven. " +
+        "Write it again with digits from the facts only."
+    );
+    expect(taskRetry).toContain("Your last paragraph used words the rules forbid: successfully. Write it again without them.");
+  });
+
+  it("shows the agent how many items were set aside instead of the whole list", () => {
+    const task = reporterTask({ ...facts(), setAside: [{ id: "x", reason: "over the night's cap of 2 items" }] }, []);
+    expect(task).toContain("\"setAside\": 1");
+    expect(task).not.toContain("over the night's cap");
   });
 
   it("cleans the reply into one paragraph", () => {

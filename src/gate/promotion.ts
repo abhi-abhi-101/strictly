@@ -82,7 +82,7 @@ export function chooseAction(input: ActionInput): Action {
   if (input.tier === "B") {
     reasons.push("tier B needs review");
   }
-  if (input.verdict.decision !== "promote") {
+  if (input.tier === "A" && input.verdict.decision !== "promote") {
     reasons.push("the promotion kernel said " + input.verdict.decision + (input.verdict.reasonCodes.length > 0 ? " (" + input.verdict.reasonCodes.join(", ") + ")" : ""));
   }
   if (!input.provenanceOk) {

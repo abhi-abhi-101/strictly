@@ -61,6 +61,14 @@ describe("promotion", () => {
     expect(chooseAction({ tier: "B", verdict: promoted, provenanceOk: true, mergesSoFar: 0, maxMerges: 20 })).toEqual({ action: "needs-human", reasons: ["tier B needs review"] });
   });
 
+  it("leaves the kernel's verdict out of a tier B hand-over", () => {
+    const rejected = { decision: "reject", reasonCodes: ["failed_receipt"] };
+    expect(chooseAction({ tier: "B", verdict: rejected, provenanceOk: true, mergesSoFar: 0, maxMerges: 20 })).toEqual({
+      action: "needs-human",
+      reasons: ["tier B needs review"],
+    });
+  });
+
   it("hands a change to a person when the head is not the tree Tirion left", () => {
     expect(chooseAction({ tier: "A", verdict: promoted, provenanceOk: false, mergesSoFar: 0, maxMerges: 20 })).toEqual({ action: "needs-human", reasons: ["the head is not the tree Tirion left"] });
   });

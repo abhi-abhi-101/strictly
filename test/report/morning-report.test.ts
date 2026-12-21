@@ -211,4 +211,20 @@ describe("morning report", () => {
     expect(validateNumbers("The night of the 5th.", facts())).toEqual([]);
     expect(numbersIn("05 and 1.50")).toEqual(["5", "1.5"]);
   });
+
+  it("catches numbers written in words", () => {
+    expect(validateNumbers("Forty-nine items were set aside and two merged.", facts())).toEqual(["Forty-nine", "two"]);
+  });
+
+  it("leaves words that only contain a number word alone", () => {
+    expect(validateNumbers("Someone often found none of them.", facts())).toEqual([]);
+  });
+
+  it("accepts the counts that the report's own table shows", () => {
+    const f = facts();
+    f.setAside = Array.from({ length: 124 }, () => ({ id: "s", reason: "another item already works on src/x.ts tonight" }));
+    f.counts.skipped = 30;
+    f.counts.errors = 7;
+    expect(validateNumbers("124 items were set aside, the queue held 4 and 37 stopped early.", f)).toEqual([]);
+  });
 });

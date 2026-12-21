@@ -117,7 +117,7 @@ describe("promote step", () => {
         itemId: item.id,
         headSha: head,
         locks: {
-          ciProof: { passed: true, detail: "strictly-proof success" },
+          ciProof: { passed: true, detail: "strictly-proof success, tier A" },
           sonarGate: { passed: true, detail: "quality gate OK" },
         },
       },
@@ -226,15 +226,12 @@ describe("promote step", () => {
     await promoteStep(ctx, deps, item.id);
     expect(decided[0].locks.ciProof).toEqual({
       passed: false,
-      detail: "strictly-proof success",
+      detail: "strictly-proof success, tier B",
     });
     expect(kernelLog()).toBe("promotion kernel: reject (failed_receipt)");
     expect(promoted[0].action).toEqual({
       action: "needs-human",
-      reasons: [
-        "tier B needs review",
-        "the promotion kernel said reject (failed_receipt)",
-      ],
+      reasons: ["tier B needs review"],
     });
   });
 
