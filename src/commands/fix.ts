@@ -48,7 +48,9 @@ function exitCode(result: FixLoopResult): number {
   return 10;
 }
 
-export async function fixCommand(args: string[], io: Io, deps: FixDeps = { loadTypeScript, now: Date.now }): Promise<number> {
+const DEFAULT_DEPS: FixDeps = { loadTypeScript, now: Date.now };
+
+export async function fixCommand(args: string[], io: Io, deps: FixDeps = DEFAULT_DEPS): Promise<number> {
   let parsed;
   try {
     parsed = parseArgs({

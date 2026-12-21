@@ -2,6 +2,7 @@ import path from "node:path";
 import type { TsModule } from "../prove/load-ts.js";
 import { projectDiagnostics } from "../prove/strict-check.js";
 import type { StrictFlag } from "../types.js";
+import { byCodeUnit } from "../util/text.js";
 
 export type FileErrors = { count: number; codes: Record<string, number>; messages: string[] };
 export type FlagSurvey = { flag: StrictFlag; total: number; files: Record<string, FileErrors> };
@@ -60,7 +61,7 @@ export function surveyStrictErrors(
     }
 
     const sortedFiles: Record<string, FileErrors> = {};
-    const sortedPaths = Object.keys(fileErrorsMap).sort();
+    const sortedPaths = Object.keys(fileErrorsMap).sort(byCodeUnit);
     for (const p of sortedPaths) {
       sortedFiles[p] = fileErrorsMap[p];
     }

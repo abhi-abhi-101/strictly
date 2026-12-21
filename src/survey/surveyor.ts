@@ -6,6 +6,7 @@ import { surveyStrictErrors, type FlagSurvey } from "./strict-errors.js";
 import { surveyShortcuts, type FileShortcuts } from "./shortcuts.js";
 import { surveySonarIssues, type SonarSurvey } from "./sonar-issues.js";
 import type { SonarClient } from "../sonar/client.js";
+import { byCodeUnit } from "../util/text.js";
 
 export const ANNOTATION_CODES: readonly string[] = ["TS7005", "TS7006", "TS7008", "TS7010", "TS7011", "TS7018", "TS7019", "TS7022", "TS7023", "TS7024", "TS7031", "TS7034"];
 export const INDEX_CODES: readonly string[] = ["TS7015", "TS7053"];
@@ -135,7 +136,7 @@ export async function survey(input: SurveyInput): Promise<SurveyResult> {
 
   const sonarItems: WorkItem[] = [];
   if (sonar) {
-    const sonarPaths = Object.keys(sonar.files).sort();
+    const sonarPaths = Object.keys(sonar.files).sort(byCodeUnit);
     for (const pathStr of sonarPaths) {
       if (!eligible(pathStr)) continue;
       const issues = sonar.files[pathStr];

@@ -1,5 +1,6 @@
 import { run, scrubbedEnv } from "../util/exec.js";
 import { sha256Hex } from "../util/hash.js";
+import { byCodeUnit } from "../util/text.js";
 import path from "node:path";
 import fs from "node:fs";
 
@@ -199,7 +200,7 @@ export async function changedPaths(wtPath: string, baseSha: string, tree: string
   assertSha(baseSha);
   assertSha(tree);
   const out = await git(wtPath, ["diff-tree", "-r", "--no-renames", "--name-only", "-z", baseSha, tree]);
-  return out.split("\0").filter((s) => s.length > 0).sort();
+  return out.split("\0").filter((s) => s.length > 0).sort(byCodeUnit);
 }
 
 export async function commitTree(

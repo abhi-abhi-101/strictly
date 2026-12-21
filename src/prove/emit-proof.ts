@@ -2,6 +2,7 @@ import path from "node:path";
 import type ts from "typescript";
 import type { TsModule } from "./load-ts.js";
 import type { EmitResult } from "../types.js";
+import { byCodeUnit } from "../util/text.js";
 
 export const MARKERS = ["#__PURE__", "@__PURE__", "webpackChunkName", "@vite-ignore"];
 
@@ -101,7 +102,7 @@ export function simpleDiff(file: string, a: string, b: string): string[] {
 export function compareEmits(base: EmitOutput, head: EmitOutput, kind: "js" | "dts"): EmitCompare {
   const names = Array.from(new Set([...base.files.keys(), ...head.files.keys()]))
     .filter((n) => outputKind(n) === kind)
-    .sort();
+    .sort(byCodeUnit);
 
   const lines: string[] = [];
   const changed: string[] = [];

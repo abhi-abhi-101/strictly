@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { createJsonRequester, parseJson } from "../util/http.js";
 import type { FetchLike } from "../util/http.js";
+import { trimTrailing } from "../util/text.js";
 
 export type SonarClientOptions = {
   host: string;
@@ -88,7 +89,7 @@ export type IssueFilter = {
 };
 
 export function createSonarClient(options: SonarClientOptions) {
-  const host = options.host.replace(/\/+$/, "");
+  const host = trimTrailing(options.host, "/");
   const request = createJsonRequester({
     service: "SonarQube",
     baseUrl: host,

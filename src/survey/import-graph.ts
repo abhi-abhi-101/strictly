@@ -1,6 +1,7 @@
 import path from "node:path";
 import type { TsModule } from "../prove/load-ts.js";
 import { createProjectProgram } from "../prove/strict-check.js";
+import { byCodeUnit } from "../util/text.js";
 
 export type ImportGraph = Record<string, string[]>;
 
@@ -47,14 +48,14 @@ export function buildImportGraph(tsm: TsModule, repoDir: string, tsconfig: strin
       }
     }
 
-    graph[rel] = [...new Set(imports)].sort();
+    graph[rel] = [...new Set(imports)].sort(byCodeUnit);
   }
 
   return graph;
 }
 
 export function dependencyOrder(graph: ImportGraph): string[] {
-  const keys = Object.keys(graph).sort();
+  const keys = Object.keys(graph).sort(byCodeUnit);
   const placed = new Set<string>();
   const result: string[] = [];
 

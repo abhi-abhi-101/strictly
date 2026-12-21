@@ -16,10 +16,12 @@ export type SurveyDeps = {
 
 const USAGE = "Usage: strictly survey [--config <file>] [--json <out>] [--no-sonar]";
 
+const DEFAULT_DEPS: SurveyDeps = { loadTypeScript, env: process.env, now: Date.now };
+
 export async function surveyCommand(
   args: string[],
   io: Io,
-  deps: SurveyDeps = { loadTypeScript, env: process.env, now: Date.now },
+  deps: SurveyDeps = DEFAULT_DEPS,
 ): Promise<number> {
   let parsed;
   try {
