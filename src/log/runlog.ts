@@ -116,7 +116,6 @@ export class RunLog {
       prevHash: this.prevHash
     };
     
-    // Remove undefined optional properties
     if (eventWithoutHash.item === undefined) delete eventWithoutHash.item;
     if (eventWithoutHash.step === undefined) delete eventWithoutHash.step;
 

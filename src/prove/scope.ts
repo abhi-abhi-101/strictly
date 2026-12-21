@@ -93,7 +93,6 @@ export function checkScope(input: ScopeInput): ScopeResult {
           if (!offending.includes(STRICT_FILES)) offending.push(STRICT_FILES);
           findings.push(invalidFinding);
         } else {
-          // Check flag list transition
           const baseList = base[flag] ?? [];
           const headList = head[flag] ?? [];
 

@@ -238,7 +238,7 @@ export class Ledger {
         return { state: "new" };
       }
       if (row.state === "intent") return { state: "intent" };
-      return { state: "done", result: JSON.parse(row.result as string) };
+      return { state: "done", result: row.result ? JSON.parse(row.result) : null };
     });
   }
 

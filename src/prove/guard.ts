@@ -47,9 +47,7 @@ export function findShortcuts(tsm: TsModule, fileName: string, text: string): Sh
 
     if (tsm.isAsExpression(node) || tsm.isTypeAssertionExpression(node)) {
       if (!consumed.has(node)) {
-        if (tsm.isConstTypeReference(node.type)) {
-          // ignore as const
-        } else {
+        if (!tsm.isConstTypeReference(node.type)) {
           let inner = node.expression;
           while (tsm.isParenthesizedExpression(inner)) {
             inner = inner.expression;
