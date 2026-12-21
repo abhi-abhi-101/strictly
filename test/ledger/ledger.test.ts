@@ -36,7 +36,7 @@ describe("Ledger", () => {
     expect(db.prepare("PRAGMA journal_mode").get()).toEqual({ journal_mode: "wal" });
   });
 
-  it("handles the effect journal", () => {
+  it("records an effect as intent, then as done with its result", () => {
     const l = current();
     expect(l.beginEffect("n1:item:push", "push")).toEqual({ state: "new" });
     expect(l.beginEffect("n1:item:push", "push")).toEqual({ state: "intent" });
@@ -46,14 +46,14 @@ describe("Ledger", () => {
     expect(() => l.completeEffect("missing", 1)).toThrow("Effect missing not found");
   });
 
-  it("handles items", () => {
+  it("updates the status of an item and keeps it when the item is saved again", () => {
     const l = current();
     l.upsertItem({ night: "2025-01-01", id: "item1", job: "ratchet", flag: null, path: "src/a.ts" });
     l.setItemStatus("2025-01-01", "item1", "merged", { tier: "A", prNumber: 7 });
     const item = l.getItem("2025-01-01", "item1");
     expect(item).toBeDefined();
     expect(item).toMatchObject({ status: "merged", tier: "A", prNumber: 7, attempts: 0 });
-    
+
     l.upsertItem({ night: "2025-01-01", id: "item1", job: "ratchet", flag: null, path: "src/a.ts" });
     expect(l.getItem("2025-01-01", "item1")?.tier).toBe("A");
     expect(l.listItems("2025-01-01")).toHaveLength(1);
@@ -65,13 +65,13 @@ describe("Ledger", () => {
     const item = "item1";
     l.addSession({ item, round: 1, sessionId: "s1", startedAt: "10:00", endedAt: "10:01", exitCode: 0, treeHash: "h1", requests: 10 });
     expect(l.sessionsFor(item)).toHaveLength(1);
-    
+
     l.addProof({ item, round: 1, headTree: "h1", tier: "A", result: { ok: true } });
     expect(l.proofsFor(item)[0].result).toEqual({ ok: true });
-    
+
     l.addCheck({ item, headSha: "sha1", name: "sonar", conclusion: "success", details: "{}" });
     expect(l.checksFor(item, "sha1")).toHaveLength(1);
-    
+
     l.addReceipt({ item, headSha: "sha1", kind: "build", issuer: "tirion", independent: true, passed: true, payloadHash: "p1" });
     expect(l.receiptsFor(item, "sha1")[0]).toMatchObject({ independent: true, passed: true });
   });

@@ -12,7 +12,7 @@ export const DEFAULT_LANES: readonly { lane: Lane; weight: number }[] = [
 
 export function laneOf(item: WorkItem): Lane | undefined {
   if (item.job === "ratchet" && item.flag) {
-    return ("ratchet:" + item.flag) as Lane;
+    return item.flag === "strictNullChecks" ? "ratchet:strictNullChecks" : "ratchet:noImplicitAny";
   }
   if (item.job === "shortcut" || item.job === "sonar") {
     return item.job;

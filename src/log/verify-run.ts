@@ -3,14 +3,14 @@ import { type RunEvent, GENESIS_HASH, hashEvent } from './runlog.js';
 import { formatIst } from '../util/time.js';
 
 export type CheckResult = { name: string; pass: boolean; detail: string };
-export type VerifyRunReport = { 
-  runDir: string; 
-  events: number; 
-  checks: CheckResult[]; 
-  untouchedMs: number; 
-  untouchedFrom?: string; 
-  untouchedTo?: string; 
-  pass: boolean 
+export type VerifyRunReport = {
+  runDir: string;
+  events: number;
+  checks: CheckResult[];
+  untouchedMs: number;
+  untouchedFrom?: string;
+  untouchedTo?: string;
+  pass: boolean
 };
 
 export function verifyRun(runDir: string, options: { untouchedHours?: number; maxGapMinutes?: number } = {}): VerifyRunReport {
@@ -19,7 +19,6 @@ export function verifyRun(runDir: string, options: { untouchedHours?: number; ma
   const eventsPath = `${runDir}/events.jsonl`;
   const report: VerifyRunReport = { runDir, events: 0, checks: [], untouchedMs: 0, pass: true };
 
-  // every line parses
   if (!fs.existsSync(eventsPath)) {
     report.checks.push({ name: "events readable", pass: false, detail: "file not found" });
     report.pass = false;
@@ -44,7 +43,6 @@ export function verifyRun(runDir: string, options: { untouchedHours?: number; ma
   report.events = events.length;
   if (report.checks.length === 0) report.checks.push({ name: "events readable", pass: true, detail: `${events.length} events` });
 
-  // the hash chain is intact
   let chainOk = true;
   let prevHash = GENESIS_HASH;
   for (let i = 0; i < events.length; i++) {
@@ -63,7 +61,6 @@ export function verifyRun(runDir: string, options: { untouchedHours?: number; ma
   if (chainOk) report.checks.push({ name: "chain intact", pass: true, detail: "all hashes valid" });
   else report.pass = false;
 
-  // seq has no holes
   let seqOk = true;
   for (let i = 0; i < events.length; i++) {
     if (events[i].seq !== i + 1) {
@@ -74,7 +71,6 @@ export function verifyRun(runDir: string, options: { untouchedHours?: number; ma
   if (seqOk) report.checks.push({ name: "seq contiguous", pass: true, detail: "seqs valid" });
   else report.pass = false;
 
-  // timestamps never go backwards
   let timeOk = true;
   for (let i = 1; i < events.length; i++) {
     if (Date.parse(events[i].ts) < Date.parse(events[i-1].ts)) {
@@ -85,18 +81,17 @@ export function verifyRun(runDir: string, options: { untouchedHours?: number; ma
   if (timeOk) report.checks.push({ name: "timestamps monotonic", pass: true, detail: "times valid" });
   else report.pass = false;
 
-  // the longest untouched span
   let longestSpanMs = 0;
   let longestSpanRange: { from: Date; to: Date } | undefined;
-  
+
   let currentStart = new Date(events[0].ts);
   let currentLast = currentStart;
-  
+
   for (let i = 1; i < events.length; i++) {
     const ts = new Date(events[i].ts);
     const prev = new Date(events[i-1].ts);
     const gap = (ts.getTime() - prev.getTime()) / 60000;
-    
+
     if (gap > maxGapMinutes || events[i-1].type === "manual") {
       const span = currentLast.getTime() - currentStart.getTime();
       if (span > longestSpanMs) {

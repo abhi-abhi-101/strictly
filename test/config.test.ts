@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { loadConfig, secretValues, requireNightLimits } from "../src/config.js";
-import { StrictlyConfig } from "../src/types.js";
+import type { StrictlyConfig } from "../src/config.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -19,14 +19,14 @@ describe("config", () => {
   }
 
   it("parses valid config", () => {
-    const config = { 
-      target: { repoDir: ".", githubRepo: "abhi-abhi-101/strictly" }, 
-      git: { authorEmail: "178576050+abhi-abhi-101@users.noreply.github.com" }, 
-      sonar: { organization: "strictly-repo", projectKeyTarget: "strictly-target", projectKeyCrew: "strictly-crew" } 
+    const config = {
+      target: { repoDir: ".", githubRepo: "abhi-abhi-101/strictly" },
+      git: { authorEmail: "178576050+abhi-abhi-101@users.noreply.github.com" },
+      sonar: { organization: "strictly-repo", projectKeyTarget: "strictly-target", projectKeyCrew: "strictly-crew" }
     };
     const p = writeConfig("test.json", config);
     const parsed = loadConfig({ path: p });
-    
+
     expect(parsed.limits.nightHours).toBe(7);
     expect(parsed.limits.maxModelRequestsPerNight).toBe(0);
     expect(parsed.models.order).toEqual(["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]);
@@ -71,7 +71,7 @@ describe("config", () => {
     expect(() => loadConfig({ path: p })).toThrow(/target.githubRepo/);
   });
 
-  it("handles parse error", () => {
+  it("names the file when the config is not valid JSON", () => {
     tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "strictly-config-"));
     const p = path.join(tmpDir, "bad.json");
     fs.writeFileSync(p, "{ not json");
@@ -83,16 +83,16 @@ describe("config", () => {
     expect(config).toBeDefined();
   });
 
-  it("secretValues", () => {
+  it("lists only the secrets that are set", () => {
     expect(secretValues({ GITHUB_TOKEN: "x".repeat(12), SONAR_TOKEN: "", OTHER: "y" })).toEqual(["x".repeat(12)]);
   });
 
-  it("requireNightLimits", () => {
-    const config = { 
-      target: { repoDir: "a", githubRepo: "o/r" }, 
-      git: { authorEmail: "a@b.c" }, 
-      sonar: { organization: "o", projectKeyTarget: "t", projectKeyCrew: "c" }, 
-      limits: { maxModelRequestsPerNight: 0 } 
+  it("refuses a real night without a model request cap", () => {
+    const config = {
+      target: { repoDir: "a", githubRepo: "o/r" },
+      git: { authorEmail: "a@b.c" },
+      sonar: { organization: "o", projectKeyTarget: "t", projectKeyCrew: "c" },
+      limits: { maxModelRequestsPerNight: 0 }
     } as unknown as StrictlyConfig;
     expect(() => requireNightLimits(config)).toThrow();
     config.limits.maxModelRequestsPerNight = 400;

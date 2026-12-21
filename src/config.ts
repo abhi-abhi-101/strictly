@@ -12,9 +12,9 @@ export const ConfigSchema = z.object({
   jobs: z.object({
     shortcut: z.object({ enabled: z.boolean().default(true) }).prefault({}),
     ratchet: z.object({ enabled: z.boolean().default(true) }).prefault({}),
-    sonar: z.object({ 
-      enabled: z.boolean().default(true), 
-      rules: z.array(z.string()).default(["S4325", "S6571", "S4782", "S4204", "S2966"]) 
+    sonar: z.object({
+      enabled: z.boolean().default(true),
+      rules: z.array(z.string()).default(["S4325", "S6571", "S4782", "S4204", "S2966"])
     }).prefault({}),
     types: z.object({ enabled: z.boolean().default(false) }).prefault({}),
   }).prefault({}),
@@ -65,6 +65,12 @@ export const ConfigSchema = z.object({
   gate: z.object({
     requiredChecks: z.array(z.string()).default(["build-test", "strictly-ratchet", "strictly-proof"]),
   }).prefault({}),
+  report: z.object({
+    agent: z.boolean().default(false),
+    post: z.boolean().default(true),
+    maxRequests: z.number().int().positive().default(4),
+    timeoutMin: z.number().int().positive().default(5),
+  }).prefault({}),
 });
 
 export type StrictlyConfig = z.infer<typeof ConfigSchema>;
@@ -89,7 +95,7 @@ export function parseConfig(raw: unknown): StrictlyConfig {
 
 export function loadConfig(options: { path?: string; envFile?: string } = {}): StrictlyConfig {
   if (options.envFile && fs.existsSync(options.envFile)) {
-    (process as NodeJS.Process & { loadEnvFile?: (path: string) => void }).loadEnvFile?.(options.envFile);
+    process.loadEnvFile(options.envFile);
   }
   const configPath = options.path ?? "strictly.config.json";
   let raw: unknown;

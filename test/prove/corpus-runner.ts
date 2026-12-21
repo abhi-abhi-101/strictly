@@ -3,21 +3,21 @@ import os from "node:os";
 import path from "node:path";
 import { prove } from "../../src/prove/prover.js";
 import { loadTypeScript } from "../../src/prove/load-ts.js";
-import type { CorpusCase } from "./cases.js";
+import type { CorpusCase } from "../prover-corpus/cases.js";
 
 export const BASE_STRICT = '{"noImplicitAny": [], "strictNullChecks": []}';
-export const BASE_OPTIONS = { 
-  strict: false, 
-  noImplicitAny: false, 
-  strictNullChecks: false, 
-  target: "ES2022", 
-  module: "nodenext", 
-  moduleResolution: "nodenext", 
-  rootDir: "./src", 
-  outDir: "./dist", 
-  declaration: true, 
-  types: [], 
-  skipLibCheck: true 
+export const BASE_OPTIONS = {
+  strict: false,
+  noImplicitAny: false,
+  strictNullChecks: false,
+  target: "ES2022",
+  module: "nodenext",
+  moduleResolution: "nodenext",
+  rootDir: "./src",
+  outDir: "./dist",
+  declaration: true,
+  types: [],
+  skipLibCheck: true
 };
 
 export function runCase(c: CorpusCase): { tier: string; reasons: string[]; findings: string[] } {
@@ -28,19 +28,18 @@ export function runCase(c: CorpusCase): { tier: string; reasons: string[]; findi
   fs.mkdirSync(base, { recursive: true });
   fs.mkdirSync(head, { recursive: true });
 
-  const tsconfig = JSON.stringify({ 
-    compilerOptions: { ...BASE_OPTIONS, ...(c.options ?? {}) }, 
-    include: ["src/**/*"] 
+  const tsconfig = JSON.stringify({
+    compilerOptions: { ...BASE_OPTIONS, ...(c.options ?? {}) },
+    include: ["src/**/*"]
   });
-  
+
   const headStrict = c.strictFilesHead ?? (
-    c.job === "ratchet" ? JSON.stringify({ 
-      noImplicitAny: c.flag === "noImplicitAny" ? ["src/target.ts"] : [], 
-      strictNullChecks: c.flag === "strictNullChecks" ? ["src/target.ts"] : [] 
+    c.job === "ratchet" ? JSON.stringify({
+      noImplicitAny: c.flag === "noImplicitAny" ? ["src/target.ts"] : [],
+      strictNullChecks: c.flag === "strictNullChecks" ? ["src/target.ts"] : []
     }) : BASE_STRICT
   );
 
-  // Write files
   const writeFiles = (dir: string, content: string, strictFiles: string) => {
     fs.mkdirSync(path.join(dir, "src"), { recursive: true });
     fs.writeFileSync(path.join(dir, "tsconfig.json"), tsconfig);
@@ -70,14 +69,14 @@ export function runCase(c: CorpusCase): { tier: string; reasons: string[]; findi
 
   try {
     const { ts } = loadTypeScript(process.cwd());
-    const proof = prove(ts, { job: c.job, flag: c.flag, path: "src/target.ts" }, base, head, changed, { 
-      tsconfig: "tsconfig.json", 
-      flags: ["noImplicitAny", "strictNullChecks"], 
-      maxPlainCastsForTierA: 3 
+    const proof = prove(ts, { job: c.job, flag: c.flag, path: "src/target.ts" }, base, head, changed, {
+      tsconfig: "tsconfig.json",
+      flags: ["noImplicitAny", "strictNullChecks"],
+      maxPlainCastsForTierA: 3
     });
-    
+
     if (proof.kind !== "full") throw new Error("expected a full proof");
-    
+
     return { tier: proof.result.tier, reasons: proof.reasons, findings: proof.result.findings };
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });

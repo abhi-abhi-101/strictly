@@ -9,6 +9,10 @@ import { proveCommand } from './commands/prove.js';
 import { ratchetCheckCommand } from './commands/ratchet-check.js';
 import { surveyCommand } from './commands/survey.js';
 import { fixCommand } from './commands/fix.js';
+import { nightCommand } from './commands/night.js';
+import { shiftCommand } from './commands/shift.js';
+import { plugTestCommand } from './commands/plug-test.js';
+import { reportCommand } from './commands/report.js';
 
 const usage = `Usage: strictly <command>
 
@@ -20,6 +24,10 @@ Commands:
   ratchet-check [--repo-dir <dir>]
   survey [--config <file>] [--json <out>]
   fix <path> [--flag F] [--job J] [--keep]
+  night [--config <file>] [--max-items <n>]
+  shift [--config <file>] [--dry-run] [--local] [--max-items <n>]
+  plug-test [--fake-tirion]
+  report [--config <file>] [--night <yyyy-mm-dd>] [--no-post] [--template]
 `;
 
 export function isMain(metaUrl: string, argv1: string): boolean {
@@ -36,6 +44,10 @@ const commands: Record<string, (args: string[], io: Io) => number | Promise<numb
   "ratchet-check": ratchetCheckCommand,
   "survey": surveyCommand,
   "fix": fixCommand,
+  "night": nightCommand,
+  "shift": shiftCommand,
+  "plug-test": plugTestCommand,
+  "report": reportCommand,
 };
 
 export async function run(args: string[], stdout: NodeJS.WritableStream, stderr: NodeJS.WritableStream): Promise<number> {

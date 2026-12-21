@@ -6,6 +6,7 @@ import { Writable } from "node:stream";
 import type { Clock } from "../../src/util/time.js";
 import { RunLog } from "../../src/log/runlog.js";
 import { verifyRunCommand } from "../../src/commands/verify-run.js";
+import { run } from "../../src/cli.js";
 
 class MockWritable extends Writable {
   output = "";
@@ -33,17 +34,17 @@ describe("verify-run command", () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it("handles a valid run", () => {
+  it("passes an intact run log", () => {
     const log = RunLog.open(tmpDir, "2026-12-21", { clock });
-    for (let j = 0; j < 80; j++) log.append({ role: "Tirion", type: "info", text: "event" });
+    for (let j = 0; j < 80; j++) log.append({ role: "Tirion", type: "note", text: "event" });
     const code = verifyRunCommand([tmpDir], { stdout, stderr });
     expect(code).toBe(0);
     expect(stdout.output).toContain("verify-run: PASS");
   });
 
-  it("handles a failed run", () => {
+  it("fails a run log with an edited event", () => {
     const log = RunLog.open(tmpDir, "2026-12-21", { clock });
-    for (let j = 0; j < 80; j++) log.append({ role: "Tirion", type: "info", text: "event" });
+    for (let j = 0; j < 80; j++) log.append({ role: "Tirion", type: "note", text: "event" });
     const file = path.join(tmpDir, "events.jsonl");
     const lines = fs.readFileSync(file, "utf8").split("\n");
     const edited = JSON.parse(lines[9]) as { text: string };
@@ -55,17 +56,17 @@ describe("verify-run command", () => {
     expect(stdout.output).toContain("FAIL  chain intact");
   });
 
-  it("handles untouched-hours", () => {
+  it("checks the untouched span against --untouched-hours", () => {
     const log = RunLog.open(tmpDir, "2026-12-21", { clock });
-    for (let j = 0; j < 25; j++) log.append({ role: "Tirion", type: "info", text: "event" });
+    for (let j = 0; j < 25; j++) log.append({ role: "Tirion", type: "note", text: "event" });
     expect(verifyRunCommand([tmpDir, "--untouched-hours", "1"], { stdout, stderr })).toBe(0);
     expect(verifyRunCommand([tmpDir], { stdout, stderr })).toBe(1);
   });
 
-  it("handles invalid arguments", () => {
+  it("rejects a missing folder and bad numbers", () => {
     expect(verifyRunCommand([], { stdout, stderr })).toBe(2);
     expect(stderr.output).toContain("Usage: strictly verify-run");
-    
+
     expect(verifyRunCommand([tmpDir, "--untouched-hours", "abc"], { stdout, stderr })).toBe(2);
     expect(stderr.output).toContain("untouched-hours");
 
@@ -73,7 +74,6 @@ describe("verify-run command", () => {
   });
 
   it("shows verify-run in help", async () => {
-    const { run } = await import("../../src/cli.js");
     const out = new MockWritable();
     const err = new MockWritable();
     await run(["help"], out, err);

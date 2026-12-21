@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
-import { RunLog, hashEvent, GENESIS_HASH } from '../../src/log/runlog.js';
+import { RunLog, hashEvent, GENESIS_HASH, type RunEvent } from '../../src/log/runlog.js';
 import { verifyRun, formatReport } from '../../src/log/verify-run.js';
 
 describe('verifyRun', () => {
@@ -30,13 +30,13 @@ describe('verifyRun', () => {
   it('fails chain intact on edited line', () => {
     const log = RunLog.open(tmpDir, 'night1', { clock });
     for (let j = 0; j < 80; j++) log.append({ role: 'm', type: 'note', text: 'a' });
-    
+
     const lines = fs.readFileSync(path.join(tmpDir, 'events.jsonl'), 'utf8').split('\n').filter(Boolean);
     const event = JSON.parse(lines[9]);
     event.text = 'edited';
     lines[9] = JSON.stringify(event);
     fs.writeFileSync(path.join(tmpDir, 'events.jsonl'), lines.join('\n') + '\n');
-    
+
     const report = verifyRun(tmpDir);
     expect(report.pass).toBe(false);
     expect(report.checks.find(c => c.name === "chain intact")?.detail).toContain("seq 10");
@@ -45,11 +45,11 @@ describe('verifyRun', () => {
   it('fails seq contiguous on deleted line', () => {
     const log = RunLog.open(tmpDir, 'night1', { clock });
     for (let j = 0; j < 80; j++) log.append({ role: 'm', type: 'note', text: 'a' });
-    
+
     const lines = fs.readFileSync(path.join(tmpDir, 'events.jsonl'), 'utf8').split('\n').filter(Boolean);
     lines.splice(19, 1);
     fs.writeFileSync(path.join(tmpDir, 'events.jsonl'), lines.join('\n') + '\n');
-    
+
     const report = verifyRun(tmpDir);
     expect(report.pass).toBe(false);
     expect(report.checks.find(c => c.name === "seq contiguous")?.pass).toBe(false);
@@ -60,7 +60,7 @@ describe('verifyRun', () => {
     for (let j = 0; j < 40; j++) log.append({ role: 'm', type: 'note', text: 'a' });
     log.append({ role: 'm', type: 'manual', text: 'm' });
     for (let j = 0; j < 39; j++) log.append({ role: 'm', type: 'note', text: 'a' });
-    
+
     const report = verifyRun(tmpDir, { untouchedHours: 6 });
     expect(report.pass).toBe(false);
     expect(report.checks.find(c => c.name === "untouched span")?.detail).toContain("(needs 6h)");
@@ -70,9 +70,9 @@ describe('verifyRun', () => {
     const log = RunLog.open(tmpDir, 'night1', { clock });
     for (let j = 0; j < 40; j++) log.append({ role: 'm', type: 'note', text: 'a' });
     // gap of 20m
-    i += 4; 
+    i += 4;
     for (let j = 0; j < 40; j++) log.append({ role: 'm', type: 'note', text: 'a' });
-    
+
     const report = verifyRun(tmpDir, { maxGapMinutes: 15 });
     expect(report.pass).toBe(false); // spans now < 6h
   });
@@ -109,9 +109,9 @@ describe('verifyRun', () => {
       data: null,
       prevHash: e1.hash
     });
-    
+
     fs.writeFileSync(path.join(tmpDir, 'events.jsonl'), JSON.stringify(e1) + '\n' + JSON.stringify(e2) + '\n');
-    
+
     const report = verifyRun(tmpDir);
     expect(report.pass).toBe(false);
     expect(report.checks.find(c => c.name === "chain intact")?.pass).toBe(true);

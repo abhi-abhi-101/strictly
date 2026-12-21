@@ -26,7 +26,7 @@ const t1 = item("types:lib/g.ts", "types", "lib/g.ts");
 const allItems = [n1, n2, n3, s1, h1, h2, q1, t1];
 
 describe("planner", () => {
-  it("determines lane of items correctly", () => {
+  it("gives ratchet items a lane per flag, shortcuts one lane and other items none", () => {
     expect(laneOf(n1)).toBe("ratchet:noImplicitAny");
     expect(laneOf(h1)).toBe("shortcut");
     expect(laneOf(t1)).toBeUndefined();
@@ -69,7 +69,7 @@ describe("planner", () => {
     expect(plan.skipped.some((s) => s.reason === "no lane for job ratchet")).toBe(true);
   });
 
-  it("applies and validates proposals correctly", () => {
+  it("applies a valid proposal and refuses bad orders and hints", () => {
     const baseQueue = [n1, n2, h1];
 
     const valid = applyProposal(baseQueue, {

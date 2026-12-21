@@ -16,7 +16,7 @@ describe("scope", () => {
     expect(res.ok).toBe(true);
   });
 
-  it("changed empty: not ok", () => {
+  it("fails when no file changed", () => {
     const res = checkScope({
       changed: [],
       target,
@@ -39,7 +39,7 @@ describe("scope", () => {
     expect(res.offending).toContain("package.json");
   });
 
-  it("ratchet noImplicitAny, ok", () => {
+  it("accepts a ratchet change to the item file and its own flag list", () => {
     const res = checkScope({
       changed: ["lib/a.ts", STRICT_FILES],
       target,
@@ -163,7 +163,7 @@ describe("scope", () => {
     expect(res.ok).toBe(true);
   });
 
-  it("isTestFile", () => {
+  it("tells test files from source files by folder and suffix", () => {
     expect(isTestFile("test/x.ts")).toBe(true);
     expect(isTestFile("lib/x.spec.ts")).toBe(true);
     expect(isTestFile("lib/__tests__/x.ts")).toBe(true);
@@ -172,7 +172,7 @@ describe("scope", () => {
     expect(isTestFile("lib/contest/x.ts")).toBe(false);
   });
 
-  it("ratchet, lists changed message", () => {
+  it("fails a ratchet change that also edits another flag list", () => {
     const res = checkScope({
       changed: ["lib/a.ts", STRICT_FILES],
       target,

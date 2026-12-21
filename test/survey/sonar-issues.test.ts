@@ -3,12 +3,12 @@ import { shortRuleKey, surveySonarIssues } from "../../src/survey/sonar-issues.j
 import type { SonarIssue } from "../../src/sonar/client.js";
 
 describe("sonarIssues survey and rules", () => {
-  it("shortens rule keys correctly", () => {
+  it("drops the language prefix from a rule key", () => {
     expect(shortRuleKey("typescript:S4325")).toBe("S4325");
     expect(shortRuleKey("S4325")).toBe("S4325");
   });
 
-  it("surveys sonar issues and filters/sorts them correctly", async () => {
+  it("keeps open issues of the chosen rules in this project, sorted by line in each file", async () => {
     const seen: unknown[] = [];
     const issues: SonarIssue[] = [
       { key: "k1", rule: "typescript:S4325", component: "p:lib/a.ts", line: 9, message: "m" },

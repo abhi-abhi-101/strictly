@@ -4,7 +4,7 @@ import { verifyRun, formatReport } from "../log/verify-run.js";
 
 export function verifyRunCommand(args: string[], io: Io): number {
   const usage = "Usage: strictly verify-run <run-dir> [--untouched-hours N] [--max-gap-minutes N]";
-  
+
   let parsed;
   try {
     parsed = parseArgs({

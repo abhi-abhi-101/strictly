@@ -77,6 +77,7 @@ export type FixLoopOptions = {
   repairTurnRequests: number;
   maxPlainCasts: number;
   rules?: Readonly<Record<string, { name: string; summary: string }>>;
+  brief?: string;
 };
 
 export type RoundRecord = {
@@ -115,7 +116,7 @@ export async function runFixLoop(
   } = options;
 
   let round = 0;
-  let brief = initialBrief(item, { maxPlainCasts, rules });
+  let brief = options.brief ?? initialBrief(item, { maxPlainCasts, rules });
   let maxRequests = firstTurnRequests;
   let purpose: "first" | "repair" | "no-change" = "first";
   let resume: string | undefined;

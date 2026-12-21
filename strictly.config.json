@@ -30,7 +30,7 @@
     "gateTimeoutMin": 25,
     "maxMergesPerNight": 25,
     "maxModelRequestsPerNight": 700,
-    "paceSecondsBetweenItems": 60
+    "paceSecondsBetweenItems": 540
   },
   "models": {
     "order": ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
@@ -44,14 +44,17 @@
   },
   "sonar": {
     "host": "https://sonarcloud.io",
-    "organization": "CHANGE_ME",
-    "projectKeyTarget": "CHANGE_ME",
-    "projectKeyCrew": "CHANGE_ME"
+    "organization": "agentic-coders",
+    "projectKeyTarget": "agentic-coders_swagger",
+    "projectKeyCrew": "agentic-coders_strictly"
   },
   "tiers": {
     "maxPlainCastsForTierA": 3
   },
   "gate": {
     "requiredChecks": ["build-test", "strictly-ratchet", "strictly-proof"]
+  },
+  "report": {
+    "agent": true
   }
 }

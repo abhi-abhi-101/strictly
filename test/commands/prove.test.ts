@@ -62,7 +62,7 @@ describe("prove command", { timeout: 120000 }, () => {
     return { dir, base, head };
   }
 
-  it("ratchet fix", async () => {
+  it("proves a ratchet fix as tier A, writes the JSON and removes its worktrees", async () => {
     const { dir, base, head } = await makeRepo({ "src/a.ts": FIXED, "strict-files.json": LISTED });
     const jsonPath = path.join(tmp, "res.json");
     const code = await proveCommand(["--repo-dir", dir, "--base", base, "--head", head, "--json", jsonPath], { stdout, stderr }, deps);
@@ -74,34 +74,34 @@ describe("prove command", { timeout: 120000 }, () => {
     expect(fs.existsSync(path.join(dir, ".strictly/wt/prove-head"))).toBe(false);
   });
 
-  it("ratchet quick", async () => {
+  it("runs the quick check on a ratchet fix", async () => {
     const { dir, base, head } = await makeRepo({ "src/a.ts": FIXED, "strict-files.json": LISTED });
     const code = await proveCommand(["--repo-dir", dir, "--base", base, "--head", head, "--quick"], { stdout, stderr }, deps);
     expect(code).toBe(0);
     expect(stdout.output).toContain("quick: ok");
   });
 
-  it("blocked", async () => {
+  it("exits 20 when the fix is blocked", async () => {
     const { dir, base, head } = await makeRepo({ "src/a.ts": "function f(x: any) { return x; }\nexport function g(): number { return f(1); }\n", "strict-files.json": LISTED });
     const code = await proveCommand(["--repo-dir", dir, "--base", base, "--head", head], { stdout, stderr }, deps);
     expect(code).toBe(20);
     expect(stdout.output).toContain("tier: BLOCKED");
   });
 
-  it("no target", async () => {
+  it("fails when it cannot tell which file is the target", async () => {
     const { dir, base, head } = await makeRepo({ "src/a.ts": FIXED, "src/b.ts": "export const b = 1;\n" });
     const code = await proveCommand(["--repo-dir", dir, "--base", base, "--head", head], { stdout, stderr }, deps);
     expect(code).toBe(1);
     expect(stderr.output).toContain("cannot infer the target");
   });
 
-  it("invalid args", async () => {
+  it("prints the usage when the base is missing", async () => {
     const code = await proveCommand(["--repo-dir", tmp, "--head", "HEAD"], { stdout, stderr }, deps);
     expect(code).toBe(2);
     expect(stderr.output).toContain("Usage: strictly prove");
   });
 
-  it("help", async () => {
+  it("lists prove in the help", async () => {
     await run(["help"], stdout, stderr);
     expect(stdout.output).toContain("prove --repo-dir");
   });

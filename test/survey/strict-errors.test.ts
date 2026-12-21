@@ -25,7 +25,7 @@ describe("strict-errors survey", { timeout: 60000 }, () => {
     fs.rmSync(dir, { recursive: true, force: true });
   });
 
-  it("extracts code using codeOf correctly", () => {
+  it("reads the error code from a diagnostic line", () => {
     expect(codeOf("src/a.ts:1:17 TS7006 Parameter 'x' implicitly has an 'any' type.")).toBe("TS7006");
     expect(codeOf("no code here")).toBeUndefined();
   });

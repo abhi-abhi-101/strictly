@@ -40,7 +40,7 @@ function make(
 }
 
 describe("SonarQube client", () => {
-  it("fetches project status and maps fields and query params correctly", async () => {
+  it("reads the gate status and conditions of a pull request with the right query", async () => {
     const { client, calls } = make([
       json(200, {
         projectStatus: {

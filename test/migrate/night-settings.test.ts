@@ -49,7 +49,7 @@ describe("night-settings", () => {
     expect(pt).toContain('  "Read(~/.ssh/**)",');
     expect(pt).toContain("[permissions.shell_sandbox]");
     expect(pt).toContain('mode = "required"');
-    
+
     const count = (pt.match(/\[permissions\]/g) || []).length;
     expect(count).toBe(1);
   });

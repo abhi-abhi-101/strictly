@@ -49,7 +49,7 @@ describe("emit proof", { timeout: 60000 }, () => {
     fs.rmSync(tmpDir, { recursive: true });
   });
 
-  it("Type-only annotation", () => {
+  it("finds the same JavaScript and changed declarations for a type-only annotation", () => {
     writeProject(baseDir, { "src/a.ts": "export function f(x) { return x; }\n" });
     writeProject(headDir, { "src/a.ts": "export function f(x: number) { return x; }\n" });
     const proof = emitProof(ts, baseDir, headDir, "tsconfig.json");
@@ -60,7 +60,7 @@ describe("emit proof", { timeout: 60000 }, () => {
     expect(proof.dts.diff).toContain("+export declare function f(x: number): number;");
   });
 
-  it("Comment only", () => {
+  it("finds no change when only a comment is added", () => {
     writeProject(baseDir, { "src/a.ts": "export const a = 1;\n" });
     writeProject(headDir, { "src/a.ts": "// explain\nexport const a = 1;\n" });
     const proof = emitProof(ts, baseDir, headDir, "tsconfig.json");
@@ -69,7 +69,7 @@ describe("emit proof", { timeout: 60000 }, () => {
     expect(proof.dts.result).toBe("IDENTICAL");
   });
 
-  it("Runtime guard", () => {
+  it("finds changed JavaScript when a runtime check is added", () => {
     writeProject(baseDir, { "src/a.ts": "export function f(x: number) { return x; }\n" });
     writeProject(headDir, { "src/a.ts": "export function f(x: number) { if (x < 0) throw new Error('neg'); return x; }\n" });
     const proof = emitProof(ts, baseDir, headDir, "tsconfig.json");
@@ -78,7 +78,7 @@ describe("emit proof", { timeout: 60000 }, () => {
     expect(proof.dts.result).toBe("IDENTICAL");
   });
 
-  it("Decorator metadata", () => {
+  it("finds changed JavaScript when decorator metadata records a new type", () => {
     const extra = { experimentalDecorators: true, emitDecoratorMetadata: true };
     writeProject(baseDir, { "src/a.ts": "function Prop(): PropertyDecorator { return () => undefined; }\nexport class Dto { @Prop() name: any; }\n" }, extra);
     writeProject(headDir, { "src/a.ts": "function Prop(): PropertyDecorator { return () => undefined; }\nexport class Dto { @Prop() name: string; }\n" }, extra);
@@ -87,7 +87,7 @@ describe("emit proof", { timeout: 60000 }, () => {
     expect(proof.dts.result).toBe("CHANGED");
   });
 
-  it("Marker", () => {
+  it("counts a removed pure marker as a JavaScript change", () => {
     writeProject(baseDir, { "src/a.ts": "/*#__PURE__*/ Object.freeze({});\nexport const b = 1;\n" });
     writeProject(headDir, { "src/a.ts": "Object.freeze({});\nexport const b = 1;\n" });
     const proof = emitProof(ts, baseDir, headDir, "tsconfig.json");
@@ -96,7 +96,7 @@ describe("emit proof", { timeout: 60000 }, () => {
     expect(proof.js.diff).toContain("markers dist/a.js");
   });
 
-  it("Emit skipped", () => {
+  it("fails the proof when the head emits nothing because of an error", () => {
     writeProject(baseDir, { "src/a.ts": "export const n: number = 1;\n" }, { noEmitOnError: true });
     writeProject(headDir, { "src/a.ts": "export const n: number = 'x';\n" }, { noEmitOnError: true });
     const proof = emitProof(ts, baseDir, headDir, "tsconfig.json");
@@ -104,19 +104,19 @@ describe("emit proof", { timeout: 60000 }, () => {
     expect(proof.notes).toContain("emit skipped at head");
   });
 
-  it("countMarkers", () => {
+  it("counts the bundler markers in the output", () => {
     const counts = countMarkers("/*#__PURE__*/ a(); /* @__PURE__ */ b(); import(/* webpackChunkName: 'x' */ 'y');");
     expect(counts).toEqual({ "#__PURE__": 1, "@__PURE__": 1, webpackChunkName: 1, "@vite-ignore": 0 });
   });
 
-  it("outputKind", () => {
+  it("sorts output files into JavaScript, declarations and other", () => {
     expect(outputKind("dist/a.d.ts")).toBe("dts");
     expect(outputKind("dist/a.js")).toBe("js");
     expect(outputKind("dist/a.d.mts")).toBe("dts");
     expect(outputKind("dist/tsconfig.tsbuildinfo")).toBe("other");
   });
 
-  it("cap", () => {
+  it("cuts a long diff at 200 lines", () => {
     const files: Record<string, string> = {};
     for (let i = 0; i < 300; i++) files[`src/a${i}.ts`] = `export const v${i} = ${i};\n`;
     writeProject(baseDir, files);
