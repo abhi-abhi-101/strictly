@@ -6,6 +6,7 @@ import { Writable } from "node:stream";
 import type { Clock } from "../../src/util/time.js";
 import { RunLog } from "../../src/log/runlog.js";
 import { verifyRunCommand } from "../../src/commands/verify-run.js";
+import { run } from "../../src/cli.js";
 
 class MockWritable extends Writable {
   output = "";
@@ -73,7 +74,6 @@ describe("verify-run command", () => {
   });
 
   it("shows verify-run in help", async () => {
-    const { run } = await import("../../src/cli.js");
     const out = new MockWritable();
     const err = new MockWritable();
     await run(["help"], out, err);
