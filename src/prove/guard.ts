@@ -17,7 +17,10 @@ export function emptyCounts(): GuardCounts {
   };
 }
 
-export function countGuards(tsm: TsModule, fileName: string, text: string): GuardCounts {
+export type ShortcutKind = keyof GuardCounts;
+export type Shortcut = { kind: ShortcutKind; line: number; text: string };
+
+export function findShortcuts(tsm: TsModule, fileName: string, text: string): Shortcut[] {
   const sf = tsm.createSourceFile(
     fileName,
     text,
@@ -25,12 +28,21 @@ export function countGuards(tsm: TsModule, fileName: string, text: string): Guar
     true,
     fileName.endsWith(".tsx") ? tsm.ScriptKind.TSX : tsm.ScriptKind.TS
   );
-  const counts = emptyCounts();
+  const lines = text.split("\n").map((l) => (l.endsWith("\r") ? l.slice(0, -1) : l));
+  const shortcuts: Shortcut[] = [];
   const consumed = new Set<import("typescript").Node>();
+
+  function addShortcut(nodeOrPos: import("typescript").Node | number, kind: ShortcutKind): void {
+    const pos = typeof nodeOrPos === "number" ? nodeOrPos : nodeOrPos.getStart(sf);
+    const { line } = sf.getLineAndCharacterOfPosition(pos);
+    const lineNum = line + 1;
+    const lineText = lines[line] ?? "";
+    shortcuts.push({ kind, line: lineNum, text: lineText.trim() });
+  }
 
   function visit(node: import("typescript").Node): void {
     if (node.kind === tsm.SyntaxKind.AnyKeyword) {
-      counts.anyKeyword++;
+      addShortcut(node, "anyKeyword");
     }
 
     if (tsm.isAsExpression(node) || tsm.isTypeAssertionExpression(node)) {
@@ -47,29 +59,29 @@ export function countGuards(tsm: TsModule, fileName: string, text: string): Guar
             (tsm.isAsExpression(inner) || tsm.isTypeAssertionExpression(inner)) &&
             (inner.type.kind === tsm.SyntaxKind.UnknownKeyword || inner.type.kind === tsm.SyntaxKind.AnyKeyword)
           ) {
-            counts.doubleCast++;
+            addShortcut(node, "doubleCast");
             consumed.add(inner);
           } else {
-            counts.plainCast++;
+            addShortcut(node, "plainCast");
           }
         }
       }
     }
 
     if (tsm.isNonNullExpression(node)) {
-      counts.nonNull++;
+      addShortcut(node, "nonNull");
     }
 
     if (tsm.isPropertyDeclaration(node) && node.exclamationToken) {
       if (tsm.canHaveDecorators(node) && (tsm.getDecorators(node)?.length ?? 0) > 0) {
-        counts.definiteAssignmentDecorated++;
+        addShortcut(node, "definiteAssignmentDecorated");
       } else {
-        counts.definiteAssignment++;
+        addShortcut(node, "definiteAssignment");
       }
     }
 
     if (tsm.isVariableDeclaration(node) && node.exclamationToken) {
-      counts.definiteAssignment++;
+      addShortcut(node, "definiteAssignment");
     }
 
     tsm.forEachChild(node, visit);
@@ -85,7 +97,7 @@ export function countGuards(tsm: TsModule, fileName: string, text: string): Guar
     if (leading) {
       for (const range of leading) {
         if (!seenComments.has(range.pos)) {
-          processComment(text.slice(range.pos, range.end));
+          processComment(range.pos, text.slice(range.pos, range.end));
           seenComments.add(range.pos);
         }
       }
@@ -98,23 +110,32 @@ export function countGuards(tsm: TsModule, fileName: string, text: string): Guar
     if (trailing) {
       for (const range of trailing) {
         if (!seenComments.has(range.pos)) {
-          processComment(text.slice(range.pos, range.end));
+          processComment(range.pos, text.slice(range.pos, range.end));
           seenComments.add(range.pos);
         }
       }
     }
   }
 
-  function processComment(c: string): void {
-    if (c.includes("@ts-ignore")) counts.tsIgnore++;
-    if (c.includes("@ts-expect-error")) counts.tsExpectError++;
-    if (c.includes("@ts-nocheck")) counts.tsNocheck++;
-    if (c.includes("eslint-disable")) counts.eslintDisable++;
-    if (c.includes("NOSONAR")) counts.nosonar++;
+  function processComment(pos: number, c: string): void {
+    if (c.includes("@ts-ignore")) addShortcut(pos, "tsIgnore");
+    if (c.includes("@ts-expect-error")) addShortcut(pos, "tsExpectError");
+    if (c.includes("@ts-nocheck")) addShortcut(pos, "tsNocheck");
+    if (c.includes("eslint-disable")) addShortcut(pos, "eslintDisable");
+    if (c.includes("NOSONAR")) addShortcut(pos, "nosonar");
   }
 
   walk(sf);
 
+  shortcuts.sort((a, b) => a.line - b.line);
+  return shortcuts;
+}
+
+export function countGuards(tsm: TsModule, fileName: string, text: string): GuardCounts {
+  const counts = emptyCounts();
+  for (const shortcut of findShortcuts(tsm, fileName, text)) {
+    counts[shortcut.kind]++;
+  }
   return counts;
 }
 

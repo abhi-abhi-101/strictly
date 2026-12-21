@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { countGuards, emptyCounts, judgeGuard } from "../../src/prove/guard.js";
+import { countGuards, emptyCounts, findShortcuts, judgeGuard } from "../../src/prove/guard.js";
 import { loadTypeScript } from "../../src/prove/load-ts.js";
 
 const { ts } = loadTypeScript(process.cwd());
@@ -35,6 +35,79 @@ describe("guard", () => {
       definiteAssignment: 2,
       definiteAssignmentDecorated: 1,
       plainCast: 2,
+    });
+  });
+
+  describe("findShortcuts", () => {
+    it("finds shortcuts with lines and trimmed text", () => {
+      const source = [
+        "const a: any = 1;",
+        "const b = a as string;",
+        "const c = a as unknown as number;",
+        "const d = b!;",
+        "// @ts-ignore",
+        "let e!: string;",
+      ].join("\n");
+
+      const shortcuts = findShortcuts(ts, "test.ts", source);
+      const mapped = shortcuts.map((s) => ({ kind: s.kind, line: s.line }));
+      expect(mapped).toEqual([
+        { kind: "anyKeyword", line: 1 },
+        { kind: "plainCast", line: 2 },
+        { kind: "doubleCast", line: 3 },
+        { kind: "nonNull", line: 4 },
+        { kind: "tsIgnore", line: 5 },
+        { kind: "definiteAssignment", line: 6 },
+      ]);
+      expect(shortcuts[1]?.text).toBe("const b = a as string;");
+    });
+
+    it("ignores as const assertions", () => {
+      const source = "const x = [1] as const;";
+      const shortcuts = findShortcuts(ts, "test.ts", source);
+      expect(shortcuts).toEqual([]);
+    });
+
+    it("handles windows line endings correctly", () => {
+      const source = "const a: any = 1;\r\nconst b = a!;\r\n";
+      const shortcuts = findShortcuts(ts, "test.ts", source);
+      expect(shortcuts.map((s) => ({ kind: s.kind, line: s.line, text: s.text }))).toEqual([
+        { kind: "anyKeyword", line: 1, text: "const a: any = 1;" },
+        { kind: "nonNull", line: 2, text: "const b = a!;" },
+      ]);
+    });
+
+    it("matches countGuards results", () => {
+      const sample = `
+    // @ts-ignore
+    const a: any = 1;
+    /* eslint-disable-next-line no-console */
+    const b = a as unknown as string;
+    const c = (a as number) + 1;
+    const d = <string>a;
+    const e = a!;
+    const f = { x: 1 } as const;
+    let g!: number;
+    class K { @dec() p!: string; q!: number; }
+    function dec() { return (_t: object, _k: string) => {}; }
+    const s = '// @ts-ignore inside a string';
+    const t = 1; // NOSONAR
+    // @ts-expect-error at the end
+    `;
+      const counts = countGuards(ts, "sample.ts", sample);
+      expect(counts).toEqual({
+        anyKeyword: 1,
+        tsIgnore: 1,
+        tsExpectError: 1,
+        tsNocheck: 0,
+        eslintDisable: 1,
+        nosonar: 1,
+        doubleCast: 1,
+        nonNull: 1,
+        definiteAssignment: 2,
+        definiteAssignmentDecorated: 1,
+        plainCast: 2,
+      });
     });
   });
 
