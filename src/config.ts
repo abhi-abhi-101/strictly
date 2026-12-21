@@ -41,6 +41,18 @@ export const ConfigSchema = z.object({
     maxModelRequestsPerNight: z.number().int().nonnegative().default(0),
     paceSecondsBetweenItems: z.number().int().nonnegative().default(0),
   }).prefault({}),
+  models: z.object({
+    order: z.array(z.string().min(1))
+      .min(1)
+      .default(["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]),
+  }).prefault({}),
+  tirion: z.object({
+    command: z.string().min(1).default("tirion"),
+    settingsBase: z.string().min(1).default("config/tirion-night.toml"),
+    authFrom: z.string().min(1).default("~/.config/strictly/tirion-auth.toml"),
+    firstTurnRequests: z.number().int().positive().default(15),
+    repairTurnRequests: z.number().int().positive().default(10),
+  }).prefault({}),
   sonar: z.object({
     host: z.string().default("https://sonarcloud.io"),
     organization: z.string().min(1),
