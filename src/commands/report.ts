@@ -68,10 +68,12 @@ export function reporterFor(input: {
   return setup;
 }
 
+const DEFAULT_DEPS: ReportCommandDeps = { env: process.env, now: () => new Date() };
+
 export async function reportCommand(
   args: string[],
   io: Io,
-  deps: ReportCommandDeps = { env: process.env, now: () => new Date() },
+  deps: ReportCommandDeps = DEFAULT_DEPS,
 ): Promise<number> {
   let parsed;
   try {

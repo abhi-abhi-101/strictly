@@ -360,15 +360,17 @@ async function runNight(io: Io, deps: ShiftCommandDeps, setup: NightSetup): Prom
   }
 }
 
+const DEFAULT_DEPS: ShiftCommandDeps = {
+  loadTypeScript,
+  env: process.env,
+  now: () => new Date(),
+  sleep: (ms) => new Promise((resolve) => { setTimeout(resolve, ms); }),
+};
+
 export async function shiftCommand(
   args: string[],
   io: Io,
-  deps: ShiftCommandDeps = {
-    loadTypeScript,
-    env: process.env,
-    now: () => new Date(),
-    sleep: (ms) => new Promise((resolve) => { setTimeout(resolve, ms); }),
-  },
+  deps: ShiftCommandDeps = DEFAULT_DEPS,
 ): Promise<number> {
   let parsed;
   try {

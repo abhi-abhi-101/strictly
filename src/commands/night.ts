@@ -42,10 +42,18 @@ function onSignal(handler: (signal: NodeJS.Signals) => void): void {
   process.once("SIGTERM", () => handler("SIGTERM"));
 }
 
+const DEFAULT_DEPS: NightCommandDeps = {
+  spawnShift,
+  env: process.env,
+  now: () => new Date(),
+  sleep: (ms) => new Promise((resolve) => { setTimeout(resolve, ms); }),
+  onSignal,
+};
+
 export async function nightCommand(
   args: string[],
   io: Io,
-  deps: NightCommandDeps = { spawnShift, env: process.env, now: () => new Date(), sleep: (ms) => new Promise((resolve) => { setTimeout(resolve, ms); }), onSignal },
+  deps: NightCommandDeps = DEFAULT_DEPS,
 ): Promise<number> {
   let parsed;
   try {
