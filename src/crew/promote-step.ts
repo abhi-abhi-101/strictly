@@ -26,12 +26,13 @@ export type PromoteStepDeps = {
 
 export function locksOf(gate: GateOutput, proofCheck: string): Locks {
   const ci = gate.checks.find((c) => c.name === proofCheck);
+  const checksPassed = gate.checksStatus === "passed";
   const ciProof =
     ci === undefined
       ? undefined
       : {
-          passed: ci.conclusion === "success" && gate.tier === "A",
-          detail: proofCheck + " " + ci.conclusion + ", tier " + gate.tier
+          passed: ci.conclusion === "success" && checksPassed && gate.tier === "A",
+          detail: proofCheck + " " + ci.conclusion + ", tier " + gate.tier + (checksPassed ? "" : ", checks " + gate.checksStatus)
         };
   const sonarGate =
     gate.sonar === undefined
