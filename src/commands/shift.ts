@@ -14,8 +14,7 @@ import { planQueue } from "../plan/planner.js";
 import { initialBrief } from "../plan/brief.js";
 import { createGitHubClient } from "../github/client.js";
 import { openPromotionLedger } from "../gate/promotion.js";
-import { readItemState } from "../crew/state.js";
-import { loadQueue, type NightCounts } from "../crew/night.js";
+import { loadQueue } from "../crew/night.js";
 import { runShift, countsText, type ShiftDeps } from "../crew/shift.js";
 import { runItemWorkflow, type ItemSteps } from "../crew/item-workflow.js";
 import { surveyStep, briefStep, fixStep, type StepContext } from "../crew/item-steps.js";
@@ -23,12 +22,14 @@ import { proveStep } from "../crew/prove-step.js";
 import { gateStep } from "../crew/gate-step.js";
 import { promoteStep } from "../crew/promote-step.js";
 import { surveyDeps, proveDeps, type Target } from "../crew/target.js";
-import { fixDeps, modelPool, repairDep, type TirionSetup } from "../crew/tirion-deps.js";
+import { currentModel, fixDeps, modelPool, repairDep, type TirionSetup } from "../crew/tirion-deps.js";
 import { gateDeps, promoteDeps, type GateSetup } from "../crew/gate-deps.js";
 import { localForge } from "../crew/local-forge.js";
 import { createSonarClient, type SonarClient } from "../sonar/client.js";
+import { morningReport } from "../report/morning.js";
 import type { WorkItem } from "../types.js";
 import type { Io } from "./io.js";
+import { reporterFor } from "./report.js";
 
 export type ShiftCommandDeps = {
   loadTypeScript: (dir: string) => { ts: TsModule; version: string };
@@ -166,32 +167,6 @@ function toolLog(log: RunLog, role: string): (event: string, data: Record<string
   };
 }
 
-async function writeReport(
-  runDir: string,
-  night: string,
-  counts: NightCounts,
-  stateDir: string,
-): Promise<string> {
-  fs.mkdirSync(runDir, { recursive: true });
-  const queue = loadQueue(stateDir, night);
-  const lines: string[] = [];
-  lines.push("# Night " + night);
-  lines.push("");
-  lines.push(countsText(counts));
-  lines.push("");
-  if (queue !== undefined) {
-    for (const item of queue.items) {
-      const state = readItemState(stateDir, item.id);
-      const st = state?.status ?? "open";
-      const rs = state?.reason === undefined ? "" : " (" + state.reason + ")";
-      lines.push("- " + item.id + ": " + st + rs);
-    }
-  }
-  const reportPath = path.join(runDir, "report.md");
-  fs.writeFileSync(reportPath, lines.join("\n") + "\n", "utf8");
-  return reportPath;
-}
-
 async function dryRun(
   io: Io,
   repoDir: string,
@@ -225,6 +200,9 @@ async function runNight(io: Io, deps: ShiftCommandDeps, setup: NightSetup): Prom
   const runDir = path.join(root, "runs", night);
   const log = RunLog.open(runDir, night, { redactor: new Redactor(secretValues(deps.env)) });
   const pool = modelPool(config.models.order);
+  const note = (text: string): void => {
+    log.append({ role: "reporter", type: "note", text });
+  };
 
   let targetCache: Promise<Target> | undefined;
   const targetAt = async (sha: string): Promise<Target> => {
@@ -316,7 +294,29 @@ async function runNight(io: Io, deps: ShiftCommandDeps, setup: NightSetup): Prom
       });
       return result.itemStatus;
     },
-    report: (n, counts) => writeReport(runDir, n, counts, stateDir),
+    report: async () => {
+      const reporter = reporterFor({
+        config,
+        root,
+        stateDir,
+        runDir,
+        night,
+        model: currentModel(pool),
+        command: deps.tirionCommand,
+        commandArgs: deps.tirionArgs,
+        note,
+      });
+      const result = await morningReport({
+        night,
+        stateDir,
+        runDir,
+        promotions,
+        ...(reporter === undefined ? {} : { reporter }),
+        ...(config.report.post ? { poster: { github, ledger } } : {}),
+        log: note,
+      });
+      return result.url ?? result.file;
+    },
     sleep: deps.sleep,
     now: deps.now,
   };
