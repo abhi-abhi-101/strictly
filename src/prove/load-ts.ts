@@ -16,9 +16,9 @@ function isTypeScript(m: unknown): m is TsModule {
     typeof m === "object" &&
     m !== null &&
     "version" in m &&
-    typeof (m as { version: unknown }).version === "string" &&
+    typeof m.version === "string" &&
     "createProgram" in m &&
-    typeof (m as { createProgram: unknown }).createProgram === "function"
+    typeof m.createProgram === "function"
   );
 }
 

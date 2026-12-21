@@ -23,12 +23,11 @@ export function canonicalJson(value: unknown): string {
     if (proto !== Object.prototype && proto !== null) {
       throw new TypeError(`Unsupported object type: ${value.constructor?.name}`);
     }
-    const obj = value as Record<string, unknown>;
-    const keys = Object.keys(obj).sort();
-    const parts = [];
-    for (const key of keys) {
-      if (obj[key] === undefined) continue;
-      parts.push(JSON.stringify(key) + ":" + canonicalJson(obj[key]));
+    const parts: string[] = [];
+    for (const [key, entry] of Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) {
+      if (entry !== undefined) {
+        parts.push(JSON.stringify(key) + ":" + canonicalJson(entry));
+      }
     }
     return "{" + parts.join(",") + "}";
   }

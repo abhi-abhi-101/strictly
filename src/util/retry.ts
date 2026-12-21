@@ -31,7 +31,10 @@ export async function retry<T>(
       }
 
       let delayMs: number;
-      const retryAfterMs = (error as { retryAfterMs?: number })?.retryAfterMs;
+      const retryAfterMs =
+        typeof error === "object" && error !== null && "retryAfterMs" in error && typeof error.retryAfterMs === "number"
+          ? error.retryAfterMs
+          : undefined;
       if (typeof retryAfterMs === "number" && retryAfterMs >= 0) {
         delayMs = Math.min(retryAfterMs, maxMs);
       } else {

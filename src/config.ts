@@ -89,7 +89,7 @@ export function parseConfig(raw: unknown): StrictlyConfig {
 
 export function loadConfig(options: { path?: string; envFile?: string } = {}): StrictlyConfig {
   if (options.envFile && fs.existsSync(options.envFile)) {
-    (process as NodeJS.Process & { loadEnvFile?: (path: string) => void }).loadEnvFile?.(options.envFile);
+    process.loadEnvFile(options.envFile);
   }
   const configPath = options.path ?? "strictly.config.json";
   let raw: unknown;

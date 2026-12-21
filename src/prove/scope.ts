@@ -26,12 +26,14 @@ export function parseStrictFiles(text: string): StrictFiles | null {
     if (obj === null || typeof obj !== "object" || Array.isArray(obj)) {
       return null;
     }
-    for (const value of Object.values(obj)) {
+    const result: StrictFiles = {};
+    for (const [key, value] of Object.entries(obj)) {
       if (!Array.isArray(value) || !value.every((item) => typeof item === "string")) {
         return null;
       }
+      result[key] = value;
     }
-    return obj as StrictFiles;
+    return result;
   } catch {
     return null;
   }
