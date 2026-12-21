@@ -69,6 +69,11 @@ describe("config", () => {
     expect(() => loadConfig({ path: p })).toThrow(/bad.json/);
   });
 
+  it('parses strictly.config.json', () => {
+    const config = loadConfig({ path: "strictly.config.json" });
+    expect(config).toBeDefined();
+  });
+
   it("secretValues", () => {
     expect(secretValues({ GITHUB_TOKEN: "x".repeat(12), SONAR_TOKEN: "", OTHER: "y" })).toEqual(["x".repeat(12)]);
   });
