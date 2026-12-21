@@ -65,6 +65,12 @@ export const ConfigSchema = z.object({
   gate: z.object({
     requiredChecks: z.array(z.string()).default(["build-test", "strictly-ratchet", "strictly-proof"]),
   }).prefault({}),
+  report: z.object({
+    agent: z.boolean().default(false),
+    post: z.boolean().default(true),
+    maxRequests: z.number().int().positive().default(4),
+    timeoutMin: z.number().int().positive().default(5),
+  }).prefault({}),
 });
 
 export type StrictlyConfig = z.infer<typeof ConfigSchema>;
