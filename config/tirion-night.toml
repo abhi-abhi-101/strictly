@@ -1,0 +1,19 @@
+# Tirion settings for night runs. The crew appends the [permissions] tables and
+# the key reference for each item: see src/migrate/night-settings.ts.
+schema_version = 1
+
+[update]
+check_enabled = false
+self_update_enabled = false
+
+[telemetry]
+enabled = false
+
+[traces]
+uploads_enabled = false
+
+[feedback]
+uploads_enabled = false
+
+[diagnostics]
+report_uploads_enabled = false

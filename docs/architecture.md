@@ -195,7 +195,7 @@ Receipts per head SHA (Omega cookbook, recipe 59):
   - The CI proof re-check is an `execution` verifier at `strong`, and the SonarQube gate a `static_analysis` verifier at `medium`; both are independent.
   - The Reviewer is a `model_judge` at `weak`, not independent.
   - A contract for subject kind `code` requires `medium` and allows only `execution` and `static_analysis`.
-- With both high receipts passing, the kernel promotes. A failed receipt rejects (`failed_receipt`), a model-only review rejects (`weak_only_verification`), and no receipts return "needs human" (`no_receipt`). The spike in `spikes/k2-omega.ts` checks all four cases.
+- With both high receipts passing, the kernel promotes. A failed receipt rejects (`failed_receipt`), a model-only review rejects (`weak_only_verification`), and no receipts return "needs human" (`no_receipt`). The Omega check in `spikes/omega-check.ts` covers all four cases.
 - Tier A needs both high receipts passed; Tier B always ends as "needs human".
 - Each decision is appended to the promotion ledger from `createPromotionLedger`: a hash-chained JSONL file in `state/` with its own `verifyChain`, which `verify-run` calls. It detects an edited entry but not a removed last entry, so the morning report records the ledger size and the hash of the last entry.
 

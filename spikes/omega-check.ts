@@ -68,14 +68,14 @@ function printTable(): void {
     console.log(`${row.check} | ${row.expected} | ${row.actual} | ${row.pass ? "PASS" : "FAIL"}`);
   }
   const passed = rows.filter(r => r.pass).length;
-  console.log(`K2: ${passed} of ${rows.length} checks passed`);
+  console.log(`Omega check: ${passed} of ${rows.length} checks passed`);
 }
 
 function itemTools(dir: string, variant: string): ToolDefinition[] {
   const effectsLog = path.join(dir, "effects.log");
   return ITEM_STEPS.map(step => ({
-    name: "k2_" + step,
-    description: "K2 spike step " + step,
+    name: "check_" + step,
+    description: "Omega check step " + step,
     inputSchema: { type: "object", additionalProperties: true },
     annotations: (variant === "plain" && step === "fix") ? {} : { idempotent: true },
     execute: async (): Promise<JsonValue> => {
@@ -99,11 +99,11 @@ async function itemSetup(dir: string, variant: string) {
     ...ITEM_STEPS.map((step, i) => toolStep(step, tools[i], { arguments: { item: "a1" } })),
     outputStep("output")
   ];
-  const wf = defineWorkflow({ id: "k2-item", name: "k2 item", steps });
+  const wf = defineWorkflow({ id: "check-item", name: "check item", steps });
   const journal = await SqliteOmegaDurableTaskJournalStore.open(path.join(dir, "journal.db"));
   const runner = new AgentWorkflowRunner({
     runtime,
-    journal: { store: journal, runId: "k2:item:a1" },
+    journal: { store: journal, runId: "check:item:a1" },
     onCheckpoint: (checkpoint: AgentWorkflowCheckpoint) => {
       const file = path.join(dir, "item.ckpt.json");
       fs.writeFileSync(file + ".tmp", JSON.stringify(checkpoint));
@@ -113,7 +113,7 @@ async function itemSetup(dir: string, variant: string) {
   return { runner, workflow: wf.workflow, journal };
 }
 
-async function part1(dir: string, variant: string): Promise<void> {
+async function itemResume(dir: string, variant: string): Promise<void> {
   fs.mkdirSync(dir, { recursive: true });
   const run = runChild(["--item-run", dir, variant]);
   const started = await waitForFile(path.join(dir, "fix-started"), 60000);
@@ -166,7 +166,7 @@ function epochSteps(dir: string) {
   }));
 }
 
-async function part2(dir: string): Promise<void> {
+async function nightRecovery(dir: string): Promise<void> {
   fs.mkdirSync(dir, { recursive: true });
   const journalPath = path.join(dir, "epoch.db");
   const effectsLog = path.join(dir, "epoch-effects.log");
@@ -181,7 +181,7 @@ async function part2(dir: string): Promise<void> {
   record("epoch child killed during item:b", "killed", String(started), started);
 
   const journal = await SqliteOmegaDurableTaskJournalStore.open(journalPath);
-  const replay = await replayOmegaDurableTaskEpoch({ taskId: "k2:night", epochId: "k2:night:e1", journal, expectedStepIds: ["plan", "item:a", "item:b", "report"] });
+  const replay = await replayOmegaDurableTaskEpoch({ taskId: "check:night", epochId: "check:night:e1", journal, expectedStepIds: ["plan", "item:a", "item:b", "report"] });
   journal.close();
 
   const itemB = replay.steps.find(s => s.stepId === "item:b");
@@ -213,16 +213,16 @@ async function part2(dir: string): Promise<void> {
   record("report ran once", "1", String(rCount), rCount === 1);
 }
 
-async function part3(dir: string): Promise<void> {
+async function promotion(dir: string): Promise<void> {
   fs.mkdirSync(dir, { recursive: true });
-  const subject = { kind: "code", id: "item-a1", ref: "commit-k2" };
+  const subject = { kind: "code", id: "item-a1", ref: "commit-a1" };
   const ledgerFile = path.join(dir, "ledger.jsonl");
 
   function makeReceipt(id: string, verifier: GroundTruthVerifier, status: "passed" | "failed") {
     return createGroundTruthReceipt({ 
       subject, 
       verifier, 
-      checks: [{ id: id + "-check", status, assertions: ["K2 spike check " + id] }] 
+      checks: [{ id: id + "-check", status, assertions: ["Omega check " + id] }] 
     });
   }
 
@@ -268,20 +268,20 @@ async function part3(dir: string): Promise<void> {
 async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0) {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "k2-"));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "omega-check-"));
     console.log(`Driver mode. Working in: ${tmp}`);
     try {
-      await part1(path.join(tmp, "p1-idem"), "idem");
-    } catch (e) { record("part 1 idem", "runs", String(e), false); }
+      await itemResume(path.join(tmp, "item-idem"), "idem");
+    } catch (e) { record("item resume, idempotent fix", "runs", String(e), false); }
     try {
-      await part1(path.join(tmp, "p1-plain"), "plain");
-    } catch (e) { record("part 1 plain", "runs", String(e), false); }
+      await itemResume(path.join(tmp, "item-plain"), "plain");
+    } catch (e) { record("item resume, plain fix", "runs", String(e), false); }
     try {
-      await part2(path.join(tmp, "p2"));
-    } catch (e) { record("part 2", "runs", String(e), false); }
+      await nightRecovery(path.join(tmp, "night"));
+    } catch (e) { record("night recovery", "runs", String(e), false); }
     try {
-      await part3(path.join(tmp, "p3"));
-    } catch (e) { record("part 3", "runs", String(e), false); }
+      await promotion(path.join(tmp, "promotion"));
+    } catch (e) { record("promotion", "runs", String(e), false); }
     printTable();
     process.exitCode = rows.every(r => r.pass) ? 0 : 1;
   } else {
@@ -296,14 +296,14 @@ async function main() {
         let receipt;
         if (isResume) {
           receipt = await runOmegaDurableTaskEpoch({ 
-            taskId: "k2:night", 
-            epochId: "k2:night:e1", 
+            taskId: "check:night", 
+            epochId: "check:night:e1", 
             journal, 
             steps: epochSteps(dir), 
             takeOverStepIds: takeover ? ["item:b"] : undefined 
           });
         } else {
-          receipt = await runOmegaDurableTaskEpoch({ taskId: "k2:night", epochId: "k2:night:e1", journal, steps: epochSteps(dir) });
+          receipt = await runOmegaDurableTaskEpoch({ taskId: "check:night", epochId: "check:night:e1", journal, steps: epochSteps(dir) });
         }
         
         const summary = { 

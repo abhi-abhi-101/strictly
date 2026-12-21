@@ -19,7 +19,7 @@ export function verifyRun(runDir: string, options: { untouchedHours?: number; ma
   const eventsPath = `${runDir}/events.jsonl`;
   const report: VerifyRunReport = { runDir, events: 0, checks: [], untouchedMs: 0, pass: true };
 
-  // 1. events readable
+  // every line parses
   if (!fs.existsSync(eventsPath)) {
     report.checks.push({ name: "events readable", pass: false, detail: "file not found" });
     report.pass = false;
@@ -44,7 +44,7 @@ export function verifyRun(runDir: string, options: { untouchedHours?: number; ma
   report.events = events.length;
   if (report.checks.length === 0) report.checks.push({ name: "events readable", pass: true, detail: `${events.length} events` });
 
-  // 2. chain intact
+  // the hash chain is intact
   let chainOk = true;
   let prevHash = GENESIS_HASH;
   for (let i = 0; i < events.length; i++) {
@@ -63,7 +63,7 @@ export function verifyRun(runDir: string, options: { untouchedHours?: number; ma
   if (chainOk) report.checks.push({ name: "chain intact", pass: true, detail: "all hashes valid" });
   else report.pass = false;
 
-  // 3. seq contiguous
+  // seq has no holes
   let seqOk = true;
   for (let i = 0; i < events.length; i++) {
     if (events[i].seq !== i + 1) {
@@ -74,7 +74,7 @@ export function verifyRun(runDir: string, options: { untouchedHours?: number; ma
   if (seqOk) report.checks.push({ name: "seq contiguous", pass: true, detail: "seqs valid" });
   else report.pass = false;
 
-  // 4. timestamps monotonic
+  // timestamps never go backwards
   let timeOk = true;
   for (let i = 1; i < events.length; i++) {
     if (Date.parse(events[i].ts) < Date.parse(events[i-1].ts)) {
@@ -85,7 +85,7 @@ export function verifyRun(runDir: string, options: { untouchedHours?: number; ma
   if (timeOk) report.checks.push({ name: "timestamps monotonic", pass: true, detail: "times valid" });
   else report.pass = false;
 
-  // 5. untouched span
+  // the longest untouched span
   let longestSpanMs = 0;
   let longestSpanRange: { from: Date; to: Date } | undefined;
   

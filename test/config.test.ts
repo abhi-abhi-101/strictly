@@ -29,6 +29,9 @@ describe("config", () => {
     
     expect(parsed.limits.nightHours).toBe(7);
     expect(parsed.limits.maxModelRequestsPerNight).toBe(0);
+    expect(parsed.models.order).toEqual(["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]);
+    expect(parsed.tirion.firstTurnRequests).toBe(15);
+    expect(parsed.tirion.settingsBase).toBe("config/tirion-night.toml");
     expect(parsed.jobs.types.enabled).toBe(false);
     expect(parsed.jobs.sonar.rules.length).toBe(5);
     expect(parsed.ratchet.flags).toEqual(["noImplicitAny", "strictNullChecks"]);
@@ -48,6 +51,12 @@ describe("config", () => {
     const config = { target: { repoDir: "a", githubRepo: "o/r" }, git: { authorEmail: "a@b.c" }, sonar: { organization: "o", projectKeyTarget: "t", projectKeyCrew: "c" }, ratchet: { flags: ["noImplicitAny", "noImplicitAny"] } };
     const p = writeConfig("test.json", config);
     expect(() => loadConfig({ path: p })).toThrow(/flags must not repeat/);
+  });
+
+  it("rejects an empty model order", () => {
+    const config = { target: { repoDir: "a", githubRepo: "o/r" }, git: { authorEmail: "a@b.c" }, sonar: { organization: "o", projectKeyTarget: "t", projectKeyCrew: "c" }, models: { order: [] } };
+    const p = writeConfig("test.json", config);
+    expect(() => loadConfig({ path: p })).toThrow(/models\.order/);
   });
 
   it("validates author email", () => {

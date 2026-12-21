@@ -117,9 +117,9 @@ export async function surveyCommand(
 
     let shortcutFileCount = 0;
     let shortcutTotal = 0;
-    let ageA = 0; // < 30
-    let ageB = 0; // < 365
-    let ageC = 0; // rest
+    let underMonth = 0;
+    let underYear = 0;
+    let older = 0;
 
     for (const fileShortcuts of result.shortcuts) {
       if (fileShortcuts.shortcuts.length > 0) {
@@ -127,11 +127,11 @@ export async function surveyCommand(
         for (const s of fileShortcuts.shortcuts) {
           shortcutTotal++;
           if (s.ageDays < 30) {
-            ageA++;
+            underMonth++;
           } else if (s.ageDays < 365) {
-            ageB++;
+            underYear++;
           } else {
-            ageC++;
+            older++;
           }
         }
       }
@@ -143,11 +143,11 @@ export async function surveyCommand(
         " files, " +
         shortcutTotal +
         " shortcuts (" +
-        ageA +
+        underMonth +
         " under 30 days, " +
-        ageB +
+        underYear +
         " under a year, " +
-        ageC +
+        older +
         " older)\n",
     );
 

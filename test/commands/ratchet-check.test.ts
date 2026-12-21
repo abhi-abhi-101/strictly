@@ -37,7 +37,7 @@ describe("ratchet-check command", { timeout: 60000 }, () => {
     fs.rmSync(dir, { recursive: true, force: true });
   });
 
-  it("case 1: valid strict-files PASS", async () => {
+  it("passes when every listed file is strict-clean", async () => {
     fs.writeFileSync(path.join(dir, "strict-files.json"), '{"noImplicitAny": ["src/a.ts"], "strictNullChecks": []}');
     const code = await ratchetCheckCommand(["--repo-dir", dir], { stdout, stderr }, deps);
     expect(code).toBe(0);
@@ -45,7 +45,7 @@ describe("ratchet-check command", { timeout: 60000 }, () => {
     expect(stdout.output).toContain("ratchet-check: PASS");
   });
 
-  it("case 2: valid strict-files FAIL with errors", async () => {
+  it("fails and names a listed file that has errors", async () => {
     fs.writeFileSync(path.join(dir, "strict-files.json"), '{"noImplicitAny": ["src/a.ts", "src/b.ts"], "strictNullChecks": []}');
     const code = await ratchetCheckCommand(["--repo-dir", dir], { stdout, stderr }, deps);
     expect(code).toBe(1);
@@ -53,40 +53,40 @@ describe("ratchet-check command", { timeout: 60000 }, () => {
     expect(stdout.output).toContain("ratchet-check: FAIL");
   });
 
-  it("case 3: no strict-files.json", async () => {
+  it("has nothing to check without strict-files.json", async () => {
     const code = await ratchetCheckCommand(["--repo-dir", dir], { stdout, stderr }, deps);
     expect(code).toBe(0);
     expect(stdout.output).toContain("nothing to check");
   });
 
-  it("case 4: listed but missing", async () => {
+  it("fails when a listed file does not exist", async () => {
     fs.writeFileSync(path.join(dir, "strict-files.json"), '{"noImplicitAny": ["src/missing.ts"]}');
     const code = await ratchetCheckCommand(["--repo-dir", dir], { stdout, stderr }, deps);
     expect(code).toBe(1);
     expect(stdout.output).toContain("listed but missing");
   });
 
-  it("case 5: not json / does not parse", async () => {
+  it("fails when strict-files.json does not parse", async () => {
     fs.writeFileSync(path.join(dir, "strict-files.json"), "not json");
     const code = await ratchetCheckCommand(["--repo-dir", dir], { stdout, stderr }, deps);
     expect(code).toBe(1);
     expect(stderr.output).toContain("does not parse");
   });
 
-  it("case 6: unknown flag", async () => {
+  it("fails on an unknown flag in strict-files.json", async () => {
     fs.writeFileSync(path.join(dir, "strict-files.json"), '{"strictFunctionTypes": []}');
     const code = await ratchetCheckCommand(["--repo-dir", dir], { stdout, stderr }, deps);
     expect(code).toBe(1);
     expect(stderr.output).toContain("unknown flag strictFunctionTypes");
   });
 
-  it("case 7: bogus argument", async () => {
+  it("rejects an unknown argument with the usage text", async () => {
     const code = await ratchetCheckCommand(["--repo-dir", dir, "--bogus"], { stdout, stderr }, deps);
     expect(code).toBe(2);
     expect(stderr.output).toContain("Usage: strictly ratchet-check");
   });
 
-  it("case 8: help / run help contains ratchet-check", async () => {
+  it("lists ratchet-check in the help", async () => {
     await run(["help"], stdout, stderr);
     expect(stdout.output).toContain("ratchet-check");
   });
