@@ -3,7 +3,7 @@ import * as path from "node:path";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import { Writable } from "node:stream";
-import { shiftCommand } from "../../src/commands/shift.js";
+import { isLocalPath, shiftCommand } from "../../src/commands/shift.js";
 import type { ShiftCommandDeps } from "../../src/commands/shift.js";
 import type { Io } from "../../src/commands/io.js";
 import { loadTypeScript } from "../../src/prove/load-ts.js";
@@ -123,11 +123,29 @@ describe("strictly shift", { timeout: 120000 }, () => {
     const c2 = await shiftCommand([...cfg, "--max-items", "0"], io, deps({}));
     expect(c2).toBe(2);
     expect(stderr.data).toContain("Usage: strictly shift");
+    expect(stderr.data).toContain("[--local]");
   });
 
   it("reports a config error", async () => {
     const code = await shiftCommand(["--config", path.join(root, "nonexistent.json")], io, deps({}));
     expect(code).toBe(1);
     expect(stderr.data.startsWith("strictly shift: ")).toBe(true);
+  });
+
+  it("tells a local path from a remote URL", () => {
+    expect(isLocalPath("/tmp/remote.git")).toBe(true);
+    expect(isLocalPath("../remote.git")).toBe(true);
+    expect(isLocalPath("file:///tmp/remote.git")).toBe(true);
+    expect(isLocalPath("https://github.com/octo/target.git")).toBe(false);
+    expect(isLocalPath("git@github.com:octo/target.git")).toBe(false);
+    expect(isLocalPath("github.com:octo/target.git")).toBe(false);
+  });
+
+  it("refuses a local night when the origin is on GitHub", async () => {
+    await git(path.join(root, "target"), ["remote", "set-url", "origin", "git@github.com:octo/target.git"]);
+    const code = await shiftCommand([...cfg, "--local"], io, deps({}));
+    expect(code).toBe(1);
+    expect(stderr.data).toContain("--local needs a target whose origin is a folder on this machine");
+    expect(fs.existsSync(path.join(root, "target", ".strictly", "wt", "night-base"))).toBe(false);
   });
 });

@@ -7,7 +7,7 @@ import { nightId } from "../util/time.js";
 import { Redactor } from "../util/redact.js";
 import { RunLog } from "../log/runlog.js";
 import { Ledger } from "../ledger/ledger.js";
-import { fetchBase, addWorktree, resetWorktree, removeWorktree } from "../git/worktree.js";
+import { fetchBase, addWorktree, resetWorktree, removeWorktree, git } from "../git/worktree.js";
 import { STRICT_FILES, parseStrictFiles } from "../prove/scope.js";
 import { survey } from "../survey/surveyor.js";
 import { planQueue } from "../plan/planner.js";
@@ -25,6 +25,7 @@ import { promoteStep } from "../crew/promote-step.js";
 import { surveyDeps, proveDeps, type Target } from "../crew/target.js";
 import { fixDeps, modelPool, repairDep, type TirionSetup } from "../crew/tirion-deps.js";
 import { gateDeps, promoteDeps, type GateSetup } from "../crew/gate-deps.js";
+import { localForge } from "../crew/local-forge.js";
 import { createSonarClient, type SonarClient } from "../sonar/client.js";
 import type { WorkItem } from "../types.js";
 import type { Io } from "./io.js";
@@ -41,7 +42,11 @@ export type ShiftCommandDeps = {
   pollMs?: number;
 };
 
-const USAGE = "Usage: strictly shift [--config <file>] [--dry-run] [--max-items <n>]";
+const USAGE = "Usage: strictly shift [--config <file>] [--dry-run] [--local] [--max-items <n>]";
+
+export function isLocalPath(url: string): boolean {
+  return url.startsWith("file://") || !/^[^/]*:/.test(url);
+}
 
 type NightSetup = {
   config: StrictlyConfig;
@@ -52,7 +57,8 @@ type NightSetup = {
   ts: TsModule;
   sonar: { client: SonarClient; projectKey: string } | undefined;
   maxItems: number;
-  token: string;
+  github: GateSetup["github"];
+  local: boolean;
 };
 
 function readStrictFiles(dir: string): Record<string, string[]> {
@@ -213,8 +219,7 @@ async function dryRun(
 }
 
 async function runNight(io: Io, deps: ShiftCommandDeps, setup: NightSetup): Promise<number> {
-  const { config, root, repoDir, stateDir, night, ts, sonar, maxItems, token } = setup;
-  const github = deps.github?.(token, config.target.githubRepo) ?? createGitHubClient({ token, repo: config.target.githubRepo });
+  const { config, root, repoDir, stateDir, night, ts, sonar, maxItems, github, local } = setup;
   const ledger = Ledger.open(path.join(stateDir, "ledger.db"));
   const promotions = openPromotionLedger(path.join(stateDir, "promotions.jsonl"));
   const runDir = path.join(root, "runs", night);
@@ -275,7 +280,7 @@ async function runNight(io: Io, deps: ShiftCommandDeps, setup: NightSetup): Prom
         repoDir,
         itemWt: t.itemWt,
         tsconfig: config.target.buildTsconfig,
-        requiredChecks: config.gate.requiredChecks,
+        requiredChecks: local ? [] : config.gate.requiredChecks,
         proofCheck: "strictly-proof",
         gateTimeoutMs: config.limits.gateTimeoutMin * 60000,
         pollMs: deps.pollMs ?? 30000,
@@ -374,6 +379,7 @@ export async function shiftCommand(
       options: {
         config: { type: "string" },
         "dry-run": { type: "boolean" },
+        local: { type: "boolean" },
         "max-items": { type: "string" },
       },
       strict: true,
@@ -399,30 +405,30 @@ export async function shiftCommand(
     const night = nightId(deps.now());
     const maxItems = maxItemsVal !== undefined ? Number(maxItemsVal) : config.limits.maxItemsPerNight;
     const ts = deps.loadTypeScript(repoDir).ts;
-    const sonar = sonarSetup(config, deps.env);
+    const sonar = parsed.values.local ? undefined : sonarSetup(config, deps.env);
 
     if (parsed.values["dry-run"]) {
       return await dryRun(io, repoDir, night, (dir) => planAt(dir, ts, config, sonar, maxItems, deps.now().getTime()), config.target.baseBranch);
     }
 
     requireNightLimits(config);
+    const setup = { config, root, repoDir, stateDir, night, ts, sonar, maxItems };
+    if (parsed.values.local) {
+      const origin = await git(repoDir, ["remote", "get-url", "origin"]);
+      if (!isLocalPath(origin)) {
+        io.stderr.write("strictly shift: --local needs a target whose origin is a folder on this machine, not " + origin + "\n");
+        return 1;
+      }
+      return await runNight(io, deps, { ...setup, github: localForge(path.join(stateDir, "local-forge.json")), local: true });
+    }
+
     const token = deps.env.GITHUB_TOKEN;
     if (!token || token.trim() === "") {
       io.stderr.write("strictly shift: GITHUB_TOKEN is not set\n");
       return 1;
     }
-
-    return await runNight(io, deps, {
-      config,
-      root,
-      repoDir,
-      stateDir,
-      night,
-      ts,
-      sonar,
-      maxItems,
-      token,
-    });
+    const github = deps.github?.(token, config.target.githubRepo) ?? createGitHubClient({ token, repo: config.target.githubRepo });
+    return await runNight(io, deps, { ...setup, github, local: false });
   } catch (e: unknown) {
     io.stderr.write("strictly shift: " + (e instanceof Error ? e.message : String(e)) + "\n");
     return 1;

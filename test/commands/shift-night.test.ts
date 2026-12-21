@@ -9,6 +9,7 @@ import type { Io } from "../../src/commands/io.js";
 import { loadTypeScript } from "../../src/prove/load-ts.js";
 import { git } from "../../src/git/worktree.js";
 import { nightId } from "../../src/util/time.js";
+import { readForge } from "../../src/crew/local-forge.js";
 import type { GateSetup } from "../../src/crew/gate-deps.js";
 import type { PullRequest, CheckRun } from "../../src/github/client.js";
 
@@ -266,5 +267,26 @@ describe("a night of the crew", { timeout: 180000 }, () => {
     const reportPath = path.join(root, "runs", nightId(new Date()), "report.md");
     const reportContent = fs.readFileSync(reportPath, "utf8");
     expect(reportContent).toContain("skipped (Tirion stopped: rate_limited (daily limit))");
+  });
+
+  it("runs a local night with no tokens and keeps the pull request in the state folder", async () => {
+    const github = fakeGitHub();
+    const scriptPath = script([{ scenario: "ok", writes: typed }]);
+    const code = await shiftCommand([...cfg, "--local"], io, { ...deps(scriptPath, github), env: {} });
+    expect(stderr.data).toBe("");
+    expect(code).toBe(0);
+    expect(stdout.data).toContain("1 for a person");
+    expect(github.created.length).toBe(0);
+    const forge = readForge(path.join(root, "state", "local-forge.json"));
+    expect(forge.prs.length).toBe(1);
+    expect(forge.prs[0].title).toBe("strictly(ratchet): src/util.ts");
+    expect(forge.prs[0].html_url).toBe("local:pull/1");
+    expect(forge.prs[0].labels).toContain("needs-human");
+    expect(forge.comments.some(c => c.n === 1 && c.marker === "<!-- strictly:gate -->")).toBe(true);
+    const remoteLs = await git(root, ["ls-remote", path.join(root, "remote.git")]);
+    expect(remoteLs).toContain("refs/heads/" + forge.prs[0].head.ref);
+    const reportPath = path.join(root, "runs", nightId(new Date()), "report.md");
+    const reportContent = fs.readFileSync(reportPath, "utf8");
+    expect(reportContent).toContain("- ratchet:noImplicitAny:src/util.ts: needs_human");
   });
 });
