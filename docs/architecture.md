@@ -225,7 +225,7 @@ Receipts per head SHA (Omega cookbook, recipe 59):
   - Omega enforces this: on resume, the item runner's journal refuses to run a started tool step again unless its tool is annotated `idempotent` or read-only ("its external effect is indeterminate"). Every tool step carries the annotation, and `fix` earns it by resetting the worktree first.
   - A night epoch step that was running when the process died keeps its claim for ten minutes. The supervisor checks that the old process is gone (the lock file names a process that no longer exists) and passes that step in `takeOverStepIds`, so the night goes on at once.
   - `fix` after a kill: reset the worktree to the base SHA and start a fresh Tirion session with the same brief. Resuming the interrupted session would give Tirion a history that no longer matches the files. The interrupted session ID stays in the ledger.
-  - Either way, no finished step is repeated.
+  - A step that finished is never run again; only the step that was in flight runs again.
 
 ### 7.2 Side effects (no duplicates)
 - Every side effect (push, PR, label, comment, merge, issue, report) is journaled: first an intent row, then a done row with the result, keyed by `<night>:<item>:<effect>[:<round>]`.
@@ -279,16 +279,15 @@ For each night, the folder `runs/<YYYY-MM-DD>/` holds:
 
 `runs/night-shift.log` is a copy of the submitted night's log, at the path the sample uses.
 - Human log line:
-  - format: `YYYY-MM-DD HH:mm:ss IST [role] message`, e.g. `[migrator] ratchet lib/x.ts, step 3/6: Tirion session 7c1e finished`;
+  - format: `YYYY-MM-DD HH:mm:ss IST  [role]  message`, e.g. `[migrator]  ratchet lib/x.ts, step 3/6: Tirion session 7c1e finished`;
   - phrases from the sample log are used exactly: `process stopped`, `picked up again from step N of M`, `quality gate: PASSED`, `morning report sent`.
-- Event: `{ seq, ts, night, item?, step?, role, type, data, prevHash, hash }`, where `hash = sha256(prevHash + canonicalJSON(event without hash))`.
-  - Types: `night.start`, `night.resume`, `process.stopped`, `step.start`, `step.done`, `handoff`, `tirion.session`, `proof.result`, `pr.opened`, `checks.result`, `gate.result`, `repair.requested`, `promotion.decision`, `pr.merged`, `item.done`, `heartbeat` (every 5 min), `untouched.reached`, `auto-restart`, `manual`, `report.sent`, `night.end`.
-- `npm run verify-run -- runs/<night>` checks:
-  - the chain is intact and timestamps are monotonic;
-  - the longest untouched span is at least 6 hours, with no `manual` events inside it;
-  - no gap over 15 minutes;
-  - the promotion ledger passes `verifyChain`;
-  - online (`--online`): every `pr.opened`/`pr.merged` exists on GitHub with the same head SHA, and every merged PR passes the provenance check.
+- Event: `{ seq, ts, night, item?, step?, role, type, text, data, prevHash, hash }`, where `text` is the message of the human log line and `hash = sha256(prevHash + canonicalJSON(event without hash))`.
+  - Types: `night.start`, `night.resume`, `process.stopped`, `step.start`, `step.done`, `handoff`, `tirion.session`, `proof.result`, `pr.opened`, `checks.result`, `gate.result`, `repair.requested`, `promotion.decision`, `pr.merged`, `item.done`, `heartbeat` (every 5 min), `untouched.reached`, `auto-restart`, `manual`, `report.sent`, `night.end`, and `note` for the log's own remarks, such as a line torn by a crash that was moved to `events.jsonl.torn`.
+- `npm run verify-run -- runs/<night>` prints one line per check and exits 1 if any fails:
+  - every line of `events.jsonl` parses, the chain is intact, `seq` has no holes and timestamps never go backwards;
+  - the longest untouched span is at least 6 hours (`--untouched-hours`). A gap over 15 minutes (`--max-gap-minutes`) or a `manual` event ends a span;
+  - added with the Gatekeeper: the promotion ledger passes `verifyChain`, and its length matches the count in the morning report;
+  - added with the GitHub client (`--online`): every `pr.opened`/`pr.merged` exists on GitHub with the same head SHA, and every merged PR passes the provenance check.
 
 ## 10. Tirion integration
 The night command, for Tirion 0.5.0:
