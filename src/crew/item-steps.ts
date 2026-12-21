@@ -46,7 +46,7 @@ type StepWork = {
   };
 };
 
-async function runStep(
+export async function runStep(
   ctx: StepContext,
   id: string,
   step: ItemStep,
