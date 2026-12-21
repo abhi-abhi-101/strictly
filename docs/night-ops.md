@@ -31,13 +31,13 @@ This is the checklist for the person who starts a night. After the start there i
 
 5. Check `strictly.config.json`: the target folder and GitHub name, the build tsconfig, the flags, and the limits. `limits.maxModelRequestsPerNight` must be above 0, or the night refuses to start. Set `report.agent` to `true` if the Reporter agent should write the report's paragraph.
 
-6. Look at tonight's queue without changing anything:
+6. Look at tonight's queue. The dry run opens no pull request and leaves the target's branches alone; it fetches `main` into the target folder and adds a worktree that it removes again:
 
    ```sh
    node dist/cli.js shift --dry-run
    ```
 
-   The dry run plans from the survey alone. The night itself also leaves out files whose crew pull request from an earlier night is still open, and sets aside items that failed on two earlier nights, so after the first night its queue can be shorter than the dry run's.
+   The dry run plans from the survey alone. The night itself also leaves out files whose crew pull request from an earlier night still waits for a person, and sets aside items that failed on two earlier nights, so after the first night its queue can be shorter than the dry run's.
 
 7. Make sure no stop file is left from an earlier night: `ls state/STOP` should say the file does not exist.
 
@@ -49,7 +49,7 @@ In a terminal that will stay open (tmux is a good idea):
 npm run night
 ```
 
-The supervisor starts the shift and starts it again if it crashes, up to five times, with longer pauses each time. From here on, leave it alone: a keypress, a restart or a config edit ends the untouched stretch. Node prints an ExperimentalWarning for its built-in SQLite module each time the shift starts; that is expected.
+The supervisor starts the shift and starts it again if it crashes, up to five times, with longer pauses each time. From here on, leave it alone. Restarting an unfinished night or stopping it with Ctrl-C is logged as a person stepping in, and it ends the untouched stretch. Other changes, such as a config edit, are not logged, so make none. Node prints an ExperimentalWarning for its built-in SQLite module each time the shift starts; that is expected.
 
 ## Watch
 
@@ -59,7 +59,7 @@ Reading never touches the crew:
 tail -f runs/<night>/night-shift.log
 ```
 
-`<night>` is the date the night started, in India time.
+`<night>` is a date in India time. A night runs from noon to noon, so a night started before noon carries the date of the day before.
 
 ## Stop
 
@@ -69,7 +69,7 @@ Only for a safety problem, such as a leaked secret or the wrong repository:
 touch state/STOP
 ```
 
-The shift finishes the item it is working on, starts no new one, and writes the morning report. The night then does not count as untouched.
+The shift finishes the item it is working on, starts no new one, and writes the morning report. Every item left is logged as skipped because of the STOP file, so the log shows where the night was stopped.
 
 ## Pull the plug
 
@@ -79,12 +79,12 @@ Anyone can run the same test on a small example target:
 
 ```sh
 npm run plug-test                     # with Tirion installed
-npm run plug-test -- --fake-tirion    # without Tirion; every line says so
+npm run plug-test -- --fake-tirion    # without Tirion; the output marks it as fake
 ```
 
 ## Morning
 
-- The night ends after `limits.nightHours`. The log ends with "morning report sent" and the night's last line.
+- The night ends when its queue is done, after `limits.nightHours`, when the night's cap of model requests is reached or when every model has used its daily quota; the item in progress finishes first. The log ends with "morning report sent" and the night's last line.
 - The report is `runs/<night>/report.md`, and it is posted as the issue "Strictly morning report <night>" in the target repository. `runs/<night>/facts.json` holds every number the report uses.
 - Check the run log and keep the result next to it:
 

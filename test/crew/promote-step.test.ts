@@ -288,6 +288,32 @@ describe("promote step", () => {
     });
   });
 
+  it("fails the CI lock when another required check failed on the head", () => {
+    const result = locksOf(
+      {
+        ...passedGate,
+        checks: [
+          { name: "build-test", conclusion: "failure" },
+          { name: "strictly-proof", conclusion: "success" },
+        ],
+        checksStatus: "failed",
+      },
+      "strictly-proof"
+    );
+    expect(result.ciProof).toEqual({
+      passed: false,
+      detail: "strictly-proof success, tier A, checks failed",
+    });
+  });
+
+  it("fails the CI lock when the checks on the head timed out", () => {
+    const result = locksOf({ ...passedGate, checksStatus: "timed_out" }, "strictly-proof");
+    expect(result.ciProof).toEqual({
+      passed: false,
+      detail: "strictly-proof success, tier A, checks timed_out",
+    });
+  });
+
   it("sums up each outcome in one line", () => {
     expect(
       promoteSummary({

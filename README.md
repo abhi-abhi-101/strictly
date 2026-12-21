@@ -4,34 +4,36 @@ Strictly is an overnight crew that makes a TypeScript codebase stricter while no
 
 Each night it takes files that fail a stricter compiler flag (`noImplicitAny`, `strictNullChecks`) or that hide type errors behind escape hatches (`any`, `@ts-ignore`, casts). Tirion fixes them one file at a time. The crew then proves that each fix leaves the compiled JavaScript unchanged, and merges only what it can prove and what the target's own CI and SonarQube agree with. Everything else goes to a person with the evidence attached, and a morning report says what happened and why.
 
-The crew runs on Future AGI's Omega: durable workflows that survive a pulled plug, and the promotion kernel with its hash-chained ledger. Tirion is the only thing that writes code, both in the target repository at night and in this repository: every line of Strictly was written in headless Tirion sessions, listed one by one in [docs/tirion-log.md](docs/tirion-log.md).
+The crew runs on Future AGI's Omega: durable workflows that survive a pulled plug, and the promotion kernel with its hash-chained ledger. Tirion is the only thing that writes code, both in the target repository at night and in this repository: all of Strictly's code was written in headless Tirion sessions, listed one by one in [docs/tirion-log.md](docs/tirion-log.md).
 
 ## What a night looks like
 
-A short practice night against [our fork of nestjs/swagger](https://github.com/abhi-abhi-101/swagger) took two items from a queue of 126:
+A short practice night against [our fork of nestjs/swagger](https://github.com/abhi-abhi-101/swagger) surveyed 126 work items and took the first two:
 
 - `lib/plugin/merge-options.ts`: Tirion typed one callback parameter in a single turn of 3 model requests. The compiled JavaScript and the declarations came out identical (tier A), the fork's CI proved the claim again, SonarQube's quality gate passed, the Omega kernel said promote, and the crew merged [pull request #4](https://github.com/abhi-abhi-101/swagger/pull/4).
-- `lib/extra/swagger-shim.ts`: Tirion's first try made the error go away with an explicit `any`, and the guard blocked it. The repair turn wrote `unknown[]` instead. That changes a public declaration, so the change is tier B, and [pull request #3](https://github.com/abhi-abhi-101/swagger/pull/3) waits for a person with the declaration diff in its description.
+- `lib/extra/swagger-shim.ts`: Tirion's first try made the error go away with an explicit `any`, and the guard blocked it. The repair turn wrote `unknown[]` instead. That changes a public declaration, so the change is tier B, and [pull request #3](https://github.com/abhi-abhi-101/swagger/pull/3) went to a person with the declaration diff in its description.
 
-The whole night took six minutes and 12 model requests, and the morning report listed both outcomes.
+The whole night took six minutes and 13 model requests, 12 for the fixes and one for the report, and the morning report listed both outcomes.
 
 ## How it works
 
-Every work item goes through six steps. Omega saves a checkpoint after each one, so a crash or a pulled plug resumes at the step that was in flight.
+Once a night, before the first item, the Surveyor compiles the target with each stricter flag at the current `main` and counts the errors per file, finds escape hatches and their age from `git blame`, and reads open SonarQube issues. Test files, generated files, files that are already strict and files whose crew pull request from an earlier night still waits for a person are left out. The Planner sets aside items that failed on two earlier nights and orders the rest with fixed rules: the lanes interleaved by weight, leaf files and the most fixable errors first.
+
+Then every work item goes through six steps. Omega saves a checkpoint after each one, so a crash or a pulled plug resumes at the step that was in flight.
 
 | Step | Role | What happens |
 | --- | --- | --- |
-| 1. survey | Surveyor | Compiles the target with each stricter flag and counts the errors per file at the current `main`; finds escape hatches and their age from `git blame`; reads open SonarQube issues. Test files, generated files, files that are already strict and files with an open crew pull request are left out. |
-| 2. brief | Planner | Sets aside items that failed on two earlier nights, orders the rest with fixed rules (the lanes interleaved by weight, leaf files and the most fixable errors first) and writes a brief with a fix recipe for each TypeScript error code. |
-| 3. fix | Migrator (Tirion) | One headless Tirion session per item. Tirion may edit only the item's file and the ratchet list; every other tracked file, the CI folder and secret paths are denied. Its tools are reading, searching and patching files, with no shell, and any question to a person ends the turn. |
-| 4. prove | Prover | Builds base and head and compares them: nothing but the item's file and the ratchet list changed, the file passes the flag, no new escape hatch, and the compiled JavaScript and declarations are identical or not. If the proof fails, the findings go back to the same Tirion session, up to two repair rounds. |
-| 5. gate | Gatekeeper | Pushes a branch, opens a pull request with the evidence card, and waits for the checks on the exact head commit. A failed SonarQube quality gate goes back to Tirion as a repair brief. |
+| 1. survey | Surveyor | Checks a ratchet or shortcut item again at the current `main` and drops it if nothing is left to fix. |
+| 2. brief | Planner | Writes a brief from the compiler's diagnostics, with a fix recipe for the common TypeScript error codes. |
+| 3. fix | Migrator (Tirion) | One headless Tirion session per item, and a new one only when the crew moves on to another model. Tirion may edit only the item's file and, for a ratchet item, the ratchet list; every other tracked file, the CI folder and secret paths are denied. Its tools are reading, searching and patching files, with no shell, and any question to a person ends the turn. After each turn the Prover's checks run, and if they fail, the findings go back to the same Tirion session, up to two repair rounds. |
+| 4. prove | Prover | Builds base and head and compares them: nothing but the item's file and the ratchet list changed, the file passes the flag, no new escape hatch, and the compiled JavaScript and declarations are identical or not. This proof of the final change sets the tier. |
+| 5. gate | Gatekeeper | Pushes a branch, opens a pull request with the evidence card, and waits for the checks on the exact head commit. A failed SonarQube quality gate with new issues in the item's file goes back to Tirion as a repair brief. |
 | 6. promote | Gatekeeper and the Omega kernel | Merges, hands the change to a person, or opens an issue. |
 
 Tiers:
 
 - **A**: the compiled JavaScript and the declarations are identical and the guard is clean. Only tier A can merge on its own.
-- **B**: the declarations or the JavaScript changed, or the fix needed a non-null assertion, a double cast, a definite assignment assertion or more than three new casts. A person reviews it.
+- **B**: the declarations or the JavaScript changed, or the fix needed a non-null assertion, a double cast, a definite assignment assertion on a property without a decorator, or more than three new casts. A person reviews it.
 - **C**: Tirion made no change.
 - **BLOCKED**: the build broke, errors remain, a file outside the item changed, or the fix added `any`, `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, `eslint-disable` or `NOSONAR`. The crew opens an issue.
 
@@ -40,7 +42,7 @@ Tiers:
 1. The local proof says tier A.
 2. The target's CI passes on the pull request head: build, unit and end-to-end tests, the ratchet check (every file in `strict-files.json` stays clean), and `strictly-proof`, which builds this tool at a pinned commit and proves the claimed tier again, independently of the crew.
 3. SonarQube's quality gate passes on the pull request.
-4. Omega's promotion kernel says promote, from two ground-truth receipts: the CI proof (an execution verifier) and the SonarQube gate (a static analysis verifier).
+4. Omega's promotion kernel says promote, from two ground-truth receipts: the CI run on the head (an execution verifier, which passes only when `strictly-proof` and every other required check passed) and the SonarQube gate (a static analysis verifier).
 5. The head commit holds exactly the tree Tirion left, so nothing but Tirion touched the code.
 6. The night's merge cap is not reached.
 
@@ -61,15 +63,15 @@ At the end of the night the Reporter writes `runs/<night>/report.md` from the ni
 
 ## How we use Tirion
 
-- **At night**, Tirion is the Migrator. Each item gets its own settings file that allows edits to one file, a brief written from the compiler's diagnostics, and up to two repair turns in the same session with the Prover's exact findings. The crew keeps a pool of models: it waits out a per-minute rate limit, rests a model that answers "high demand" and moves on to the next one, and stops the night when every model has used its daily quota.
-- **For the morning report**, the Reporter agent is a Tirion turn with no tools.
-- **To build Strictly**, more than 120 headless Tirion sessions wrote every source file, test and config change. The operator wrote the briefs, ran the build, type checks, lint and tests after each turn, reviewed the diffs and committed. Every commit names its sessions in a `Tirion-Session:` trailer, and [docs/tirion-log.md](docs/tirion-log.md) lists each session with what it built and what went wrong.
+- **At night**, Tirion is the Migrator. Each item gets its own settings file that allows edits to the item's file and, for a ratchet item, the ratchet list, a brief written from the compiler's diagnostics, and up to two repair turns in the same session with the Prover's exact findings. The crew keeps a pool of models: it waits out a per-minute rate limit, rests a model that answers "high demand" and moves on to the next one, and stops the night when every model has used its daily quota.
+- **For the morning report**, the Reporter agent is a Tirion turn that may read files but not change any.
+- **To build Strictly**, more than 120 headless Tirion sessions wrote the source, the tests and the config. The operator wrote the briefs, ran the build, type checks, lint and tests after each turn, reviewed the diffs and committed. Its own changes to the code were mechanical, such as removing stray whitespace, deleting broken output, putting files back or renaming a file, and the log notes them. Every commit Tirion wrote names its sessions in a `Tirion-Session:` trailer, and [docs/tirion-log.md](docs/tirion-log.md) lists each session with what it built and what went wrong.
 
 ## How we use SonarQube
 
 - The quality gate on each crew pull request is one of the locks above. The gate is SonarQube's default "Sonar way"; we never changed it.
-- A failed gate becomes a repair brief: the failing conditions and new issues go back to the same Tirion session, at most twice.
-- A SonarQube lane can turn open issues of chosen rules into work items. On the swagger fork none of the open issues match the default rules, so that lane had nothing to do there.
+- A failed gate with new issues in the item's file becomes a repair brief: the failing conditions and those issues go back to the same Tirion session, at most twice. A gate that fails for another reason, such as coverage, sends the change to a person.
+- A SonarQube lane can turn open issues of chosen rules into work items. None of the swagger fork's open issues match the default rules, so `strictly.config.json` leaves the rule list empty and the lane does nothing there.
 - This repository is analysed in CI as well, with test coverage.
 
 ## Run it
@@ -84,7 +86,7 @@ npm test
 
 | Command | What it does |
 | --- | --- |
-| `node dist/cli.js survey` | Lists the work items in the target without changing anything |
+| `node dist/cli.js survey` | Counts the work items in the target and lists the first 20, without changing anything |
 | `node dist/cli.js fix <path>` | Runs one item end to end in a local worktree, without a pull request |
 | `node dist/cli.js prove --repo-dir <dir> --base <sha> --head <sha>` | Proves a change and prints its tier |
 | `node dist/cli.js shift --dry-run` | Shows tonight's queue without the history of earlier nights |
