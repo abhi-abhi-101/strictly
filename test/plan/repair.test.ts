@@ -1,4 +1,5 @@
 import { addedLines, ANY_PATTERN, CAST_PATTERN, repairBrief, noChangeBrief, parseFinalText } from "../../src/plan/repair.js";
+import type { RepairInput } from "../../src/plan/repair.js";
 import { describe, it, expect } from "vitest";
 import { FINAL_LINE } from "../../src/plan/brief.js";
 

@@ -4,6 +4,7 @@ import path from "node:path";
 import os from "node:os";
 import { prove } from "../../src/prove/prover.js";
 import { loadTypeScript } from "../../src/prove/load-ts.js";
+import type { ProveOptions } from "../../src/prove/prover.js";
 
 const { ts } = loadTypeScript(process.cwd());
 
@@ -49,7 +50,7 @@ describe("prover", { timeout: 60000 }, () => {
     fs.rmSync(tmpDir, { recursive: true });
   });
 
-  const opts = { tsconfig: "tsconfig.json", flags: ["noImplicitAny", "strictNullChecks"], maxPlainCastsForTierA: 3 };
+  const opts: ProveOptions = { tsconfig: "tsconfig.json", flags: ["noImplicitAny", "strictNullChecks"], maxPlainCastsForTierA: 3 };
   const sf = '{"noImplicitAny": [], "strictNullChecks": []}';
 
   it("Ratchet, tier A", () => {

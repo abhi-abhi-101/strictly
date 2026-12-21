@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
-import { RunLog, hashEvent, GENESIS_HASH } from '../../src/log/runlog.js';
+import { RunLog, hashEvent, GENESIS_HASH, type RunEvent } from '../../src/log/runlog.js';
 import { verifyRun, formatReport } from '../../src/log/verify-run.js';
 
 describe('verifyRun', () => {

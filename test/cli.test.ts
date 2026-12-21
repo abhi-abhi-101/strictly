@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { run, isMain } from '../src/cli.js';
 import { version } from '../src/version.js';
-import pkg from '../package.json';
+import pkg from '../package.json' with { type: 'json' };
 import { mkdtempSync, symlinkSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

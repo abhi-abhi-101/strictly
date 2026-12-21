@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { prove } from "../../src/prove/prover.js";
 import { loadTypeScript } from "../../src/prove/load-ts.js";
-import type { CorpusCase } from "./cases.js";
+import type { CorpusCase } from "../prover-corpus/cases.js";
 
 export const BASE_STRICT = '{"noImplicitAny": [], "strictNullChecks": []}';
 export const BASE_OPTIONS = { 
@@ -40,7 +40,6 @@ export function runCase(c: CorpusCase): { tier: string; reasons: string[]; findi
     }) : BASE_STRICT
   );
 
-  // Write files
   const writeFiles = (dir: string, content: string, strictFiles: string) => {
     fs.mkdirSync(path.join(dir, "src"), { recursive: true });
     fs.writeFileSync(path.join(dir, "tsconfig.json"), tsconfig);

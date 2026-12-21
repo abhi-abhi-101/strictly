@@ -6,9 +6,9 @@ import {
   sessionIdFrom,
   classifyRun,
   turnFacts,
-  TirionResultFile,
-  TirionKind,
-} from "../../src/migrate/tirion-result";
+  type TirionResultFile,
+  type TirionKind,
+} from "../../src/migrate/tirion-result.js";
 
 function r(extra?: Partial<TirionResultFile>): TirionResultFile {
   return {

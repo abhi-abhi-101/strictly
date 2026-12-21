@@ -35,7 +35,7 @@ describe("verify-run command", () => {
 
   it("handles a valid run", () => {
     const log = RunLog.open(tmpDir, "2026-12-21", { clock });
-    for (let j = 0; j < 80; j++) log.append({ role: "Tirion", type: "info", text: "event" });
+    for (let j = 0; j < 80; j++) log.append({ role: "Tirion", type: "note", text: "event" });
     const code = verifyRunCommand([tmpDir], { stdout, stderr });
     expect(code).toBe(0);
     expect(stdout.output).toContain("verify-run: PASS");
@@ -43,7 +43,7 @@ describe("verify-run command", () => {
 
   it("handles a failed run", () => {
     const log = RunLog.open(tmpDir, "2026-12-21", { clock });
-    for (let j = 0; j < 80; j++) log.append({ role: "Tirion", type: "info", text: "event" });
+    for (let j = 0; j < 80; j++) log.append({ role: "Tirion", type: "note", text: "event" });
     const file = path.join(tmpDir, "events.jsonl");
     const lines = fs.readFileSync(file, "utf8").split("\n");
     const edited = JSON.parse(lines[9]) as { text: string };
@@ -57,7 +57,7 @@ describe("verify-run command", () => {
 
   it("handles untouched-hours", () => {
     const log = RunLog.open(tmpDir, "2026-12-21", { clock });
-    for (let j = 0; j < 25; j++) log.append({ role: "Tirion", type: "info", text: "event" });
+    for (let j = 0; j < 25; j++) log.append({ role: "Tirion", type: "note", text: "event" });
     expect(verifyRunCommand([tmpDir, "--untouched-hours", "1"], { stdout, stderr })).toBe(0);
     expect(verifyRunCommand([tmpDir], { stdout, stderr })).toBe(1);
   });

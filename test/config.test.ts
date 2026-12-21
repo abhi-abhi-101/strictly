@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { loadConfig, secretValues, requireNightLimits } from "../src/config.js";
-import { StrictlyConfig } from "../src/types.js";
+import type { StrictlyConfig } from "../src/config.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
