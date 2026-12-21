@@ -25,7 +25,7 @@ Commands:
   survey [--config <file>] [--json <out>]
   fix <path> [--flag F] [--job J] [--keep]
   night [--config <file>] [--max-items <n>]
-  shift [--config <file>] [--dry-run] [--max-items <n>]
+  shift [--config <file>] [--dry-run] [--local] [--max-items <n>]
   plug-test [--fake-tirion]
   report [--config <file>] [--night <yyyy-mm-dd>] [--no-post] [--template]
 `;

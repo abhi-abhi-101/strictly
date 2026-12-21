@@ -242,7 +242,7 @@ describe("tirion deps", { timeout: 120000 }, () => {
     expect(logged("tirion-start", "model")).toEqual(["m1"]);
   });
 
-  it("picks the model whose rest ends first when every model rests", async () => {
+  it("picks the model whose rest ends first when every model rests", () => {
     const pool = modelPool(["m1", "m2"]);
     pool.restUntil.set("m1", 2000);
     pool.restUntil.set("m2", 1000);

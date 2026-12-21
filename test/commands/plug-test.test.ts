@@ -50,7 +50,6 @@ describe('plug test', { timeout: 60000 }, () => {
     expect(fakeShText.startsWith('#!/bin/sh')).toBe(true);
     const scriptData = JSON.parse(fs.readFileSync(path.join(run.root, 'script.json'), 'utf8'));
     expect(scriptData).toEqual(FAKE_SCRIPT);
-    fs.rmSync(run.root, { recursive: true, force: true });
   });
 
   it('uses the real Tirion command without --fake-tirion', async () => {
@@ -62,7 +61,6 @@ describe('plug test', { timeout: 60000 }, () => {
       }
     });
     expect(fs.existsSync(path.join(run.root, 'fake-tirion.sh'))).toBe(false);
-    fs.rmSync(run.root, { recursive: true, force: true });
   });
 
   it('rejects an unknown flag', async () => {
