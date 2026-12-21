@@ -66,6 +66,9 @@ describe("guard", () => {
     const base = { ...empty, anyKeyword: 2 };
     expect(judgeGuard(base, { ...base, anyKeyword: 0 }, 3).verdict).toBe("clean");
 
+    const baseCast = { ...empty, plainCast: 1 };
+    expect(judgeGuard(baseCast, { ...empty, plainCast: 4 }, 3).verdict).toBe("clean");
+
     const head = { ...empty, anyKeyword: 1, nonNull: 1 };
     const verdict = judgeGuard(empty, head, 3);
     expect(verdict.verdict).toBe("BLOCKED");
