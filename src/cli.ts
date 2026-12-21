@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { version } from './version.js';
 import type { Io } from './commands/io.js';
 import { verifyRunCommand } from './commands/verify-run.js';
+import { proveCommand } from './commands/prove.js';
 
 const usage = `Usage: strictly <command>
 
@@ -12,6 +13,7 @@ Commands:
   version
   help
   verify-run <run-dir>
+  prove --repo-dir <dir> --base <rev> --head <rev>
 `;
 
 export function isMain(metaUrl: string, argv1: string): boolean {
@@ -24,6 +26,7 @@ export function isMain(metaUrl: string, argv1: string): boolean {
 
 const commands: Record<string, (args: string[], io: Io) => number | Promise<number>> = {
   "verify-run": verifyRunCommand,
+  "prove": proveCommand,
 };
 
 export async function run(args: string[], stdout: NodeJS.WritableStream, stderr: NodeJS.WritableStream): Promise<number> {
