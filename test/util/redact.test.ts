@@ -11,9 +11,9 @@ describe("redact", () => {
     const redactor = new Redactor(["abcdefgh", "abcdefgh12345"]);
     expect(redactor.redact("test abcdefgh12345 test")).toBe("test " + REDACTED + " test");
     redactor.add("abcde"); // too short
-    
+
     expect(redactor.redact(`Bearer ${fakeGh} ${fakePat} ${fakeSonar} ${fakeGoogle}`)).toBe("Bearer " + REDACTED + " " + REDACTED + " " + REDACTED + " " + REDACTED);
-    
+
     const input = { a: ["x " + "abcdefgh" + " y", { b: "abcdefgh" }], n: 1 };
     const output = redactor.redactValue(input);
     expect(output).toEqual({ a: ["x " + REDACTED + " y", { b: REDACTED }], n: 1 });

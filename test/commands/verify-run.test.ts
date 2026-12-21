@@ -66,7 +66,7 @@ describe("verify-run command", () => {
   it("handles invalid arguments", () => {
     expect(verifyRunCommand([], { stdout, stderr })).toBe(2);
     expect(stderr.output).toContain("Usage: strictly verify-run");
-    
+
     expect(verifyRunCommand([tmpDir, "--untouched-hours", "abc"], { stdout, stderr })).toBe(2);
     expect(stderr.output).toContain("untouched-hours");
 

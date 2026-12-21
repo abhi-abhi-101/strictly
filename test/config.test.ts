@@ -19,14 +19,14 @@ describe("config", () => {
   }
 
   it("parses valid config", () => {
-    const config = { 
-      target: { repoDir: ".", githubRepo: "abhi-abhi-101/strictly" }, 
-      git: { authorEmail: "178576050+abhi-abhi-101@users.noreply.github.com" }, 
-      sonar: { organization: "strictly-repo", projectKeyTarget: "strictly-target", projectKeyCrew: "strictly-crew" } 
+    const config = {
+      target: { repoDir: ".", githubRepo: "abhi-abhi-101/strictly" },
+      git: { authorEmail: "178576050+abhi-abhi-101@users.noreply.github.com" },
+      sonar: { organization: "strictly-repo", projectKeyTarget: "strictly-target", projectKeyCrew: "strictly-crew" }
     };
     const p = writeConfig("test.json", config);
     const parsed = loadConfig({ path: p });
-    
+
     expect(parsed.limits.nightHours).toBe(7);
     expect(parsed.limits.maxModelRequestsPerNight).toBe(0);
     expect(parsed.models.order).toEqual(["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]);
@@ -88,11 +88,11 @@ describe("config", () => {
   });
 
   it("requireNightLimits", () => {
-    const config = { 
-      target: { repoDir: "a", githubRepo: "o/r" }, 
-      git: { authorEmail: "a@b.c" }, 
-      sonar: { organization: "o", projectKeyTarget: "t", projectKeyCrew: "c" }, 
-      limits: { maxModelRequestsPerNight: 0 } 
+    const config = {
+      target: { repoDir: "a", githubRepo: "o/r" },
+      git: { authorEmail: "a@b.c" },
+      sonar: { organization: "o", projectKeyTarget: "t", projectKeyCrew: "c" },
+      limits: { maxModelRequestsPerNight: 0 }
     } as unknown as StrictlyConfig;
     expect(() => requireNightLimits(config)).toThrow();
     config.limits.maxModelRequestsPerNight = 400;

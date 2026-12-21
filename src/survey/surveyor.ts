@@ -82,7 +82,7 @@ export async function survey(input: SurveyInput): Promise<SurveyResult> {
     const flag = fsSurvey.flag;
     const allowed = new Set(strictFiles[flag] ?? []);
     const fileEntries = Object.entries(fsSurvey.files);
-    
+
     const sortedFileEntries = [...fileEntries].sort((a, b) => {
       const pathA = a[0];
       const dataA = a[1];

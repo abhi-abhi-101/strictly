@@ -39,7 +39,7 @@ describe('RunLog', () => {
   it('should continue sequence across opens', () => {
     const log1 = RunLog.open(tmpDir, 'night1', { clock });
     log1.append({ role: 'm', type: 'note', text: 'a' });
-    
+
     const log2 = RunLog.open(tmpDir, 'night1', { clock });
     const last = log1.lastEvent;
     if (!last) throw new Error("lastEvent missing");
@@ -56,21 +56,21 @@ describe('RunLog', () => {
     if (!last1) throw new Error("lastEvent missing");
     expect(last1.type).toBe('note'); // the note from open()
     expect(last1.seq).toBe(3);
-    
+
     const count1 = fs.readFileSync(path.join(tmpDir, 'events.jsonl'), 'utf8').split('\n').filter(Boolean).length;
 
     // Third open
     const log2 = RunLog.open(tmpDir, 'night1', { clock });
     const count2 = fs.readFileSync(path.join(tmpDir, 'events.jsonl'), 'utf8').split('\n').filter(Boolean).length;
     expect(count2).toBe(count1);
-    expect(log2.lastEvent?.type).toBe('note'); 
+    expect(log2.lastEvent?.type).toBe('note');
   });
 
   it('should redact secrets', () => {
     const redactor = new Redactor(["supersecretvalue123"]);
     const log = RunLog.open(tmpDir, 'night1', { clock, redactor });
     log.append({ role: 'm', type: 'note', text: 'token supersecretvalue123', data: { k: 'supersecretvalue123' } });
-    
+
     const eventsContent = fs.readFileSync(path.join(tmpDir, 'events.jsonl'), 'utf8');
     const logContent = fs.readFileSync(path.join(tmpDir, 'night-shift.log'), 'utf8');
     expect(eventsContent).not.toContain("supersecretvalue123");

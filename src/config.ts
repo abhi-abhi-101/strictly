@@ -12,9 +12,9 @@ export const ConfigSchema = z.object({
   jobs: z.object({
     shortcut: z.object({ enabled: z.boolean().default(true) }).prefault({}),
     ratchet: z.object({ enabled: z.boolean().default(true) }).prefault({}),
-    sonar: z.object({ 
-      enabled: z.boolean().default(true), 
-      rules: z.array(z.string()).default(["S4325", "S6571", "S4782", "S4204", "S2966"]) 
+    sonar: z.object({
+      enabled: z.boolean().default(true),
+      rules: z.array(z.string()).default(["S4325", "S6571", "S4782", "S4204", "S2966"])
     }).prefault({}),
     types: z.object({ enabled: z.boolean().default(false) }).prefault({}),
   }).prefault({}),

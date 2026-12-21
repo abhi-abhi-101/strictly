@@ -3,14 +3,14 @@ import { type RunEvent, GENESIS_HASH, hashEvent } from './runlog.js';
 import { formatIst } from '../util/time.js';
 
 export type CheckResult = { name: string; pass: boolean; detail: string };
-export type VerifyRunReport = { 
-  runDir: string; 
-  events: number; 
-  checks: CheckResult[]; 
-  untouchedMs: number; 
-  untouchedFrom?: string; 
-  untouchedTo?: string; 
-  pass: boolean 
+export type VerifyRunReport = {
+  runDir: string;
+  events: number;
+  checks: CheckResult[];
+  untouchedMs: number;
+  untouchedFrom?: string;
+  untouchedTo?: string;
+  pass: boolean
 };
 
 export function verifyRun(runDir: string, options: { untouchedHours?: number; maxGapMinutes?: number } = {}): VerifyRunReport {
@@ -83,15 +83,15 @@ export function verifyRun(runDir: string, options: { untouchedHours?: number; ma
 
   let longestSpanMs = 0;
   let longestSpanRange: { from: Date; to: Date } | undefined;
-  
+
   let currentStart = new Date(events[0].ts);
   let currentLast = currentStart;
-  
+
   for (let i = 1; i < events.length; i++) {
     const ts = new Date(events[i].ts);
     const prev = new Date(events[i-1].ts);
     const gap = (ts.getTime() - prev.getTime()) / 60000;
-    
+
     if (gap > maxGapMinutes || events[i-1].type === "manual") {
       const span = currentLast.getTime() - currentStart.getTime();
       if (span > longestSpanMs) {

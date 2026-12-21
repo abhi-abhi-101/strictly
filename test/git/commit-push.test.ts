@@ -20,7 +20,7 @@ describe("commits and pushes", { timeout: 30000 }, () => {
     remote = path.join(tmp, "remote");
     seed = path.join(tmp, "seed");
     clone = path.join(tmp, "clone");
-    
+
     await git(tmp, ["init", "--bare", "-b", "main", "remote"]);
     await git(tmp, ["init", "-b", "main", "seed"]);
     fs.writeFileSync(path.join(seed, "a.ts"), "export const a = 1;\n");
@@ -28,7 +28,7 @@ describe("commits and pushes", { timeout: 30000 }, () => {
     await git(seed, ["commit", "-m", "init"], { env: ident });
     await git(seed, ["remote", "add", "origin", remote]);
     await git(seed, ["push", "origin", "main"]);
-    
+
     await ensureClone(clone, remote);
     sha = await git(seed, ["rev-parse", "HEAD"]);
     wt = await addWorktree(clone, "item1", sha);
@@ -45,11 +45,11 @@ describe("commits and pushes", { timeout: 30000 }, () => {
     const tirionPath = path.join(wt, ".tirion");
     fs.mkdirSync(tirionPath, { recursive: true });
     fs.writeFileSync(path.join(tirionPath, "state.json"), "{}");
-    
+
     const tree = await stageAndWriteTree(wt);
     const paths = await changedPaths(wt, sha, tree);
     expect(paths).toEqual(["a.ts", "lib/b.ts"]);
-    
+
     fs.renameSync(path.join(wt, "a.ts"), path.join(wt, "c.ts"));
     const tree2 = await stageAndWriteTree(wt);
     const paths2 = await changedPaths(wt, sha, tree2);
@@ -65,7 +65,7 @@ describe("commits and pushes", { timeout: 30000 }, () => {
     expect(show).toContain("author Strictly crew <crew@example.com>");
     expect(show).toContain("committer Strictly crew <crew@example.com>");
     expect(show).toContain("Tirion-Session: sess_test");
-    
+
     expect(await commitTree(wt, tree, sha, "Fix types in a.ts\n\nTirion-Session: sess_test\n", author, date)).toBe(commit);
     await expect(commitTree(wt, tree, sha, "  ", author, date)).rejects.toThrow();
     expect(await treeOf(clone, commit)).toBe(tree);
@@ -75,17 +75,17 @@ describe("commits and pushes", { timeout: 30000 }, () => {
     const tree = await stageAndWriteTree(wt);
     const commit = await commitTree(wt, tree, sha, "msg", author, date);
     const branch = "strictly/2026-12-21/shortcut/a-ts";
-    
+
     expect(await pushBranch(wt, "origin", branch, commit)).toEqual({ ok: true });
     const remoteSha = await git(remote, ["rev-parse", "refs/heads/" + branch]);
     expect(remoteSha).toBe(commit);
-    
+
     expect(await pushBranch(wt, "origin", branch, commit)).toEqual({ ok: true });
-    
+
     const tree2 = await stageAndWriteTree(wt);
     const commit2 = await commitTree(wt, tree2, commit, "msg2", author, date);
     expect(await pushBranch(wt, "origin", branch, commit2)).toEqual({ ok: true });
-    
+
     const commit3 = await commitTree(wt, tree, sha, "other", author, date);
     expect(await pushBranch(wt, "origin", branch, commit3)).toEqual({ ok: false, reason: "branch-diverged", detail: "remote branch is at " + commit2 });
     expect(await git(remote, ["rev-parse", "refs/heads/" + branch])).toBe(commit2);

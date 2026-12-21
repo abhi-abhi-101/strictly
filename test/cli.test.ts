@@ -19,7 +19,7 @@ describe('CLI', () => {
       const link = join(tmp, 'link.ts');
       const target = join(process.cwd(), 'src/cli.ts');
       symlinkSync(target, link);
-      
+
       const self = pathToFileURL(target).href;
       try {
         expect(isMain(self, link)).toBe(true);

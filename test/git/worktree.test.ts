@@ -14,7 +14,7 @@ describe("worktree", { timeout: 30000 }, () => {
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), "strictly-git-"));
     remote = path.join(tmp, "remote");
     seed = path.join(tmp, "seed");
-    
+
     await git(tmp, ["init", "--bare", "-b", "main", "remote"]);
     await git(tmp, ["init", "-b", "main", "seed"]);
     fs.writeFileSync(path.join(seed, "a.ts"), "export const a = 1;\n");
@@ -41,12 +41,12 @@ describe("worktree", { timeout: 30000 }, () => {
     await ensureClone(clone, remote);
     const sha = await git(seed, ["rev-parse", "HEAD"]);
     expect(await fetchBase(clone, "main")).toBe(sha);
-    
+
     fs.writeFileSync(path.join(seed, "b.ts"), "export const b = 2;\n");
     await git(seed, ["add", "-A"]);
     await git(seed, ["commit", "-m", "update"], { env: ident });
     await git(seed, ["push", "origin", "main"]);
-    
+
     const newSha = await git(seed, ["rev-parse", "HEAD"]);
     expect(await fetchBase(clone, "main")).toBe(newSha);
     await expect(fetchBase(clone, "--upload-pack=x")).rejects.toThrow();
@@ -56,19 +56,19 @@ describe("worktree", { timeout: 30000 }, () => {
     const clone = path.join(tmp, "clone");
     await ensureClone(clone, remote);
     const sha = await git(seed, ["rev-parse", "HEAD"]);
-    
+
     const wt = await addWorktree(clone, "item1", sha);
     expect(fs.existsSync(path.join(wt, "a.ts"))).toBe(true);
-    
+
     const exclude = fs.readFileSync(path.join(clone, ".git/info/exclude"), "utf-8");
     expect(exclude).toContain(".strictly/");
     expect(exclude).toContain(".tirion/");
     expect(exclude.split(".strictly/").length).toBe(2);
-    
+
     await addWorktree(clone, "item2", sha);
     const exclude2 = fs.readFileSync(path.join(clone, ".git/info/exclude"), "utf-8");
     expect(exclude2.split(".strictly/").length).toBe(2);
-    
+
     fs.writeFileSync(path.join(wt, "a.ts"), "changed");
     await addWorktree(clone, "item1", sha);
     expect(fs.readFileSync(path.join(wt, "a.ts"), "utf-8")).toBe("export const a = 1;\n");
@@ -78,7 +78,7 @@ describe("worktree", { timeout: 30000 }, () => {
     const wt3 = await addWorktree(clone, "item3", sha);
     expect(wt3).toBe(item3);
     expect(fs.existsSync(path.join(wt3, "a.ts"))).toBe(true);
-    
+
     const stateFile = path.join(wt, ".tirion/state.json");
     fs.mkdirSync(path.dirname(stateFile), { recursive: true });
     fs.writeFileSync(stateFile, "{}");
@@ -90,18 +90,18 @@ describe("worktree", { timeout: 30000 }, () => {
     await ensureClone(clone, remote);
     const sha = await git(seed, ["rev-parse", "HEAD"]);
     const wt = await addWorktree(clone, "item1", sha);
-    
+
     fs.writeFileSync(path.join(wt, "a.ts"), "changed");
     fs.writeFileSync(path.join(wt, "new.ts"), "new");
     const stateFile = path.join(wt, ".tirion/state.json");
     fs.mkdirSync(path.dirname(stateFile), { recursive: true });
     fs.writeFileSync(stateFile, "{}");
-    
+
     await resetWorktree(wt, sha);
     expect(fs.readFileSync(path.join(wt, "a.ts"), "utf-8")).toBe("export const a = 1;\n");
     expect(fs.existsSync(path.join(wt, "new.ts"))).toBe(false);
     expect(fs.existsSync(stateFile)).toBe(true);
-    
+
     await expect(resetWorktree(clone, sha)).rejects.toThrow();
     expect(fs.readFileSync(path.join(clone, "a.ts"), "utf-8")).toBe("export const a = 1;\n");
     const plain = path.join(clone, ".strictly/wt/plain");
@@ -125,13 +125,13 @@ describe("worktree", { timeout: 30000 }, () => {
     expect(branchName("2026-12-21", { job: "ratchet", flag: "noImplicitAny", path: "lib/services/swagger-explorer.ts" }))
       .toBe("strictly/2026-12-21/ratchet-noImplicitAny/lib-services-swagger-explorer-ts");
     expect(() => branchName("21-12-2026", { job: "x", path: "y" })).toThrow();
-    
+
     const longPath = "src/" + "a".repeat(296);
     const name1 = branchName("2026-12-21", { job: "ratchet", path: longPath });
     expect(name1.length).toBeLessThanOrEqual(100);
     expect(name1).toMatch(/-[0-9a-f]{8}$/);
     expect(branchName("2026-12-21", { job: "ratchet", path: longPath })).toBe(name1);
-    
+
     const longPathDiff = "src/" + "a".repeat(295) + "b";
     expect(branchName("2026-12-21", { job: "ratchet", path: longPathDiff })).not.toBe(name1);
 
