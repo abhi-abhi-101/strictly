@@ -7,6 +7,7 @@ import type { Io } from './commands/io.js';
 import { verifyRunCommand } from './commands/verify-run.js';
 import { proveCommand } from './commands/prove.js';
 import { ratchetCheckCommand } from './commands/ratchet-check.js';
+import { surveyCommand } from './commands/survey.js';
 
 const usage = `Usage: strictly <command>
 
@@ -16,6 +17,7 @@ Commands:
   verify-run <run-dir>
   prove --repo-dir <dir> --base <rev> --head <rev>
   ratchet-check [--repo-dir <dir>]
+  survey [--config <file>] [--json <out>]
 `;
 
 export function isMain(metaUrl: string, argv1: string): boolean {
@@ -30,6 +32,7 @@ const commands: Record<string, (args: string[], io: Io) => number | Promise<numb
   "verify-run": verifyRunCommand,
   "prove": proveCommand,
   "ratchet-check": ratchetCheckCommand,
+  "survey": surveyCommand,
 };
 
 export async function run(args: string[], stdout: NodeJS.WritableStream, stderr: NodeJS.WritableStream): Promise<number> {

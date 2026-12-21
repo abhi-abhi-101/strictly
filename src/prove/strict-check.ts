@@ -7,7 +7,7 @@ import type { StrictFiles } from "./scope.js";
 export type FileCounts = Record<string, number>;
 export type ProgramDiagnostics = { counts: FileCounts; messages: string[] };
 
-export function projectDiagnostics(tsm: TsModule, projectDir: string, tsconfig: string, override: ts.CompilerOptions): ProgramDiagnostics {
+export function createProjectProgram(tsm: TsModule, projectDir: string, tsconfig: string, override: ts.CompilerOptions): { root: string; program: ts.Program; configErrors: readonly ts.Diagnostic[] } {
   const root = path.resolve(projectDir);
   const configPath = path.resolve(root, tsconfig);
 
@@ -29,10 +29,15 @@ export function projectDiagnostics(tsm: TsModule, projectDir: string, tsconfig: 
     projectReferences: parsed.projectReferences,
   });
 
+  return { root, program, configErrors: parsed.errors };
+}
+
+export function projectDiagnostics(tsm: TsModule, projectDir: string, tsconfig: string, override: ts.CompilerOptions): ProgramDiagnostics {
+  const { root, program, configErrors } = createProjectProgram(tsm, projectDir, tsconfig, override);
   const counts: FileCounts = {};
   const messages: string[] = [];
 
-  const diagnostics = [...parsed.errors, ...tsm.getPreEmitDiagnostics(program)];
+  const diagnostics = [...configErrors, ...tsm.getPreEmitDiagnostics(program)];
 
   for (const d of diagnostics) {
     const text = tsm.flattenDiagnosticMessageText(d.messageText, "\n");
