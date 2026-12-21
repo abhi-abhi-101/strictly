@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { git } from "../git/worktree.js";
+import { byCodeUnit } from "../util/text.js";
 
 export const AUTH_TABLE = "[provider_profiles.google.authentication.primary]";
 
@@ -55,7 +56,7 @@ export function denyEditsFor(tracked: readonly string[], allow: readonly string[
       denySet.add(f);
     }
   }
-  return Array.from(denySet).sort();
+  return Array.from(denySet).sort(byCodeUnit);
 }
 
 export function permissionsText(allowEdits: readonly string[], denyEdits: readonly string[]): string {
@@ -83,7 +84,7 @@ export function nightSettingsText(input: {
   allowEdits: readonly string[];
   denyEdits: readonly string[];
 }): string {
-  const baseClean = input.base.replace(/\s+$/, "");
+  const baseClean = input.base.trimEnd();
   return baseClean + "\n\n" + permissionsText(input.allowEdits, input.denyEdits) + "\n" + input.auth.trim() + "\n";
 }
 
@@ -99,7 +100,7 @@ export async function trackedFiles(worktree: string): Promise<string[]> {
   const stdout = await git(worktree, ["ls-files", "-z"]);
   if (!stdout) return [];
   const files = stdout.split("\0").filter((f) => f.length > 0);
-  files.sort();
+  files.sort(byCodeUnit);
   return files;
 }
 
