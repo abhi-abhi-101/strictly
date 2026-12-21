@@ -160,7 +160,7 @@ export function renderReport(facts: NightFacts, narrative: Narrative): string {
   lines.push("");
 
   lines.push("## Cheats blocked");
-  const blockedItems = facts.items.filter((i) => i.tier === "BLOCKED");
+  const blockedItems = facts.items.filter((i) => i.guard === "BLOCKED");
   if (blockedItems.length === 0) {
     lines.push("- No fix tried to cheat tonight.");
   }
@@ -228,7 +228,9 @@ export function renderReport(facts: NightFacts, narrative: Narrative): string {
 
   lines.push("## Tomorrow");
   const openItems = facts.items.filter((i) => i.status === "open");
-  if (openItems.length === 0) {
+  if (openItems.length === 0 && facts.setAside.length > 0) {
+    lines.push("- Tonight's queue is done. " + plural(facts.setAside.length, "item was", "items were") + " set aside for later nights.");
+  } else if (openItems.length === 0) {
     lines.push("- The queue is empty.");
   }
   for (const i of openItems) {

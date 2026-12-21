@@ -91,6 +91,12 @@ describe("reporter", { timeout: 60000 }, () => {
     expect(result.problem).toBe("the Reporter agent stopped: rate_limited");
   });
 
+  it("falls back to the template on an empty reply", async () => {
+    const result = await writeNarrative(facts(), setup(tmpDir, [{ scenario: "ok", reply: "" }]));
+    expect(result.narrative.source).toBe("template");
+    expect(result.problem).toBe("the Reporter agent gave an empty reply");
+  });
+
   it("turns a long reply into a retry", async () => {
     const turns = [
       { scenario: "ok", reply: "word ".repeat(400) },
@@ -105,6 +111,7 @@ describe("reporter", { timeout: 60000 }, () => {
   it("gives the agent the rules and the facts", () => {
     const task = reporterTask(facts(), []);
     expect(task).toContain("Use only numbers that appear in the facts below");
+    expect(task).toContain("an engineer's status note");
     expect(task).toContain(JSON.stringify(facts(), null, 2));
     expect(task).not.toContain("Your last paragraph");
     const taskRetry = reporterTask(facts(), ["40", "7"]);

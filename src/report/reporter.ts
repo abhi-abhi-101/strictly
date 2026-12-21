@@ -32,8 +32,12 @@ export function reporterTask(facts: NightFacts, unknownNumbers: readonly string[
     "Rules:",
     "- Use only numbers that appear in the facts below, written as digits. Do not add, round or work out new numbers.",
     "- Do not mention dates, clock times, file paths or pull request links: the lists below the paragraph show those.",
-    "- Plain words, a little warm, no hype, no emoji. At most 120 words, one paragraph, no headings or lists.",
-    "- Be honest about what went wrong.",
+    "- Write it like an engineer's status note: two to four short, plain sentences, at most 80 words, " +
+      "one paragraph, no headings or lists.",
+    "- Say what merged, what waits for a person and what could not be done, with the reasons the facts " +
+      "give. Do not guess at causes the facts do not state.",
+    "- No praise, no filler, no promises, no emoji. Never use words such as successfully, steady, " +
+      "committed or efforts.",
     "- Do not use any tool and do not change any file. Reply with the paragraph and nothing else.",
   ];
   if (unknownNumbers.length > 0) {
@@ -90,8 +94,13 @@ export async function writeNarrative(facts: NightFacts, setup: ReporterSetup): P
 
     const text = cleanReply(turn.finalText);
 
-    if (turn.kind !== "ok" || text === "") {
+    if (turn.kind !== "ok") {
       problem = "the Reporter agent stopped: " + turn.kind;
+      break;
+    }
+
+    if (text === "") {
+      problem = "the Reporter agent gave an empty reply";
       break;
     }
 

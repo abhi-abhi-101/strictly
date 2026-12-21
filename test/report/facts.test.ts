@@ -154,6 +154,7 @@ describe("night facts", () => {
       prNumber: 11,
       prUrl: "https://github.com/o/r/pull/11",
       proof: "JavaScript IDENTICAL, types IDENTICAL, guard clean",
+      guard: "clean",
       repairRounds: 1,
       sonarFailed: [],
       requests: 7,

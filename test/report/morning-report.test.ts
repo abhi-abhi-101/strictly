@@ -121,6 +121,36 @@ describe("morning report", () => {
     expect(r).toContain("- (no pull request) src/c.ts (tier B): the JavaScript output changed");
   });
 
+  it("lists only the fixes the guard blocked as cheats", () => {
+    const f = facts();
+    const blocked: ItemFact = {
+      id: "e",
+      job: "shortcut",
+      path: "src/e.ts",
+      status: "issue",
+      tier: "BLOCKED",
+      issueNumber: 15,
+      findings: ["a new ts-ignore comment"],
+      repairRounds: 0,
+      sonarFailed: [],
+      requests: 5,
+    };
+    f.items.push({ ...blocked, guard: "BLOCKED" });
+    f.items.push({ ...blocked, id: "f", path: "src/f.ts", guard: "clean", findings: ["build: src/f.ts went from 0 to 2 errors"] });
+    const r = renderReport(f, { text: "A night.", source: "reporter" });
+    expect(r).toContain("## Cheats blocked\n- src/e.ts: a new ts-ignore comment\n\n");
+    expect(r).not.toContain("- src/f.ts: build");
+  });
+
+  it("says how many items wait for later nights when the queue is done", () => {
+    const f = facts();
+    const reason = "over the night's cap of 3 items";
+    f.setAside = [{ id: "x", reason }, { id: "y", reason }];
+    const r = renderReport(f, { text: "A night.", source: "reporter" });
+    expect(r).toContain("- Tonight's queue is done. 2 items were set aside for later nights.");
+    expect(r).not.toContain("- The queue is empty.");
+  });
+
   it("says what went wrong", () => {
     const f = facts();
     f.failures = [{ cause: "Tirion stopped", count: 2, example: "e: Tirion stopped: timed_out" }];

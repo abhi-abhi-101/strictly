@@ -21,6 +21,7 @@ export type ItemFact = {
   prUrl?: string;
   issueNumber?: number;
   proof?: string;
+  guard?: string;
   findings: string[];
   repairRounds: number;
   sonarFailed: string[];
@@ -89,7 +90,7 @@ function itemFact(stateDir: string, item: WorkItem): ItemFact {
     ...(tier === undefined ? {} : { tier }),
     ...(gate?.pr === undefined ? {} : { prNumber: gate.pr.number, prUrl: gate.pr.url }),
     ...(promote?.issueNumber === undefined ? {} : { issueNumber: promote.issueNumber }),
-    ...(prove?.facts === undefined ? {} : { proof: proofLine(prove.facts) }),
+    ...(prove?.facts === undefined ? {} : { proof: proofLine(prove.facts), guard: prove.facts.guardVerdict }),
     findings: gate?.findings ?? prove?.findings ?? [],
     repairRounds: gate?.repairRounds ?? 0,
     sonarFailed: gate?.sonar?.failed ?? [],
