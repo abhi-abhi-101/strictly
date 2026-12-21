@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { AppendInput } from "../log/runlog.js";
 import type { ItemStatus, WorkItem } from "../types.js";
+import type { FixLoopResult } from "../migrate/fix-loop.js";
 import { STEP_ROLE, handoffText, nextStep, stepText } from "./roles.js";
 import { WorkItemSchema, finishItem, readItemState, recordStep, type ItemState, type ItemStep } from "./state.js";
 
@@ -161,6 +162,96 @@ export async function briefStep(
     const summary = "brief of " + text.split("\n").length + " lines for " + survey.item.path;
     return {
       output: { text },
+      summary,
+    };
+  });
+}
+
+export const FixOutputSchema = z.object({
+  status: z.enum(["proved", "no-change", "tirion-failed"]),
+  tier: z.enum(["A", "B", "C", "BLOCKED"]).optional(),
+  sessionId: z.string().optional(),
+  tree: z.string().optional(),
+  rounds: z.array(z.object({ purpose: z.string(), tier: z.string() })),
+  requests: z.number().int().nonnegative(),
+  summary: z.string().optional(),
+  runtimeChange: z.string().optional(),
+  stopKind: z.string().optional(),
+  daily: z.boolean(),
+});
+export type FixOutput = z.infer<typeof FixOutputSchema>;
+
+export function fixOutputOf(result: FixLoopResult): FixOutput {
+  return {
+    status: result.status,
+    tier: result.view?.tier,
+    sessionId: result.sessionId,
+    tree: result.tree,
+    rounds: result.rounds.map((r) => ({ purpose: r.purpose, tier: r.tier })),
+    requests: result.requests,
+    summary: result.summary?.summary,
+    runtimeChange: result.summary?.runtimeChange,
+    stopKind: result.stopKind,
+    daily: result.daily,
+  };
+}
+
+function count(n: number, word: string): string {
+  return n + " " + word + (n === 1 ? "" : "s");
+}
+
+export function fixSummary(output: FixOutput): string {
+  if (output.status === "tirion-failed") {
+    return (
+      "Tirion stopped: " +
+      (output.stopKind ?? "unknown") +
+      (output.daily ? " (daily limit)" : "")
+    );
+  }
+  const effort =
+    count(output.rounds.length, "turn") + ", " + count(output.requests, "request");
+  if (output.tier === undefined) {
+    return "no change in " + effort;
+  }
+  return "tier " + output.tier + " in " + effort;
+}
+
+export type FixInput = {
+  item: WorkItem;
+  baseSha: string;
+  brief: string;
+  attempt: number;
+};
+
+export type FixStepDeps = {
+  fix: (input: FixInput) => Promise<FixLoopResult>;
+};
+
+export async function fixStep(
+  ctx: StepContext,
+  deps: FixStepDeps,
+  id: string
+): Promise<StepResult> {
+  return runStep(ctx, id, "fix", async (state) => {
+    const survey = savedOutput(state, "survey", SurveyOutputSchema);
+    const brief = savedOutput(state, "brief", BriefOutputSchema);
+    const result = await deps.fix({
+      item: survey.item,
+      baseSha: survey.baseSha,
+      brief: brief.text,
+      attempt: state.attempt,
+    });
+    const output = fixOutputOf(result);
+    const summary = fixSummary(output);
+    if (output.status === "tirion-failed") {
+      return {
+        output,
+        summary,
+        finish: { status: "skipped", reason: summary },
+      };
+    }
+    return {
+      output,
       summary,
     };
   });

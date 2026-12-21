@@ -269,6 +269,16 @@ describe("fix loop", () => {
     expect(typesOnly(sonarItem)).toBe(false);
   });
 
+  it("starts with the brief it is given", async () => {
+    const { deps, calls } = scriptedDeps(
+      [turnResult("ok", ["lib/a.ts"])],
+      [makeView("A")]
+    );
+    const res = await runFixLoop(deps, { ...options, brief: "Fix lib/a.ts as planned." });
+    expect(res.status).toBe("proved");
+    expect(calls[0].brief).toBe("Fix lib/a.ts as planned.");
+  });
+
   it("repairs extra plain casts but not a clean tier A", () => {
     expect(
       needsRepair(
