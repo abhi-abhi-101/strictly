@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "typecheck:spikes": "tsc -p tsconfig.spikes.json",
     "start": "node dist/cli.js",
-    "verify-run": "npm run -s build && node dist/cli.js verify-run"
+    "verify-run": "npm run -s build && node dist/cli.js verify-run",
+    "survey": "npm run -s build && node dist/cli.js survey"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.7.0",
