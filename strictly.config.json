@@ -30,7 +30,7 @@
     "gateTimeoutMin": 25,
     "maxMergesPerNight": 25,
     "maxModelRequestsPerNight": 700,
-    "paceSecondsBetweenItems": 60
+    "paceSecondsBetweenItems": 540
   },
   "models": {
     "order": ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
@@ -53,5 +53,8 @@
   },
   "gate": {
     "requiredChecks": ["build-test", "strictly-ratchet", "strictly-proof"]
+  },
+  "report": {
+    "agent": true
   }
 }
