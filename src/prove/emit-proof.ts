@@ -107,12 +107,14 @@ export function compareEmits(base: EmitOutput, head: EmitOutput, kind: "js" | "d
   const changed: string[] = [];
 
   for (const name of names) {
+    const bExists = base.files.has(name);
+    const hExists = head.files.has(name);
     const bText = base.files.get(name) ?? "";
     const hText = head.files.get(name) ?? "";
     const bMarkers = base.markers.get(name) ?? {};
     const hMarkers = head.markers.get(name) ?? {};
 
-    if (bText !== hText || JSON.stringify(bMarkers) !== JSON.stringify(hMarkers)) {
+    if (bText !== hText || JSON.stringify(bMarkers) !== JSON.stringify(hMarkers) || bExists !== hExists) {
       changed.push(name);
       if (bText !== hText) lines.push(...simpleDiff(name, bText, hText));
       if (JSON.stringify(bMarkers) !== JSON.stringify(hMarkers)) {
@@ -137,8 +139,8 @@ export function emitProof(tsm: TsModule, baseDir: string, headDir: string, tscon
   const js = compareEmits(base, head, "js");
   const dts = compareEmits(base, head, "dts");
 
-  const hasJsOutput = Array.from(base.files.keys()).some(k => outputKind(k) === "js") || Array.from(head.files.keys()).some(k => outputKind(k) === "js");
-  if (!hasJsOutput) {
+  const jsFiles = new Set([...base.files.keys(), ...head.files.keys()].filter(k => outputKind(k) === "js"));
+  if (jsFiles.size === 0) {
       return { ok, js: { result: "CHANGED", files: [], diff: "" }, dts, notes: [...notes, "no JavaScript output, so runtime identity is not covered"] };
   }
 
