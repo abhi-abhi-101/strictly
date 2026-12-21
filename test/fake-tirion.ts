@@ -13,7 +13,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function applyScriptTurn(scriptPath: string): string | undefined {
+function applyScriptTurn(scriptPath: string): { scenario: string | undefined; reply: string | undefined } {
   const resolvedScriptPath = path.resolve(scriptPath);
   const countPath = resolvedScriptPath + ".count";
   let count = 0;
@@ -46,6 +46,7 @@ function applyScriptTurn(scriptPath: string): string | undefined {
   if (typeof turn.scenario === "string") {
     scenario = turn.scenario;
   }
+  const reply = typeof turn.reply === "string" ? turn.reply : undefined;
 
   if ("writes" in turn) {
     const writesProp = turn.writes;
@@ -61,7 +62,7 @@ function applyScriptTurn(scriptPath: string): string | undefined {
   }
 
   fs.writeFileSync(countPath, String(count + 1), "utf8");
-  return scenario;
+  return { scenario, reply };
 }
 
 async function main(): Promise<void> {
@@ -72,13 +73,15 @@ async function main(): Promise<void> {
   const fakeScript = findArg(args, "--fake-script");
 
   let scenario = "ok";
+  let reply: string | undefined;
   const edits: string[] = [];
 
   if (fakeScript) {
-    const appliedScenario = applyScriptTurn(fakeScript);
-    if (appliedScenario !== undefined) {
-      scenario = appliedScenario;
+    const applied = applyScriptTurn(fakeScript);
+    if (applied.scenario !== undefined) {
+      scenario = applied.scenario;
     }
+    reply = applied.reply;
   }
 
   let stdinData = "";
@@ -170,6 +173,10 @@ async function main(): Promise<void> {
     error = "provider connection lost";
     finalText = "";
     denials = 0;
+  }
+
+  if (reply !== undefined) {
+    finalText = reply;
   }
 
   if (resultFile) {
