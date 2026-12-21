@@ -7,14 +7,38 @@ import { fullProof, putTree, type Target } from "./target.js";
 import type { FixStepDeps } from "./item-steps.js";
 import type { GateStepDeps } from "./gate-step.js";
 
-export type ModelPool = { order: readonly string[]; out: Set<string> };
+export const BUSY_REST_MS = 20 * 60 * 1000;
+export const MINUTE_LIMIT_WAIT_MS = 65 * 1000;
+
+export type ModelPool = {
+  order: readonly string[];
+  out: Set<string>;
+  restUntil: Map<string, number>;
+};
 
 export function modelPool(order: readonly string[]): ModelPool {
-  return { order, out: new Set() };
+  return { order, out: new Set(), restUntil: new Map() };
 }
 
-export function currentModel(pool: ModelPool): string | undefined {
-  return pool.order.find((model) => !pool.out.has(model));
+export function currentModel(pool: ModelPool, now: number = Date.now()): string | undefined {
+  const open = pool.order.filter((model) => !pool.out.has(model));
+  const awake = open.find((model) => {
+    const until = pool.restUntil.get(model);
+    return until === undefined || until <= now;
+  });
+  if (awake !== undefined) {
+    return awake;
+  }
+  let first: string | undefined;
+  let firstWake = Infinity;
+  for (const model of open) {
+    const until = pool.restUntil.get(model) ?? 0;
+    if (until < firstWake) {
+      first = model;
+      firstWake = until;
+    }
+  }
+  return first;
 }
 
 export type TirionSetup = {
@@ -31,6 +55,7 @@ export type TirionSetup = {
   graceSec?: number;
   log: (event: string, data: Record<string, string | number | boolean>) => void;
   now: () => Date;
+  sleep?: (ms: number) => Promise<void>;
 };
 
 export const REPAIR_ROUND_BASE = 10;
@@ -65,12 +90,14 @@ export function outOfModels(requests: number): FixLoopResult {
   };
 }
 
-
 export function fixDeps(target: Target, setup: TirionSetup, pool: ModelPool): FixStepDeps {
+  const sleep = setup.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
   return {
     fix: async (input) => {
       let spent = 0;
-      let model = currentModel(pool);
+      const tried = new Set<string>();
+      let waits = 0;
+      let model = currentModel(pool, setup.now().getTime());
       while (model !== undefined) {
         const ctx = migratorContext(setup, model);
         await resetWorktree(target.baseWt, input.baseSha);
@@ -95,13 +122,35 @@ export function fixDeps(target: Target, setup: TirionSetup, pool: ModelPool): Fi
             brief: input.brief,
           }
         );
-        if (result.status !== "tirion-failed" || !result.daily) {
+        if (result.status !== "tirion-failed") {
           return { ...result, requests: result.requests + spent };
         }
-        pool.out.add(model);
         spent += result.requests;
-        setup.log("model-out", { item: input.item.id, model });
-        model = currentModel(pool);
+        tried.add(model);
+        if (result.daily) {
+          pool.out.add(model);
+          setup.log("model-out", { item: input.item.id, model });
+          model = currentModel(pool, setup.now().getTime());
+          waits = 0;
+          continue;
+        }
+        if (result.stopKind === "rate_limited" && waits < 2) {
+          waits++;
+          setup.log("model-wait", { item: input.item.id, model, seconds: MINUTE_LIMIT_WAIT_MS / 1000 });
+          await sleep(MINUTE_LIMIT_WAIT_MS);
+          continue;
+        }
+        if (result.stopKind === "provider_busy" || result.stopKind === "provider_error") {
+          pool.restUntil.set(model, setup.now().getTime() + BUSY_REST_MS);
+          setup.log("model-resting", { item: input.item.id, model, minutes: BUSY_REST_MS / 60000 });
+          const next = currentModel(pool, setup.now().getTime());
+          if (next !== undefined && !tried.has(next)) {
+            model = next;
+            waits = 0;
+            continue;
+          }
+        }
+        return { ...result, requests: spent };
       }
       return outOfModels(spent);
     },
@@ -110,7 +159,7 @@ export function fixDeps(target: Target, setup: TirionSetup, pool: ModelPool): Fi
 
 export function repairDep(target: Target, setup: TirionSetup, pool: ModelPool): GateStepDeps["repair"] {
   return async (input) => {
-    const model = currentModel(pool);
+    const model = currentModel(pool, setup.now().getTime());
     if (model === undefined) {
       return { tree: undefined, sessionId: input.sessionId, requests: 0, proof: undefined };
     }
@@ -127,6 +176,9 @@ export function repairDep(target: Target, setup: TirionSetup, pool: ModelPool): 
     if (result.turn.daily) {
       pool.out.add(model);
       setup.log("model-out", { item: input.item.id, model });
+    } else if (result.turn.kind === "provider_busy" || result.turn.kind === "provider_error") {
+      pool.restUntil.set(model, setup.now().getTime() + BUSY_REST_MS);
+      setup.log("model-resting", { item: input.item.id, model, minutes: BUSY_REST_MS / 60000 });
     }
     const sessionId = result.turn.sessionId ?? input.sessionId;
     if (result.tree === input.tree) {

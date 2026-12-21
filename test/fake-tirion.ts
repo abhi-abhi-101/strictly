@@ -159,6 +159,15 @@ async function main(): Promise<void> {
     error = "provider request failed: Google rejected request (RESOURCE_EXHAUSTED): requests per day limit exceeded";
     finalText = "";
     denials = 0;
+  } else if (scenario === "minutelimit") {
+    status = "failed";
+    exitCode = 1;
+    exitClassification = "failure";
+    error =
+      "provider request failed: Google rejected request (RESOURCE_EXHAUSTED): " +
+      "Generate content input tokens per minute limit exceeded. Please retry in 59s.";
+    finalText = "";
+    denials = 0;
   } else if (scenario === "busy") {
     status = "failed";
     exitCode = 143;

@@ -9,7 +9,7 @@ import type { WorkItem } from "../../src/types.js";
 import type { Target } from "../../src/crew/target.js";
 import type { FixInput } from "../../src/crew/item-steps.js";
 import type { RepairRequest } from "../../src/crew/gate-step.js";
-import { fixDeps, modelPool, repairDep, type TirionSetup } from "../../src/crew/tirion-deps.js";
+import { fixDeps, modelPool, repairDep, currentModel, MINUTE_LIMIT_WAIT_MS, type TirionSetup } from "../../src/crew/tirion-deps.js";
 
 const util: WorkItem = {
   id: "ratchet:noImplicitAny:src/util.ts",
@@ -91,7 +91,7 @@ describe("tirion deps", { timeout: 120000 }, () => {
     return file;
   }
 
-  function setup(scriptPath: string): TirionSetup {
+  function setup(scriptPath: string, sleeps: number[] = []): TirionSetup {
     return {
       ledger: {
         addSession: (row) => {
@@ -112,6 +112,9 @@ describe("tirion deps", { timeout: 120000 }, () => {
         events.push({ event, data });
       },
       now: () => new Date(),
+      sleep: async (ms) => {
+        sleeps.push(ms);
+      },
     };
   }
 
@@ -171,7 +174,8 @@ describe("tirion deps", { timeout: 120000 }, () => {
 
   it("resumes the session from the pull request's tree for a SonarQube repair and proves the result", async () => {
     const tree = await prTree();
-    const outcome = await repairDep(target, setup(script([{ scenario: "ok", writes: { "src/util.ts": typed["src/util.ts"] } }])), modelPool(["m1"]))(repairRequest(tree));
+    const turns = [{ scenario: "ok", writes: { "src/util.ts": typed["src/util.ts"] } }];
+    const outcome = await repairDep(target, setup(script(turns)), modelPool(["m1"]))(repairRequest(tree));
     expect(outcome.tree).toBeDefined();
     expect(outcome.tree).not.toBe(tree);
     expect(outcome.proof?.view.tier).toBe("A");
@@ -194,5 +198,60 @@ describe("tirion deps", { timeout: 120000 }, () => {
     const outcome = await repairDep(target, setup(script([{ scenario: "ok" }])), pool)(repairRequest("d".repeat(40)));
     expect(outcome).toEqual({ tree: undefined, sessionId: "sess_abc", requests: 0, proof: undefined });
     expect(events).toEqual([]);
+  });
+
+  it("waits and tries again when a model hits its per-minute limit", async () => {
+    const pool = modelPool(["m1", "m2"]);
+    const sleeps: number[] = [];
+    const turns = [{ scenario: "minutelimit" }, { scenario: "ok", writes: typed }];
+    const result = await fixDeps(target, setup(script(turns), sleeps), pool).fix(fixInput());
+    expect(result.status).toBe("proved");
+    expect(sleeps).toEqual([MINUTE_LIMIT_WAIT_MS]);
+    expect(logged("model-wait", "model")).toEqual(["m1"]);
+    expect(logged("tirion-start", "model")).toEqual(["m1", "m1"]);
+    expect(pool.out.size).toBe(0);
+  });
+
+  it("stops after two waits on the per-minute limit", async () => {
+    const pool = modelPool(["m1", "m2"]);
+    const sleeps: number[] = [];
+    const turns = [{ scenario: "minutelimit" }, { scenario: "minutelimit" }, { scenario: "minutelimit" }];
+    const result = await fixDeps(target, setup(script(turns), sleeps), pool).fix(fixInput());
+    expect(result.status).toBe("tirion-failed");
+    expect(result.stopKind).toBe("rate_limited");
+    expect(result.daily).toBe(false);
+    expect(sleeps).toEqual([MINUTE_LIMIT_WAIT_MS, MINUTE_LIMIT_WAIT_MS]);
+    expect(logged("tirion-start", "model")).toEqual(["m1", "m1", "m1"]);
+  });
+
+  it("rests a busy model and fixes the item with the next one", async () => {
+    const pool = modelPool(["m1", "m2"]);
+    const result = await fixDeps(target, setup(script([{ scenario: "busy" }, { scenario: "ok", writes: typed }])), pool).fix(fixInput());
+    expect(result.status).toBe("proved");
+    expect(logged("tirion-start", "model")).toEqual(["m1", "m2"]);
+    expect(logged("model-resting", "model")).toEqual(["m1"]);
+    expect(pool.out.size).toBe(0);
+    expect(currentModel(pool)).toBe("m2");
+  });
+
+  it("gives up on a busy provider when no other model is awake", async () => {
+    const pool = modelPool(["m1"]);
+    const result = await fixDeps(target, setup(script([{ scenario: "busy" }])), pool).fix(fixInput());
+    expect(result.status).toBe("tirion-failed");
+    expect(result.stopKind).toBe("provider_busy");
+    expect(logged("tirion-start", "model")).toEqual(["m1"]);
+  });
+
+  it("picks the model whose rest ends first when every model rests", async () => {
+    const pool = modelPool(["m1", "m2"]);
+    pool.restUntil.set("m1", 2000);
+    pool.restUntil.set("m2", 1000);
+    expect(currentModel(pool, 0)).toBe("m2");
+    expect(currentModel(pool, 1500)).toBe("m2");
+    expect(currentModel(pool, 3000)).toBe("m1");
+    pool.out.add("m2");
+    expect(currentModel(pool, 0)).toBe("m1");
+    pool.out.add("m1");
+    expect(currentModel(pool, 0)).toBeUndefined();
   });
 });

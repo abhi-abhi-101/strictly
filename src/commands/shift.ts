@@ -226,6 +226,7 @@ async function runNight(io: Io, deps: ShiftCommandDeps, setup: NightSetup): Prom
     graceSec: deps.graceSec,
     log: toolLog(log, "migrator"),
     now: deps.now,
+    sleep: deps.sleep,
   };
 
   const shiftDeps: ShiftDeps = {
