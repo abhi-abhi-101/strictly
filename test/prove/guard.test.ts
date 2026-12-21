@@ -5,7 +5,7 @@ import { loadTypeScript } from "../../src/prove/load-ts.js";
 const { ts } = loadTypeScript(process.cwd());
 
 describe("guard", () => {
-  it("countGuards", () => {
+  it("counts every kind of escape hatch in a sample, but not inside strings", () => {
     const sample = `
     // @ts-ignore
     const a: any = 1;
@@ -68,7 +68,7 @@ describe("guard", () => {
       expect(shortcuts).toEqual([]);
     });
 
-    it("handles windows line endings correctly", () => {
+    it("reports the right lines with Windows line endings", () => {
       const source = "const a: any = 1;\r\nconst b = a!;\r\n";
       const shortcuts = findShortcuts(ts, "test.ts", source);
       expect(shortcuts.map((s) => ({ kind: s.kind, line: s.line, text: s.text }))).toEqual([
@@ -77,7 +77,7 @@ describe("guard", () => {
       ]);
     });
 
-    it("matches countGuards results", () => {
+    it("finds the same shortcuts that countGuards counts", () => {
       const sample = `
     // @ts-ignore
     const a: any = 1;
@@ -111,7 +111,7 @@ describe("guard", () => {
     });
   });
 
-  it("doubleCast complexity", () => {
+  it("counts a cast through any or unknown as one double cast", () => {
     expect(countGuards(ts, "test.ts", "const x = y as any as T;").doubleCast).toBe(1);
     expect(countGuards(ts, "test.ts", "const x = y as any as T;").anyKeyword).toBe(1);
     expect(countGuards(ts, "test.ts", "const x = y as any as T;").plainCast).toBe(0);
@@ -120,7 +120,7 @@ describe("guard", () => {
     expect(countGuards(ts, "test.ts", "const x = ((y as unknown)) as T;").plainCast).toBe(0);
   });
 
-  it("judgeGuard", () => {
+  it("blocks new escape hatches, gives B for risky ones and allows a few plain casts", () => {
     const empty = emptyCounts();
     expect(judgeGuard(empty, { ...empty, anyKeyword: 1 }, 3).verdict).toBe("BLOCKED");
     expect(judgeGuard(empty, { ...empty, anyKeyword: 1 }, 3).reasons).toEqual(["new any: 0 -> 1"]);

@@ -48,7 +48,7 @@ describe("strict check", { timeout: 60000 }, () => {
     fs.rmSync(tmpDir, { recursive: true });
   });
 
-  it("projectDiagnostics basic", () => {
+  it("counts implicit any errors per file only when the flag is on", () => {
     writeProject(baseDir, { "src/a.ts": "export function f(x) { return x; }\n" });
     const res = projectDiagnostics(ts, baseDir, "tsconfig.json", {});
     expect(res.counts).toEqual({});
@@ -57,13 +57,13 @@ describe("strict check", { timeout: 60000 }, () => {
     expect(res2.messages[0]).toMatch(/^src\/a\.ts:1:\d+ TS7006 /);
   });
 
-  it("projectDiagnostics null checks", () => {
+  it("counts null check errors per file", () => {
     writeProject(baseDir, { "src/b.ts": "export function g(s: string | undefined) { return s.length; }\n" });
     const res = projectDiagnostics(ts, baseDir, "tsconfig.json", { strictNullChecks: true });
     expect(res.counts).toEqual({ "src/b.ts": 1 });
   });
 
-  it("ratchet pass", () => {
+  it("passes a ratchet fix that clears the item file", () => {
     writeProject(baseDir, { "src/a.ts": "export function f(x) { return x; }\n" });
     writeProject(headDir, { "src/a.ts": "export function f(x: number) { return x; }\n" });
     const res = strictCheck(ts, {
@@ -98,7 +98,7 @@ describe("strict check", { timeout: 60000 }, () => {
     expect(res.flags.noImplicitAny.head["src/a.ts"] ?? 0).toBe(0);
   });
 
-  it("ratchet fail", () => {
+  it("fails a ratchet fix that leaves errors in the item file", () => {
     writeProject(baseDir, { "src/a.ts": "export function f(x) { return x; }\n" });
     writeProject(headDir, { "src/a.ts": "export function f(x) { return x; }\n" });
     const res = strictCheck(ts, {
@@ -116,7 +116,7 @@ describe("strict check", { timeout: 60000 }, () => {
     expect(res.diagnostics[0]).toMatch(/^src\/a\.ts:1:/);
   });
 
-  it("listed file not clean", () => {
+  it("fails when another listed file still has errors", () => {
     writeProject(baseDir, { "src/a.ts": "export function f(x: number) { return x; }\n", "src/c.ts": "export function h(y) { return y; }\n" });
     writeProject(headDir, { "src/a.ts": "export function f(x: number) { return x; }\n", "src/c.ts": "export function h(y) { return y; }\n" });
     const res = strictCheck(ts, {
@@ -132,7 +132,7 @@ describe("strict check", { timeout: 60000 }, () => {
     expect(res.findings.some(f => f.includes("src/c.ts"))).toBe(true);
   });
 
-  it("shortcut job made worse", () => {
+  it("fails a shortcut fix that adds strict errors to the file", () => {
     writeProject(baseDir, { "src/a.ts": "export function f(x: number) { return x; }\n" });
     writeProject(headDir, { "src/a.ts": "export function f(x) { return x; }\n" });
     const res = strictCheck(ts, {
@@ -165,7 +165,7 @@ describe("strict check", { timeout: 60000 }, () => {
     expect(res.findings[0]).toContain("build: src/a.ts went from 0 to 1 errors");
   });
 
-  it("build broken elsewhere", () => {
+  it("fails a change that breaks the build in another file", () => {
     const files = {
         "src/a.ts": "export function f(x: number) { return x; }\n",
         "src/user.ts": 'import { f } from "./a";\nexport const y = f(1);\n'

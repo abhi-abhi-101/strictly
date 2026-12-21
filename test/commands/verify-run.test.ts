@@ -34,7 +34,7 @@ describe("verify-run command", () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it("handles a valid run", () => {
+  it("passes an intact run log", () => {
     const log = RunLog.open(tmpDir, "2026-12-21", { clock });
     for (let j = 0; j < 80; j++) log.append({ role: "Tirion", type: "note", text: "event" });
     const code = verifyRunCommand([tmpDir], { stdout, stderr });
@@ -42,7 +42,7 @@ describe("verify-run command", () => {
     expect(stdout.output).toContain("verify-run: PASS");
   });
 
-  it("handles a failed run", () => {
+  it("fails a run log with an edited event", () => {
     const log = RunLog.open(tmpDir, "2026-12-21", { clock });
     for (let j = 0; j < 80; j++) log.append({ role: "Tirion", type: "note", text: "event" });
     const file = path.join(tmpDir, "events.jsonl");
@@ -56,14 +56,14 @@ describe("verify-run command", () => {
     expect(stdout.output).toContain("FAIL  chain intact");
   });
 
-  it("handles untouched-hours", () => {
+  it("checks the untouched span against --untouched-hours", () => {
     const log = RunLog.open(tmpDir, "2026-12-21", { clock });
     for (let j = 0; j < 25; j++) log.append({ role: "Tirion", type: "note", text: "event" });
     expect(verifyRunCommand([tmpDir, "--untouched-hours", "1"], { stdout, stderr })).toBe(0);
     expect(verifyRunCommand([tmpDir], { stdout, stderr })).toBe(1);
   });
 
-  it("handles invalid arguments", () => {
+  it("rejects a missing folder and bad numbers", () => {
     expect(verifyRunCommand([], { stdout, stderr })).toBe(2);
     expect(stderr.output).toContain("Usage: strictly verify-run");
 

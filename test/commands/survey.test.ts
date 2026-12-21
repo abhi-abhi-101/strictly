@@ -89,7 +89,7 @@ describe("survey command", { timeout: 60000 }, () => {
     fs.rmSync(root, { recursive: true, force: true });
   });
 
-  it("surveys standard config successfully", async () => {
+  it("prints the counts and the items of a survey", async () => {
     const code = await surveyCommand(["--config", configPath], { stdout, stderr }, deps);
     expect(code).toBe(0);
     expect(stdout.output).toContain("ratchet noImplicitAny: 2 files, 2 errors");
