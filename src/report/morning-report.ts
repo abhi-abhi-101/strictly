@@ -134,6 +134,12 @@ function prLink(item: ItemFact): string {
   return item.prUrl === undefined ? "#" + item.prNumber : "[#" + item.prNumber + "](" + item.prUrl + ")";
 }
 
+function waitingReason(reason: string): string {
+  const marker = " needs a person: ";
+  const at = reason.indexOf(marker);
+  return at === -1 ? reason : reason.slice(at + marker.length);
+}
+
 export function renderReport(facts: NightFacts, narrative: Narrative): string {
   const lines: string[] = [];
   lines.push("# Morning report: night of " + facts.night, "");
@@ -155,7 +161,9 @@ export function renderReport(facts: NightFacts, narrative: Narrative): string {
     lines.push("- Nothing is waiting for you.");
   }
   for (const i of needsHumanItems) {
-    lines.push("- " + prLink(i) + " " + i.path + (i.tier ? " (tier " + i.tier + ")" : "") + (i.reason ? ": " + i.reason : ""));
+    const why = i.reason === undefined ? "" : waitingReason(i.reason);
+    const tier = i.tier === undefined || why.includes("tier " + i.tier) ? "" : " (tier " + i.tier + ")";
+    lines.push("- " + prLink(i) + " " + i.path + tier + (why === "" ? "" : ": " + why));
   }
   lines.push("");
 

@@ -59,7 +59,8 @@ export type NightFacts = {
 export type PromotionView = { size(): number; list(): readonly { hash?: string }[]; verifyChain(): { valid: boolean } };
 
 export function proofLine(facts: { js: { changed: boolean }; dts: { changed: boolean }; guardVerdict: string }): string {
-  return "JavaScript " + (facts.js.changed ? "CHANGED" : "IDENTICAL") + ", types " + (facts.dts.changed ? "CHANGED" : "IDENTICAL") + ", guard " + facts.guardVerdict;
+  const word = (changed: boolean): string => (changed ? "changed" : "identical");
+  return "JavaScript " + word(facts.js.changed) + ", types " + word(facts.dts.changed) + ", guard " + facts.guardVerdict;
 }
 
 export function causeOf(reason: string): string {

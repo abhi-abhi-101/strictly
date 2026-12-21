@@ -153,14 +153,14 @@ describe("night facts", () => {
       tier: "A",
       prNumber: 11,
       prUrl: "https://github.com/o/r/pull/11",
-      proof: "JavaScript IDENTICAL, types IDENTICAL, guard clean",
+      proof: "JavaScript identical, types identical, guard clean",
       guard: "clean",
       repairRounds: 1,
       sonarFailed: [],
       requests: 7,
     });
     expect(byId("b")).toMatchObject({
-      proof: "JavaScript CHANGED, types IDENTICAL, guard clean",
+      proof: "JavaScript changed, types identical, guard clean",
       repairRounds: 2,
       sonarFailed: ["new_coverage"],
       reason: "the quality gate still fails after two repair rounds",

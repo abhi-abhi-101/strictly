@@ -36,7 +36,7 @@ function facts(): NightFacts {
         tier: "A",
         prNumber: 11,
         prUrl: "https://github.com/o/r/pull/11",
-        proof: "JavaScript IDENTICAL, types IDENTICAL, guard clean",
+        proof: "JavaScript identical, types identical, guard clean",
         repairRounds: 1,
         sonarFailed: ["new_coverage"],
       },
@@ -47,7 +47,7 @@ function facts(): NightFacts {
         tier: "A",
         prNumber: 12,
         prUrl: "https://github.com/o/r/pull/12",
-        proof: "JavaScript IDENTICAL, types IDENTICAL, guard clean",
+        proof: "JavaScript identical, types identical, guard clean",
         requests: 8,
       },
       {
@@ -96,7 +96,7 @@ describe("morning report", () => {
   it("renders the report from the facts", () => {
     const r = renderReport(facts(), { text: "A steady night.", source: "reporter" });
     expect(r.startsWith("# Morning report: night of 2026-01-05\n\n2 fixes merged")).toBe(true);
-    expect(r).toContain("- [#11](https://github.com/o/r/pull/11) src/a.ts: JavaScript IDENTICAL, types IDENTICAL, guard clean");
+    expect(r).toContain("- [#11](https://github.com/o/r/pull/11) src/a.ts: JavaScript identical, types identical, guard clean");
     expect(r).toContain("- [#13](https://github.com/o/r/pull/13) src/c.ts (tier B): the JavaScript output changed");
     expect(r).toContain("- src/d.ts (issue #14): the change touches runtime code");
     expect(r).toContain("- src/a.ts: 1 repair round (new_coverage), then merged");
@@ -117,8 +117,16 @@ describe("morning report", () => {
     f.items[1].prUrl = undefined;
     f.items[2].prNumber = undefined;
     const r = renderReport(f, { text: "A steady night.", source: "template" });
-    expect(r).toContain("- #12 src/b.ts: JavaScript IDENTICAL, types IDENTICAL, guard clean");
+    expect(r).toContain("- #12 src/b.ts: JavaScript identical, types identical, guard clean");
     expect(r).toContain("- (no pull request) src/c.ts (tier B): the JavaScript output changed");
+  });
+
+  it("says why a pull request waits without repeating its number or its tier", () => {
+    const f = facts();
+    f.items[2].reason = "pull request #13 needs a person: tier B needs review";
+    const r = renderReport(f, { text: "A quiet night.", source: "template" });
+    expect(r).toContain("- [#13](https://github.com/o/r/pull/13) src/c.ts: tier B needs review");
+    expect(r).toContain("- c: needs_human (pull request #13 needs a person: tier B needs review)");
   });
 
   it("lists only the fixes the guard blocked as cheats", () => {
