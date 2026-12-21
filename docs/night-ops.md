@@ -37,6 +37,8 @@ This is the checklist for the person who starts a night. After the start there i
    node dist/cli.js shift --dry-run
    ```
 
+   The dry run plans from the survey alone. The night itself also leaves out files whose crew pull request from an earlier night is still open, and sets aside items that failed on two earlier nights, so after the first night its queue can be shorter than the dry run's.
+
 7. Make sure no stop file is left from an earlier night: `ls state/STOP` should say the file does not exist.
 
 ## Start
