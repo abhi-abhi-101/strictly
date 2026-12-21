@@ -3,6 +3,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { loadConfig } from "../config.js";
 import { git } from "../git/worktree.js";
 import { nightId } from "../util/time.js";
 import { readEvents } from "../log/read-events.js";
@@ -52,7 +53,8 @@ export const FAKE_SCRIPT = {
 export async function preparePlugRun(
   repoRoot: string,
   now: Date,
-  fake: boolean
+  fake: boolean,
+  tirionCommand = "tirion"
 ): Promise<PlugRun> {
   const root = path.join(
     repoRoot,
@@ -118,7 +120,7 @@ export async function preparePlugRun(
       maxRepairRounds: 1
     },
     tirion: {
-      command: fake ? path.join(root, "fake-tirion.sh") : "tirion",
+      command: fake ? path.join(root, "fake-tirion.sh") : tirionCommand,
       settingsBase: path.join(repoRoot, "config", "tirion-night.toml"),
       ...(fake ? { authFrom: path.join(root, "auth.toml") } : {})
     },
@@ -252,8 +254,15 @@ export async function plugTestCommand(
     }
   };
 
+  let tirionCommand: string | undefined;
   if (!fake) {
-    const res = spawnSync("tirion", ["--version"], { encoding: "utf8" });
+    try {
+      tirionCommand = loadConfig({ path: path.join(repoRoot, "strictly.config.json") }).tirion.command;
+    } catch (e: unknown) {
+      io.stdout.write("PLUG TEST: FAIL (" + (e instanceof Error ? e.message : String(e)) + ")\n");
+      return 1;
+    }
+    const res = spawnSync(tirionCommand, ["--version"], { encoding: "utf8" });
     if (res.error || res.status !== 0) {
       io.stdout.write(
         "PLUG TEST: SKIPPED (Tirion is not installed or does not start; this test never reports PASS without it)\n"
@@ -263,7 +272,7 @@ export async function plugTestCommand(
   }
 
   try {
-    const run = await preparePlugRun(repoRoot, new Date(), fake);
+    const run = await preparePlugRun(repoRoot, new Date(), fake, tirionCommand);
     say("target ready: " + run.target);
 
     const first = startNight(repoRoot, run, true);

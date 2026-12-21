@@ -52,12 +52,13 @@ describe('plug test', { timeout: 60000 }, () => {
     expect(scriptData).toEqual(FAKE_SCRIPT);
   });
 
-  it('uses the real Tirion command without --fake-tirion', async () => {
-    const run = await preparePlugRun(repoRoot, new Date('2026-01-05T16:00:00.000Z'), false);
+  it('uses the configured Tirion command without --fake-tirion', async () => {
+    const date = new Date('2026-01-05T16:00:00.000Z');
+    const run = await preparePlugRun(repoRoot, date, false, '/opt/tirion/bin/tirion');
     const configData = JSON.parse(fs.readFileSync(run.config, 'utf8'));
     expect(configData).toMatchObject({
       tirion: {
-        command: 'tirion'
+        command: '/opt/tirion/bin/tirion'
       }
     });
     expect(fs.existsSync(path.join(run.root, 'fake-tirion.sh'))).toBe(false);
@@ -67,5 +68,26 @@ describe('plug test', { timeout: 60000 }, () => {
     const code = await plugTestCommand(['--bogus'], io, repoRoot);
     expect(code).toBe(2);
     expect(stderr.value).toContain('Usage: strictly plug-test');
+  });
+
+  it('fails when the config cannot be read', async () => {
+    fs.writeFileSync(path.join(repoRoot, 'strictly.config.json'), 'invalid json');
+    const code = await plugTestCommand([], io, repoRoot);
+    expect(code).toBe(1);
+    expect(stdout.value).toContain('PLUG TEST: FAIL (Invalid strictly config');
+  });
+
+  it('skips without starting a night when the configured Tirion does not start', async () => {
+    const config = {
+      target: { repoDir: 'target', githubRepo: 'local/plug-test' },
+      git: { authorEmail: 'plug-test@example.com' },
+      tirion: { command: path.join(repoRoot, 'no-tirion') },
+      sonar: { organization: 'none', projectKeyTarget: 'none', projectKeyCrew: 'none' }
+    };
+    fs.writeFileSync(path.join(repoRoot, 'strictly.config.json'), JSON.stringify(config));
+    const code = await plugTestCommand([], io, repoRoot);
+    expect(code).toBe(0);
+    expect(stdout.value).toContain('PLUG TEST: SKIPPED');
+    expect(fs.existsSync(path.join(repoRoot, 'state'))).toBe(false);
   });
 });
