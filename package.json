@@ -13,7 +13,8 @@
     "test": "vitest run --coverage",
     "lint": "eslint .",
     "typecheck:spikes": "tsc -p tsconfig.spikes.json",
-    "start": "node dist/cli.js"
+    "start": "node dist/cli.js",
+    "verify-run": "npm run -s build && node dist/cli.js verify-run"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.7.0",
