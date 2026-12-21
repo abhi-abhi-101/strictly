@@ -47,7 +47,7 @@ describe("surveyor", () => {
     await fs.rm(dir, { recursive: true, force: true });
   });
 
-  it("evaluates fixability groups correctly", () => {
+  it("groups files by how easy their error codes are to fix", () => {
     expect(fixabilityGroup({ TS7006: 2 })).toBe(0);
     expect(fixabilityGroup({ TS7053: 3, TS7005: 1 })).toBe(1);
     expect(fixabilityGroup({ TS7053: 4 })).toBe(2);
@@ -55,7 +55,7 @@ describe("surveyor", () => {
     expect(fixabilityGroup({})).toBe(0);
   });
 
-  it("identifies generated files correctly", () => {
+  it("recognises generated files by folder or suffix", () => {
     expect(isGeneratedFile("src/generated/a.ts")).toBe(true);
     expect(isGeneratedFile("src/a.generated.ts")).toBe(true);
     expect(isGeneratedFile("src/a.ts")).toBe(false);

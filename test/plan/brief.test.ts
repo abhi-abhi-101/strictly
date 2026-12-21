@@ -15,7 +15,7 @@ describe("recipes and brief", () => {
     sonarIssues: []
   };
 
-  it("recipesFor behavior", () => {
+  it("picks the recipes that match the error codes of a flag", () => {
     const list1 = recipesFor("noImplicitAny", ["TS7053", "TS7005"]);
     expect(list1.length).toBe(2);
     expect(list1[0].startsWith("A variable whose type ends up as any")).toBe(true);
@@ -42,7 +42,7 @@ describe("recipes and brief", () => {
     expect(brief.endsWith(FINAL_LINE + "\n")).toBe(true);
   });
 
-  it("ratchet brief with strictNullChecks", () => {
+  it("writes a strictNullChecks brief with its own limits and without the any rule", () => {
     const item: WorkItem = {
       ...baseItem,
       id: "ratchet:strictNullChecks:lib/a.ts",
@@ -127,7 +127,7 @@ describe("recipes and brief", () => {
     expect(briefWithoutRules).not.toContain("About these rules:");
   });
 
-  it("ageText values", () => {
+  it("says how many days ago a shortcut was added", () => {
     expect(ageText(0)).toBe("added today");
     expect(ageText(1)).toBe("added 1 day ago");
     expect(ageText(5)).toBe("added 5 days ago");

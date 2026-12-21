@@ -41,7 +41,7 @@ describe("repair", () => {
     ]);
   });
 
-  it("patterns match correctly", () => {
+  it("matches any and plain casts but not as const or words that contain any", () => {
     expect(ANY_PATTERN.test("const a: any = 1;")).toBe(true);
     expect(ANY_PATTERN.test("f(x as any)")).toBe(true);
     expect(ANY_PATTERN.test("const l: any[] = []")).toBe(true);
@@ -53,7 +53,7 @@ describe("repair", () => {
     expect(CAST_PATTERN.test("const z = [1] as const;")).toBe(false);
   });
 
-  it("repairBrief builds brief correctly", () => {
+  it("lists the findings, the added lines with any or casts and the compiler errors", () => {
     const input: RepairInput = {
       result: "blocked",
       findings: ["new any: 0 -> 1", "emit proof skipped: build broken"],
@@ -92,7 +92,7 @@ describe("repair", () => {
     expect(brief).toContain("  9: const b = c as Foo;");
   });
 
-  it("repairBrief handles jsDiff and truncation", () => {
+  it("shows the JavaScript diff and cuts it when it is long", () => {
     const jsDiff = "--- a.js\n+++ a.js\n-old\n+new";
     const brief1 = repairBrief({
       result: "blocked",
@@ -121,7 +121,7 @@ describe("repair", () => {
     expect(brief2).not.toContain("l41");
   });
 
-  it("noChangeBrief handles diagnostics", () => {
+  it("asks for a change and lists compiler errors only when there are some", () => {
     const b1 = noChangeBrief(["lib/a.ts:1:1 TS7006 x"]);
     expect(b1).toContain("without changing any file");
     expect(b1).toContain("Compiler errors left");
@@ -133,7 +133,7 @@ describe("repair", () => {
     expect(b2.endsWith(FINAL_LINE + "\n")).toBe(true);
   });
 
-  it("parseFinalText parses text correctly", () => {
+  it("reads the summary and the optional JSON at the end of a reply", () => {
     expect(parseFinalText("Done.\n{\"changed\": true, \"summary\": \"Typed x.\", \"runtimeChange\": null}\n")).toEqual({
       changed: true,
       summary: "Typed x.",
