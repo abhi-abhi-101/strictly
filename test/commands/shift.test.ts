@@ -3,7 +3,8 @@ import * as path from "node:path";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import { Writable } from "node:stream";
-import { isLocalPath, shiftCommand } from "../../src/commands/shift.js";
+import { isLocalPath, shiftCommand, sonarSetup } from "../../src/commands/shift.js";
+import { parseConfig } from "../../src/config.js";
 import type { ShiftCommandDeps } from "../../src/commands/shift.js";
 import type { Io } from "../../src/commands/io.js";
 import { loadTypeScript } from "../../src/prove/load-ts.js";
@@ -139,6 +140,17 @@ describe("strictly shift", { timeout: 120000 }, () => {
     expect(isLocalPath("https://github.com/octo/target.git")).toBe(false);
     expect(isLocalPath("git@github.com:octo/target.git")).toBe(false);
     expect(isLocalPath("github.com:octo/target.git")).toBe(false);
+  });
+
+  it("keeps the SonarQube gate when the SonarQube lane is off", () => {
+    const config = parseConfig({
+      target: { repoDir: "target", githubRepo: "octo/target" },
+      jobs: { sonar: { enabled: false } },
+      git: { authorEmail: "crew@example.com" },
+      sonar: { organization: "octo", projectKeyTarget: "octo_target", projectKeyCrew: "octo_crew" },
+    });
+    expect(sonarSetup(config, { SONAR_TOKEN: "fake-" + "token" })?.projectKey).toBe("octo_target");
+    expect(sonarSetup(config, {})).toBeUndefined();
   });
 
   it("refuses a local night when the origin is on GitHub", async () => {

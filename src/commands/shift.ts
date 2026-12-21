@@ -75,10 +75,7 @@ function readStrictFiles(dir: string): Record<string, string[]> {
   return parsed;
 }
 
-function sonarSetup(config: StrictlyConfig, env: NodeJS.ProcessEnv): { client: SonarClient; projectKey: string } | undefined {
-  if (!config.jobs.sonar.enabled) {
-    return undefined;
-  }
+export function sonarSetup(config: StrictlyConfig, env: NodeJS.ProcessEnv): { client: SonarClient; projectKey: string } | undefined {
   const token = env.SONAR_TOKEN;
   if (!token || token.trim() === "") {
     return undefined;
@@ -113,9 +110,9 @@ async function planAt(
     jobs: {
       ratchet: config.jobs.ratchet.enabled,
       shortcut: config.jobs.shortcut.enabled,
-      sonar: sonar !== undefined,
+      sonar: config.jobs.sonar.enabled && sonar !== undefined,
     },
-    sonar: sonar === undefined ? undefined : {
+    sonar: sonar === undefined || !config.jobs.sonar.enabled ? undefined : {
       client: sonar.client,
       projectKey: sonar.projectKey,
       rules: config.jobs.sonar.rules,
