@@ -10,6 +10,7 @@ import { loadTypeScript } from "../../src/prove/load-ts.js";
 import { git } from "../../src/git/worktree.js";
 import { nightId } from "../../src/util/time.js";
 import { readForge } from "../../src/crew/local-forge.js";
+import { loadQueue } from "../../src/crew/night.js";
 import type { GateSetup } from "../../src/crew/gate-deps.js";
 import type { PullRequest, CheckRun } from "../../src/github/client.js";
 
@@ -255,6 +256,19 @@ describe("a night of the crew", { timeout: 180000 }, () => {
     expect(github.created.length).toBe(1);
     const countContent = fs.readFileSync(scriptPath + ".count", "utf8");
     expect(countContent.trim()).toBe("1");
+  });
+
+  it("leaves out a file whose pull request from an earlier night is still open", async () => {
+    const github = fakeGitHub();
+    const scriptPath = script([{ scenario: "ok", writes: typed }]);
+    const d = deps(scriptPath, github);
+    expect(await shiftCommand(cfg, io, d)).toBe(0);
+
+    const nextDay = (): Date => new Date(Date.now() + 24 * 3600000);
+    expect(await shiftCommand(cfg, io, { ...d, now: nextDay })).toBe(0);
+    expect(github.created.length).toBe(1);
+    expect(fs.readFileSync(scriptPath + ".count", "utf8").trim()).toBe("1");
+    expect(loadQueue(path.join(root, "state"), nightId(nextDay()))?.items).toEqual([]);
   });
 
   it("skips the item when every model has reached its daily limit", async () => {

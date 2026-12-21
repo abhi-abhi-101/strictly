@@ -22,7 +22,7 @@ Every work item goes through six steps. Omega saves a checkpoint after each one,
 | Step | Role | What happens |
 | --- | --- | --- |
 | 1. survey | Surveyor | Compiles the target with each stricter flag and counts the errors per file at the current `main`; finds escape hatches and their age from `git blame`; reads open SonarQube issues. Test files, generated files, files that are already strict and files with an open crew pull request are left out. |
-| 2. brief | Planner | Orders the queue with fixed rules (the lanes interleaved by weight, leaf files and the most fixable errors first) and writes a brief with a fix recipe for each TypeScript error code. |
+| 2. brief | Planner | Sets aside items that failed on two earlier nights, orders the rest with fixed rules (the lanes interleaved by weight, leaf files and the most fixable errors first) and writes a brief with a fix recipe for each TypeScript error code. |
 | 3. fix | Migrator (Tirion) | One headless Tirion session per item. Tirion may edit only the item's file and the ratchet list; every other tracked file, the CI folder and secret paths are denied. Its tools are reading, searching and patching files, with no shell, and any question to a person ends the turn. |
 | 4. prove | Prover | Builds base and head and compares them: nothing but the item's file and the ratchet list changed, the file passes the flag, no new escape hatch, and the compiled JavaScript and declarations are identical or not. If the proof fails, the findings go back to the same Tirion session, up to two repair rounds. |
 | 5. gate | Gatekeeper | Pushes a branch, opens a pull request with the evidence card, and waits for the checks on the exact head commit. A failed SonarQube quality gate goes back to Tirion as a repair brief. |
@@ -87,7 +87,7 @@ npm test
 | `node dist/cli.js survey` | Lists the work items in the target without changing anything |
 | `node dist/cli.js fix <path>` | Runs one item end to end in a local worktree, without a pull request |
 | `node dist/cli.js prove --repo-dir <dir> --base <sha> --head <sha>` | Proves a change and prints its tier |
-| `node dist/cli.js shift --dry-run` | Shows tonight's queue |
+| `node dist/cli.js shift --dry-run` | Shows tonight's queue without the history of earlier nights |
 | `node dist/cli.js shift --local` | Runs a night against a local clone, keeping pull requests and issues in a file |
 | `npm run night` | Runs the real night under the supervisor |
 | `npm run report -- --night <night>` | Writes the morning report for a night again |

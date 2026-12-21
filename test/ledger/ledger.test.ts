@@ -60,6 +60,16 @@ describe("Ledger", () => {
     expect(() => l.setItemStatus("2025-01-01", "missing", "done")).toThrow();
   });
 
+  it("lists the items of earlier nights only, oldest night first", () => {
+    const l = current();
+    l.upsertItem({ night: "2025-01-02", id: "b", job: "ratchet", flag: "noImplicitAny", path: "src/b.ts" });
+    l.upsertItem({ night: "2025-01-01", id: "a", job: "shortcut", flag: null, path: "src/a.ts" });
+    l.upsertItem({ night: "2025-01-03", id: "c", job: "ratchet", flag: "noImplicitAny", path: "src/c.ts" });
+    const earlier = l.listItemsBefore("2025-01-03").map((row) => row.night + " " + row.id);
+    expect(earlier).toEqual(["2025-01-01 a", "2025-01-02 b"]);
+    expect(l.listItemsBefore("2025-01-01")).toEqual([]);
+  });
+
   it("round-trips sessions, proofs, checks, and receipts", () => {
     const l = current();
     const item = "item1";
