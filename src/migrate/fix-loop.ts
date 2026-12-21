@@ -85,7 +85,7 @@ export type RoundRecord = {
   turnKind: TirionKind;
   requests: number;
   changed: number;
-  tier: Tier | "NOCHANGE" | "NOT_PROVED";
+  tier: Tier | "NOCHANGE";
   reasons: string[];
 };
 

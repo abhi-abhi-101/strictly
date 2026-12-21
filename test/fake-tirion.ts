@@ -9,11 +9,77 @@ function findArg(args: string[], flag: string): string | undefined {
   return undefined;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function applyScriptTurn(scriptPath: string): string | undefined {
+  const resolvedScriptPath = path.resolve(scriptPath);
+  const countPath = resolvedScriptPath + ".count";
+  let count = 0;
+  if (fs.existsSync(countPath)) {
+    const content = fs.readFileSync(countPath, "utf8").trim();
+    const parsedCount = Number(content);
+    if (Number.isInteger(parsedCount)) {
+      count = parsedCount;
+    }
+  }
+
+  const rawScript = fs.readFileSync(resolvedScriptPath, "utf8");
+  const parsedScript: unknown = JSON.parse(rawScript);
+  if (!isRecord(parsedScript)) {
+    throw new Error("Invalid script JSON");
+  }
+
+  const turnsProp = parsedScript.turns;
+  if (!Array.isArray(turnsProp)) {
+    throw new Error("Script turns must be an array");
+  }
+
+  const turnIndex = Math.min(count, turnsProp.length - 1);
+  const turn = turnsProp[turnIndex];
+  if (!isRecord(turn)) {
+    throw new Error("Invalid script turn");
+  }
+
+  let scenario: string | undefined;
+  if (typeof turn.scenario === "string") {
+    scenario = turn.scenario;
+  }
+
+  if ("writes" in turn) {
+    const writesProp = turn.writes;
+    if (isRecord(writesProp)) {
+      for (const [filePath, fileContent] of Object.entries(writesProp)) {
+        if (typeof fileContent === "string") {
+          const targetPath = path.resolve(process.cwd(), filePath);
+          fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+          fs.writeFileSync(targetPath, fileContent, "utf8");
+        }
+      }
+    }
+  }
+
+  fs.writeFileSync(countPath, String(count + 1), "utf8");
+  return scenario;
+}
+
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const resultFile = findArg(args, "--result-file");
   const resume = findArg(args, "--resume");
   const model = findArg(args, "--build-base-model");
+  const fakeScript = findArg(args, "--fake-script");
+
+  let scenario = "ok";
+  const edits: string[] = [];
+
+  if (fakeScript) {
+    const appliedScenario = applyScriptTurn(fakeScript);
+    if (appliedScenario !== undefined) {
+      scenario = appliedScenario;
+    }
+  }
 
   let stdinData = "";
   for await (const chunk of process.stdin) {
@@ -21,11 +87,8 @@ async function main(): Promise<void> {
   }
 
   const lines = stdinData.split("\n");
-  let scenario = "ok";
-  const edits: string[] = [];
-
   for (const line of lines) {
-    if (line.startsWith("FAKE ")) {
+    if (!fakeScript && line.startsWith("FAKE ")) {
       scenario = line.slice(5).trim();
     } else if (line.startsWith("EDIT ")) {
       edits.push(line.slice(5).trim());
