@@ -25,6 +25,7 @@ import { surveyDeps, proveDeps, type Target } from "../crew/target.js";
 import { currentModel, fixDeps, modelPool, repairDep, type TirionSetup } from "../crew/tirion-deps.js";
 import { gateDeps, promoteDeps, type GateSetup } from "../crew/gate-deps.js";
 import { localForge } from "../crew/local-forge.js";
+import { nightHistory, type NightHistory } from "../crew/history.js";
 import { createSonarClient, type SonarClient } from "../sonar/client.js";
 import { morningReport } from "../report/morning.js";
 import type { WorkItem } from "../types.js";
@@ -100,6 +101,7 @@ async function planAt(
   sonar: ReturnType<typeof sonarSetup>,
   maxItems: number,
   now: number,
+  history?: NightHistory,
 ): Promise<ReturnType<typeof planQueue>> {
   const surveyed = await survey({
     tsm: ts,
@@ -118,8 +120,9 @@ async function planAt(
       rules: config.jobs.sonar.rules,
     },
     now,
+    openPrPaths: history?.openPrPaths,
   });
-  return planQueue(surveyed.items, { maxItems });
+  return planQueue(surveyed.items, { maxItems, failedNights: history?.failedNights });
 }
 
 async function openTarget(repoDir: string, sha: string, ts: TsModule, config: StrictlyConfig): Promise<Target> {
@@ -231,7 +234,8 @@ async function runNight(io: Io, deps: ShiftCommandDeps, setup: NightSetup): Prom
       const sha = await fetchBase(repoDir, config.target.baseBranch);
       const t = await targetAt(sha);
       await resetWorktree(t.baseWt, sha);
-      const planned = await planAt(t.baseWt, ts, config, sonar, maxItems, deps.now().getTime());
+      const history = await nightHistory(ledger.listItemsBefore(night), (n) => github.getPr(n));
+      const planned = await planAt(t.baseWt, ts, config, sonar, maxItems, deps.now().getTime(), history);
       return { baseSha: sha, items: planned.queue, skipped: planned.skipped };
     },
     runItem: async (item) => {

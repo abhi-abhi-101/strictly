@@ -172,6 +172,10 @@ export class Ledger {
     return many(ItemRowSchema, this.db.prepare("SELECT * FROM items WHERE night = ? ORDER BY id").all(night));
   }
 
+  listItemsBefore(night: string): ItemRow[] {
+    return many(ItemRowSchema, this.db.prepare("SELECT * FROM items WHERE night < ? ORDER BY night, id").all(night));
+  }
+
   addSession(row: SessionRow): void {
     const stmt = this.db.prepare("INSERT INTO tirion_sessions (item, round, sessionId, startedAt, endedAt, exitCode, treeHash, requests) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
     stmt.run(
