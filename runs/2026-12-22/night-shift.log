@@ -1,0 +1,1250 @@
+2026-12-22 13:35:12 IST  [supervisor]  night 2026-12-22 starts
+2026-12-22 13:35:36 IST  [planner]  queue of 40 items at 1385771, 85 set aside
+2026-12-22 13:35:36 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/extra/swagger-shim.ts
+2026-12-22 13:35:47 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/extra/swagger-shim.ts done: 1 noImplicitAny errors at 1385771
+2026-12-22 13:35:47 IST  [surveyor]  surveyor -> planner: 1 noImplicitAny errors at 1385771
+2026-12-22 13:35:47 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/extra/swagger-shim.ts
+2026-12-22 13:35:47 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/extra/swagger-shim.ts done: brief of 20 lines for lib/extra/swagger-shim.ts
+2026-12-22 13:35:47 IST  [planner]  planner -> migrator: brief of 20 lines for lib/extra/swagger-shim.ts
+2026-12-22 13:35:47 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/extra/swagger-shim.ts
+2026-12-22 13:35:47 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 13:35:48 IST  [migrator]  Tirion session sess_a1bf29a3c68821bb for ratchet:noImplicitAny:lib/extra/swagger-shim.ts
+2026-12-22 13:36:30 IST  [migrator]  tirion-end: round 0, kind ok, requests 5, denials 1, changed 2
+2026-12-22 13:36:37 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 13:36:38 IST  [migrator]  Tirion session sess_a1bf29a3c68821bb for ratchet:noImplicitAny:lib/extra/swagger-shim.ts
+2026-12-22 13:36:47 IST  [migrator]  tirion-end: round 1, kind ok, requests 3, denials 0, changed 2
+2026-12-22 13:36:57 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/extra/swagger-shim.ts done: tier B in 2 turns, 8 requests
+2026-12-22 13:36:57 IST  [migrator]  migrator -> prover: tier B in 2 turns, 8 requests
+2026-12-22 13:36:57 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/extra/swagger-shim.ts
+2026-12-22 13:37:06 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/extra/swagger-shim.ts done: tier B: declaration output changed
+2026-12-22 13:37:06 IST  [prover]  prover -> gatekeeper: tier B: declaration output changed
+2026-12-22 13:37:06 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/extra/swagger-shim.ts
+2026-12-22 13:37:13 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-extra-swagger-shim-ts, headSha ca911fa23968e7fa79932fcfa6b44b2457c9c720
+2026-12-22 13:37:17 IST  [gatekeeper]  pr-opened: prNumber 5
+2026-12-22 13:37:18 IST  [gatekeeper]  opened pull request #5 at ca911fa
+2026-12-22 13:38:52 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 13:38:54 IST  [gatekeeper]  quality gate: NONE
+2026-12-22 13:38:54 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/extra/swagger-shim.ts done: pull request #5, checks passed, quality gate NONE
+2026-12-22 13:38:54 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/extra/swagger-shim.ts
+2026-12-22 13:38:54 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 13:38:57 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 13:38:57 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/extra/swagger-shim.ts done: pull request #5 needs a person: tier B needs review
+2026-12-22 13:38:57 IST  [supervisor]  ratchet:noImplicitAny:lib/extra/swagger-shim.ts needs_human: pull request #5 needs a person: tier B needs review
+2026-12-22 13:40:12 IST  [supervisor]  heartbeat
+2026-12-22 13:45:12 IST  [supervisor]  heartbeat
+2026-12-22 13:47:58 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts
+2026-12-22 13:48:04 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts done: 3 noImplicitAny errors at 1385771
+2026-12-22 13:48:04 IST  [surveyor]  surveyor -> planner: 3 noImplicitAny errors at 1385771
+2026-12-22 13:48:04 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts
+2026-12-22 13:48:04 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts done: brief of 23 lines for lib/plugin/utils/ast-utils.ts
+2026-12-22 13:48:04 IST  [planner]  planner -> migrator: brief of 23 lines for lib/plugin/utils/ast-utils.ts
+2026-12-22 13:48:04 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts
+2026-12-22 13:48:05 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 13:48:06 IST  [migrator]  Tirion session sess_5a2e4f1d085a0e56 for ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts
+2026-12-22 13:48:35 IST  [migrator]  tirion-end: round 0, kind ok, requests 5, denials 1, changed 2
+2026-12-22 13:48:41 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 13:48:42 IST  [migrator]  Tirion session sess_5a2e4f1d085a0e56 for ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts
+2026-12-22 13:49:01 IST  [migrator]  tirion-end: round 1, kind ok, requests 4, denials 0, changed 1
+2026-12-22 13:49:09 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 13:49:10 IST  [migrator]  Tirion session sess_5a2e4f1d085a0e56 for ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts
+2026-12-22 13:49:17 IST  [migrator]  tirion-end: round 2, kind ok, requests 2, denials 0, changed 2
+2026-12-22 13:49:25 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts done: tier B in 3 turns, 11 requests
+2026-12-22 13:49:25 IST  [migrator]  migrator -> prover: tier B in 3 turns, 11 requests
+2026-12-22 13:49:26 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts
+2026-12-22 13:49:34 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts done: tier B: declaration output changed
+2026-12-22 13:49:34 IST  [prover]  prover -> gatekeeper: tier B: declaration output changed
+2026-12-22 13:49:34 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts
+2026-12-22 13:49:39 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-plugin-utils-ast-utils-ts, headSha 222fb0db3f695e265e0daac619c9b90c0f57a0a4
+2026-12-22 13:49:42 IST  [gatekeeper]  pr-opened: prNumber 6
+2026-12-22 13:49:43 IST  [gatekeeper]  opened pull request #6 at 222fb0d
+2026-12-22 13:50:12 IST  [supervisor]  heartbeat
+2026-12-22 13:51:37 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 13:51:38 IST  [gatekeeper]  quality gate: NONE
+2026-12-22 13:51:38 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts done: pull request #6, checks passed, quality gate NONE
+2026-12-22 13:51:38 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts
+2026-12-22 13:51:38 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 13:51:41 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 13:51:41 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts done: pull request #6 needs a person: tier B needs review
+2026-12-22 13:51:41 IST  [supervisor]  ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts needs_human: pull request #6 needs a person: tier B needs review
+2026-12-22 13:55:12 IST  [supervisor]  heartbeat
+2026-12-22 14:00:12 IST  [supervisor]  heartbeat
+2026-12-22 14:00:41 IST  [surveyor]  step 1/6 survey: shortcut:lib/services/response-object-factory.ts
+2026-12-22 14:00:46 IST  [surveyor]  step 1/6 survey: shortcut:lib/services/response-object-factory.ts done: 5 shortcuts at 1385771
+2026-12-22 14:00:46 IST  [surveyor]  surveyor -> planner: 5 shortcuts at 1385771
+2026-12-22 14:00:46 IST  [planner]  step 2/6 brief: shortcut:lib/services/response-object-factory.ts
+2026-12-22 14:00:46 IST  [planner]  step 2/6 brief: shortcut:lib/services/response-object-factory.ts done: brief of 24 lines for lib/services/response-object-factory.ts
+2026-12-22 14:00:46 IST  [planner]  planner -> migrator: brief of 24 lines for lib/services/response-object-factory.ts
+2026-12-22 14:00:46 IST  [migrator]  step 3/6 fix: shortcut:lib/services/response-object-factory.ts
+2026-12-22 14:00:47 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 14:00:48 IST  [migrator]  Tirion session sess_fad04cd6930d8132 for shortcut:lib/services/response-object-factory.ts
+2026-12-22 14:01:10 IST  [migrator]  tirion-end: round 0, kind ok, requests 10, denials 1, changed 1
+2026-12-22 14:01:18 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 14:01:19 IST  [migrator]  Tirion session sess_fad04cd6930d8132 for shortcut:lib/services/response-object-factory.ts
+2026-12-22 14:01:26 IST  [migrator]  tirion-end: round 1, kind ok, requests 2, denials 0, changed 1
+2026-12-22 14:01:37 IST  [migrator]  step 3/6 fix: shortcut:lib/services/response-object-factory.ts done: tier A in 2 turns, 12 requests
+2026-12-22 14:01:37 IST  [migrator]  migrator -> prover: tier A in 2 turns, 12 requests
+2026-12-22 14:01:37 IST  [prover]  step 4/6 prove: shortcut:lib/services/response-object-factory.ts
+2026-12-22 14:01:47 IST  [prover]  step 4/6 prove: shortcut:lib/services/response-object-factory.ts done: tier A
+2026-12-22 14:01:47 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 14:01:47 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/services/response-object-factory.ts
+2026-12-22 14:02:01 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/services/response-object-factory.ts failed: push of strictly/2026-12-22/shortcut/lib-services-response-object-factory-ts failed: push-failed: git push failed (exit 128): ssh: Could not resolve hostname github.com: Temporary failure in name resolution
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+2026-12-22 14:02:01 IST  [supervisor]  shortcut:lib/services/response-object-factory.ts error: the gate step failed: push of strictly/2026-12-22/shortcut/lib-services-response-object-factory-ts failed: push-failed: git push failed (exit 128): ssh: Could not resolve hostname github.com: Temporary failure in name resolution
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+2026-12-22 14:05:12 IST  [supervisor]  heartbeat
+2026-12-22 14:10:12 IST  [supervisor]  heartbeat
+2026-12-22 14:11:01 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts
+2026-12-22 14:11:10 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts done: 1 strictNullChecks errors at 1385771
+2026-12-22 14:11:10 IST  [surveyor]  surveyor -> planner: 1 strictNullChecks errors at 1385771
+2026-12-22 14:11:10 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts
+2026-12-22 14:11:10 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts done: brief of 22 lines for lib/plugin/utils/module-format.util.ts
+2026-12-22 14:11:10 IST  [planner]  planner -> migrator: brief of 22 lines for lib/plugin/utils/module-format.util.ts
+2026-12-22 14:11:10 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts
+2026-12-22 14:11:11 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 14:11:11 IST  [migrator]  Tirion session sess_29ed9b15092c504b for ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts
+2026-12-22 14:11:22 IST  [migrator]  tirion-end: round 0, kind ok, requests 4, denials 1, changed 2
+2026-12-22 14:11:32 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts done: tier B in 1 turn, 4 requests
+2026-12-22 14:11:32 IST  [migrator]  migrator -> prover: tier B in 1 turn, 4 requests
+2026-12-22 14:11:32 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts
+2026-12-22 14:11:41 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts done: tier B: guard caps the tier at B
+2026-12-22 14:11:41 IST  [prover]  prover -> gatekeeper: tier B: guard caps the tier at B
+2026-12-22 14:11:41 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts
+2026-12-22 14:11:45 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-strictNullChecks/lib-plugin-utils-module-format-util-ts, headSha 3234fb2dd5a94574dcbd63055331bcd4b741f9ae
+2026-12-22 14:11:50 IST  [gatekeeper]  pr-opened: prNumber 7
+2026-12-22 14:11:51 IST  [gatekeeper]  opened pull request #7 at 3234fb2
+2026-12-22 14:13:25 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 14:13:44 IST  [gatekeeper]  quality gate: NONE
+2026-12-22 14:13:44 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts done: pull request #7, checks passed, quality gate NONE
+2026-12-22 14:13:44 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts
+2026-12-22 14:13:44 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 14:13:48 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 14:13:48 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts done: pull request #7 needs a person: tier B needs review
+2026-12-22 14:13:48 IST  [supervisor]  ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts needs_human: pull request #7 needs a person: tier B needs review
+2026-12-22 14:15:13 IST  [supervisor]  heartbeat
+2026-12-22 14:20:13 IST  [supervisor]  heartbeat
+2026-12-22 14:22:48 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/plugin/utils/plugin-utils.ts
+2026-12-22 14:23:08 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/plugin/utils/plugin-utils.ts failed: git fetch failed (exit 128): ssh: connect to host github.com port 22: Connection timed out
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+2026-12-22 14:23:08 IST  [supervisor]  ratchet:noImplicitAny:lib/plugin/utils/plugin-utils.ts error: the survey step failed: git fetch failed (exit 128): ssh: connect to host github.com port 22: Connection timed out
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+2026-12-22 14:25:13 IST  [supervisor]  heartbeat
+2026-12-22 14:30:13 IST  [supervisor]  heartbeat
+2026-12-22 14:32:08 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts
+2026-12-22 14:32:22 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts done: 2 noImplicitAny errors at 1385771
+2026-12-22 14:32:22 IST  [surveyor]  surveyor -> planner: 2 noImplicitAny errors at 1385771
+2026-12-22 14:32:22 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts
+2026-12-22 14:32:22 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts done: brief of 21 lines for lib/plugin/visitors/controller-class.visitor.ts
+2026-12-22 14:32:22 IST  [planner]  planner -> migrator: brief of 21 lines for lib/plugin/visitors/controller-class.visitor.ts
+2026-12-22 14:32:22 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts
+2026-12-22 14:32:22 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 14:32:23 IST  [migrator]  Tirion session sess_20a97deed87be4d4 for ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts
+2026-12-22 14:33:23 IST  [migrator]  tirion-end: round 0, kind step_limit, requests 15, denials 2, changed 2
+2026-12-22 14:33:33 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts done: tier A in 1 turn, 15 requests
+2026-12-22 14:33:33 IST  [migrator]  migrator -> prover: tier A in 1 turn, 15 requests
+2026-12-22 14:33:33 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts
+2026-12-22 14:33:42 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts done: tier A
+2026-12-22 14:33:42 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 14:33:42 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts
+2026-12-22 14:33:51 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-plugin-visitors-controller-class-visitor-ts, headSha c57ebe88a66fadcce5bbdb262f7a386d138506af
+2026-12-22 14:33:55 IST  [gatekeeper]  pr-opened: prNumber 8
+2026-12-22 14:33:57 IST  [gatekeeper]  opened pull request #8 at c57ebe8
+2026-12-22 14:35:13 IST  [supervisor]  heartbeat
+2026-12-22 14:35:34 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 14:35:35 IST  [gatekeeper]  quality gate: NONE
+2026-12-22 14:35:35 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts done: pull request #8, checks passed, quality gate NONE
+2026-12-22 14:35:35 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts
+2026-12-22 14:35:35 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 14:35:57 IST  [gatekeeper]  needs_human: reasons the promotion kernel said reject (failed_receipt)
+2026-12-22 14:35:57 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts done: pull request #8 needs a person: the promotion kernel said reject (failed_receipt)
+2026-12-22 14:35:57 IST  [supervisor]  ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts needs_human: pull request #8 needs a person: the promotion kernel said reject (failed_receipt)
+2026-12-22 14:40:13 IST  [supervisor]  heartbeat
+2026-12-22 14:44:57 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts
+2026-12-22 14:45:02 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts done: 10 shortcuts at 1385771
+2026-12-22 14:45:02 IST  [surveyor]  surveyor -> planner: 10 shortcuts at 1385771
+2026-12-22 14:45:02 IST  [planner]  step 2/6 brief: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts
+2026-12-22 14:45:02 IST  [planner]  step 2/6 brief: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts done: brief of 29 lines for lib/utils/draft-2020-12-to-oas30.util.ts
+2026-12-22 14:45:02 IST  [planner]  planner -> migrator: brief of 29 lines for lib/utils/draft-2020-12-to-oas30.util.ts
+2026-12-22 14:45:02 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts
+2026-12-22 14:45:02 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 14:45:04 IST  [migrator]  Tirion session sess_5d205c28a643dff7 for shortcut:lib/utils/draft-2020-12-to-oas30.util.ts
+2026-12-22 14:45:13 IST  [supervisor]  heartbeat
+2026-12-22 14:46:46 IST  [migrator]  tirion-end: round 0, kind step_limit, requests 17, denials 2, changed 1
+2026-12-22 14:46:55 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 14:46:56 IST  [migrator]  Tirion session sess_5d205c28a643dff7 for shortcut:lib/utils/draft-2020-12-to-oas30.util.ts
+2026-12-22 14:47:16 IST  [migrator]  tirion-end: round 1, kind ok, requests 2, denials 0, changed 1
+2026-12-22 14:47:28 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 14:47:29 IST  [migrator]  Tirion session sess_5d205c28a643dff7 for shortcut:lib/utils/draft-2020-12-to-oas30.util.ts
+2026-12-22 14:48:57 IST  [migrator]  tirion-end: round 2, kind ok, requests 6, denials 0, changed 1
+2026-12-22 14:49:08 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts done: tier B in 3 turns, 25 requests
+2026-12-22 14:49:08 IST  [migrator]  migrator -> prover: tier B in 3 turns, 25 requests
+2026-12-22 14:49:08 IST  [prover]  step 4/6 prove: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts
+2026-12-22 14:49:19 IST  [prover]  step 4/6 prove: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts done: tier B: JavaScript output changed
+2026-12-22 14:49:19 IST  [prover]  prover -> gatekeeper: tier B: JavaScript output changed
+2026-12-22 14:49:19 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts
+2026-12-22 14:50:13 IST  [supervisor]  heartbeat
+2026-12-22 14:50:30 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/shortcut/lib-utils-draft-2020-12-to-oas30-util-ts, headSha 721b45304e885ffb55d2b11265a1d460a688c6d8
+2026-12-22 14:50:37 IST  [gatekeeper]  pr-opened: prNumber 9
+2026-12-22 14:50:38 IST  [gatekeeper]  opened pull request #9 at 721b453
+2026-12-22 14:51:41 IST  [gatekeeper]  checks failed: build-test failure, strictly-ratchet success, strictly-proof success
+2026-12-22 14:51:43 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 14:51:43 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts done: pull request #9, checks failed, quality gate OK
+2026-12-22 14:51:43 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts
+2026-12-22 14:51:43 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 14:51:47 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 14:51:47 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/draft-2020-12-to-oas30.util.ts done: pull request #9 needs a person: tier B needs review
+2026-12-22 14:51:47 IST  [supervisor]  shortcut:lib/utils/draft-2020-12-to-oas30.util.ts needs_human: pull request #9 needs a person: tier B needs review
+2026-12-22 14:55:13 IST  [supervisor]  heartbeat
+2026-12-22 15:00:13 IST  [supervisor]  heartbeat
+2026-12-22 15:00:47 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/swagger-ui/helpers.ts
+2026-12-22 15:01:08 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/swagger-ui/helpers.ts failed: git fetch failed (exit 128): Connection timed out during banner exchange
+Connection to 4.186.157.192 port 22 timed out
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+2026-12-22 15:01:08 IST  [supervisor]  ratchet:strictNullChecks:lib/swagger-ui/helpers.ts error: the survey step failed: git fetch failed (exit 128): Connection timed out during banner exchange
+Connection to 4.186.157.192 port 22 timed out
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+2026-12-22 15:05:13 IST  [supervisor]  heartbeat
+2026-12-22 15:10:09 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts
+2026-12-22 15:10:13 IST  [supervisor]  heartbeat
+2026-12-22 15:10:22 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts done: 17 noImplicitAny errors at 1385771
+2026-12-22 15:10:22 IST  [surveyor]  surveyor -> planner: 17 noImplicitAny errors at 1385771
+2026-12-22 15:10:22 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts
+2026-12-22 15:10:22 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts done: brief of 36 lines for lib/plugin/visitors/model-class.visitor.ts
+2026-12-22 15:10:22 IST  [planner]  planner -> migrator: brief of 36 lines for lib/plugin/visitors/model-class.visitor.ts
+2026-12-22 15:10:22 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts
+2026-12-22 15:10:23 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 15:10:24 IST  [migrator]  Tirion session sess_cb6f8079dfe98d3f for ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts
+2026-12-22 15:10:53 IST  [migrator]  tirion-end: round 0, kind ok, requests 11, denials 1, changed 2
+2026-12-22 15:11:03 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts done: tier A in 1 turn, 11 requests
+2026-12-22 15:11:03 IST  [migrator]  migrator -> prover: tier A in 1 turn, 11 requests
+2026-12-22 15:11:03 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts
+2026-12-22 15:11:11 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts done: tier A
+2026-12-22 15:11:11 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 15:11:11 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts
+2026-12-22 15:11:16 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-plugin-visitors-model-class-visitor-ts, headSha 5305b42e667a488b1ba45491a9dc1bef90b3978e
+2026-12-22 15:11:19 IST  [gatekeeper]  pr-opened: prNumber 10
+2026-12-22 15:11:20 IST  [gatekeeper]  opened pull request #10 at 5305b42
+2026-12-22 15:12:55 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 15:12:59 IST  [gatekeeper]  quality gate: NONE
+2026-12-22 15:12:59 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts done: pull request #10, checks passed, quality gate NONE
+2026-12-22 15:12:59 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts
+2026-12-22 15:12:59 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 15:13:06 IST  [gatekeeper]  needs_human: reasons the promotion kernel said reject (failed_receipt)
+2026-12-22 15:13:06 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts done: pull request #10 needs a person: the promotion kernel said reject (failed_receipt)
+2026-12-22 15:13:06 IST  [supervisor]  ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts needs_human: pull request #10 needs a person: the promotion kernel said reject (failed_receipt)
+2026-12-22 15:15:13 IST  [supervisor]  heartbeat
+2026-12-22 15:20:13 IST  [supervisor]  heartbeat
+2026-12-22 15:22:06 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/utils/enum.utils.ts
+2026-12-22 15:22:18 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/utils/enum.utils.ts done: 2 noImplicitAny errors at 1385771
+2026-12-22 15:22:18 IST  [surveyor]  surveyor -> planner: 2 noImplicitAny errors at 1385771
+2026-12-22 15:22:18 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/utils/enum.utils.ts
+2026-12-22 15:22:18 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/utils/enum.utils.ts done: brief of 26 lines for lib/utils/enum.utils.ts
+2026-12-22 15:22:18 IST  [planner]  planner -> migrator: brief of 26 lines for lib/utils/enum.utils.ts
+2026-12-22 15:22:18 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/utils/enum.utils.ts
+2026-12-22 15:22:18 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 15:22:19 IST  [migrator]  Tirion session sess_c5e316aa4c4be6dd for ratchet:noImplicitAny:lib/utils/enum.utils.ts
+2026-12-22 15:22:48 IST  [migrator]  tirion-end: round 0, kind ok, requests 10, denials 2, changed 2
+2026-12-22 15:22:55 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 15:22:56 IST  [migrator]  Tirion session sess_c5e316aa4c4be6dd for ratchet:noImplicitAny:lib/utils/enum.utils.ts
+2026-12-22 15:23:01 IST  [migrator]  tirion-end: round 1, kind ok, requests 2, denials 0, changed 2
+2026-12-22 15:23:07 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 15:23:08 IST  [migrator]  Tirion session sess_c5e316aa4c4be6dd for ratchet:noImplicitAny:lib/utils/enum.utils.ts
+2026-12-22 15:23:12 IST  [migrator]  tirion-end: round 2, kind ok, requests 2, denials 0, changed 2
+2026-12-22 15:23:18 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/utils/enum.utils.ts done: tier BLOCKED in 3 turns, 14 requests
+2026-12-22 15:23:18 IST  [migrator]  migrator -> prover: tier BLOCKED in 3 turns, 14 requests
+2026-12-22 15:23:18 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/utils/enum.utils.ts
+2026-12-22 15:23:24 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/utils/enum.utils.ts done: tier BLOCKED: strict errors left; build broken
+2026-12-22 15:23:24 IST  [prover]  prover -> gatekeeper: tier BLOCKED: strict errors left; build broken
+2026-12-22 15:23:24 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/utils/enum.utils.ts
+2026-12-22 15:23:24 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/utils/enum.utils.ts done: no pull request for tier BLOCKED
+2026-12-22 15:23:24 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/utils/enum.utils.ts
+2026-12-22 15:23:26 IST  [gatekeeper]  issue: issue 11, created true
+2026-12-22 15:23:26 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/utils/enum.utils.ts done: opened issue #11
+2026-12-22 15:23:26 IST  [supervisor]  ratchet:noImplicitAny:lib/utils/enum.utils.ts issue: opened issue #11
+2026-12-22 15:25:13 IST  [supervisor]  heartbeat
+2026-12-22 15:30:14 IST  [supervisor]  heartbeat
+2026-12-22 15:32:26 IST  [surveyor]  step 1/6 survey: shortcut:lib/services/standard-schema-openapi.converter.ts
+2026-12-22 15:32:34 IST  [surveyor]  step 1/6 survey: shortcut:lib/services/standard-schema-openapi.converter.ts done: 11 shortcuts at 1385771
+2026-12-22 15:32:34 IST  [surveyor]  surveyor -> planner: 11 shortcuts at 1385771
+2026-12-22 15:32:34 IST  [planner]  step 2/6 brief: shortcut:lib/services/standard-schema-openapi.converter.ts
+2026-12-22 15:32:34 IST  [planner]  step 2/6 brief: shortcut:lib/services/standard-schema-openapi.converter.ts done: brief of 29 lines for lib/services/standard-schema-openapi.converter.ts
+2026-12-22 15:32:34 IST  [planner]  planner -> migrator: brief of 29 lines for lib/services/standard-schema-openapi.converter.ts
+2026-12-22 15:32:34 IST  [migrator]  step 3/6 fix: shortcut:lib/services/standard-schema-openapi.converter.ts
+2026-12-22 15:32:34 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 15:32:35 IST  [migrator]  Tirion session sess_e1cb4785878cb032 for shortcut:lib/services/standard-schema-openapi.converter.ts
+2026-12-22 15:33:04 IST  [migrator]  tirion-end: round 0, kind ok, requests 11, denials 2, changed 1
+2026-12-22 15:33:13 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 15:33:14 IST  [migrator]  Tirion session sess_e1cb4785878cb032 for shortcut:lib/services/standard-schema-openapi.converter.ts
+2026-12-22 15:33:24 IST  [migrator]  tirion-end: round 1, kind ok, requests 2, denials 0, changed 1
+2026-12-22 15:33:31 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 15:33:32 IST  [migrator]  Tirion session sess_e1cb4785878cb032 for shortcut:lib/services/standard-schema-openapi.converter.ts
+2026-12-22 15:33:43 IST  [migrator]  tirion-end: round 2, kind ok, requests 2, denials 0, changed 1
+2026-12-22 15:33:52 IST  [migrator]  step 3/6 fix: shortcut:lib/services/standard-schema-openapi.converter.ts done: tier BLOCKED in 3 turns, 15 requests
+2026-12-22 15:33:52 IST  [migrator]  migrator -> prover: tier BLOCKED in 3 turns, 15 requests
+2026-12-22 15:33:52 IST  [prover]  step 4/6 prove: shortcut:lib/services/standard-schema-openapi.converter.ts
+2026-12-22 15:34:00 IST  [prover]  step 4/6 prove: shortcut:lib/services/standard-schema-openapi.converter.ts done: tier BLOCKED: strict errors left
+2026-12-22 15:34:00 IST  [prover]  prover -> gatekeeper: tier BLOCKED: strict errors left
+2026-12-22 15:34:00 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/services/standard-schema-openapi.converter.ts
+2026-12-22 15:34:00 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/services/standard-schema-openapi.converter.ts done: no pull request for tier BLOCKED
+2026-12-22 15:34:00 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/services/standard-schema-openapi.converter.ts
+2026-12-22 15:34:03 IST  [gatekeeper]  issue: issue 12, created true
+2026-12-22 15:34:03 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/services/standard-schema-openapi.converter.ts done: opened issue #12
+2026-12-22 15:34:03 IST  [supervisor]  shortcut:lib/services/standard-schema-openapi.converter.ts issue: opened issue #12
+2026-12-22 15:35:14 IST  [supervisor]  heartbeat
+2026-12-22 15:40:14 IST  [supervisor]  heartbeat
+2026-12-22 15:43:03 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts
+2026-12-22 15:43:10 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts done: 1 strictNullChecks errors at 1385771
+2026-12-22 15:43:10 IST  [surveyor]  surveyor -> planner: 1 strictNullChecks errors at 1385771
+2026-12-22 15:43:10 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts
+2026-12-22 15:43:10 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts done: brief of 24 lines for lib/swagger-ui/swagger-ui.ts
+2026-12-22 15:43:10 IST  [planner]  planner -> migrator: brief of 24 lines for lib/swagger-ui/swagger-ui.ts
+2026-12-22 15:43:10 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts
+2026-12-22 15:43:10 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 15:43:11 IST  [migrator]  Tirion session sess_a06ebe7dfcf41fca for ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts
+2026-12-22 15:43:34 IST  [migrator]  tirion-end: round 0, kind step_limit, requests 15, denials 3, changed 2
+2026-12-22 15:43:43 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts done: tier B in 1 turn, 15 requests
+2026-12-22 15:43:43 IST  [migrator]  migrator -> prover: tier B in 1 turn, 15 requests
+2026-12-22 15:43:43 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts
+2026-12-22 15:43:52 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts done: tier B: JavaScript output changed
+2026-12-22 15:43:52 IST  [prover]  prover -> gatekeeper: tier B: JavaScript output changed
+2026-12-22 15:43:52 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts
+2026-12-22 15:43:56 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-strictNullChecks/lib-swagger-ui-swagger-ui-ts, headSha 19f45b7913d00654efb8e3871ba4de1c75fa8d7a
+2026-12-22 15:43:58 IST  [gatekeeper]  pr-opened: prNumber 13
+2026-12-22 15:44:00 IST  [gatekeeper]  opened pull request #13 at 19f45b7
+2026-12-22 15:45:14 IST  [supervisor]  heartbeat
+2026-12-22 15:45:33 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 15:45:34 IST  [gatekeeper]  quality gate: NONE
+2026-12-22 15:45:34 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts done: pull request #13, checks passed, quality gate NONE
+2026-12-22 15:45:34 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts
+2026-12-22 15:45:34 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 15:45:37 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 15:45:37 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts done: pull request #13 needs a person: tier B needs review
+2026-12-22 15:45:37 IST  [supervisor]  ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts needs_human: pull request #13 needs a person: tier B needs review
+2026-12-22 15:50:14 IST  [supervisor]  heartbeat
+2026-12-22 15:54:37 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/decorators/helpers.ts
+2026-12-22 15:54:45 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/decorators/helpers.ts done: 2 noImplicitAny errors at 1385771
+2026-12-22 15:54:45 IST  [surveyor]  surveyor -> planner: 2 noImplicitAny errors at 1385771
+2026-12-22 15:54:45 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/decorators/helpers.ts
+2026-12-22 15:54:45 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/decorators/helpers.ts done: brief of 26 lines for lib/decorators/helpers.ts
+2026-12-22 15:54:45 IST  [planner]  planner -> migrator: brief of 26 lines for lib/decorators/helpers.ts
+2026-12-22 15:54:45 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/decorators/helpers.ts
+2026-12-22 15:54:45 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 15:54:46 IST  [migrator]  Tirion session sess_7354a1893ccf9973 for ratchet:noImplicitAny:lib/decorators/helpers.ts
+2026-12-22 15:55:00 IST  [migrator]  tirion-end: round 0, kind ok, requests 9, denials 1, changed 2
+2026-12-22 15:55:06 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 15:55:07 IST  [migrator]  Tirion session sess_7354a1893ccf9973 for ratchet:noImplicitAny:lib/decorators/helpers.ts
+2026-12-22 15:55:11 IST  [migrator]  tirion-end: round 1, kind ok, requests 2, denials 0, changed 2
+2026-12-22 15:55:20 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/decorators/helpers.ts done: tier A in 2 turns, 11 requests
+2026-12-22 15:55:20 IST  [migrator]  migrator -> prover: tier A in 2 turns, 11 requests
+2026-12-22 15:55:20 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/decorators/helpers.ts
+2026-12-22 15:55:20 IST  [supervisor]  heartbeat
+2026-12-22 15:55:30 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/decorators/helpers.ts done: tier A
+2026-12-22 15:55:30 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 15:55:30 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/decorators/helpers.ts
+2026-12-22 15:55:35 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-decorators-helpers-ts, headSha 218cc911fb8811a1788dd435524717f70f66052f
+2026-12-22 15:55:37 IST  [gatekeeper]  pr-opened: prNumber 14
+2026-12-22 15:55:38 IST  [gatekeeper]  opened pull request #14 at 218cc91
+2026-12-22 15:56:40 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 15:56:41 IST  [gatekeeper]  quality gate: NONE
+2026-12-22 15:56:41 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/decorators/helpers.ts done: pull request #14, checks passed, quality gate NONE
+2026-12-22 15:56:42 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/decorators/helpers.ts
+2026-12-22 15:56:42 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 15:56:44 IST  [gatekeeper]  needs_human: reasons the promotion kernel said reject (failed_receipt)
+2026-12-22 15:56:44 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/decorators/helpers.ts done: pull request #14 needs a person: the promotion kernel said reject (failed_receipt)
+2026-12-22 15:56:44 IST  [supervisor]  ratchet:noImplicitAny:lib/decorators/helpers.ts needs_human: pull request #14 needs a person: the promotion kernel said reject (failed_receipt)
+2026-12-22 16:00:20 IST  [supervisor]  heartbeat
+2026-12-22 16:05:21 IST  [supervisor]  heartbeat
+2026-12-22 16:05:45 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts
+2026-12-22 16:05:52 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts done: 1 noImplicitAny errors at 1385771
+2026-12-22 16:05:52 IST  [surveyor]  surveyor -> planner: 1 noImplicitAny errors at 1385771
+2026-12-22 16:05:52 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts
+2026-12-22 16:05:52 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts done: brief of 24 lines for lib/decorators/api-property.decorator.ts
+2026-12-22 16:05:52 IST  [planner]  planner -> migrator: brief of 24 lines for lib/decorators/api-property.decorator.ts
+2026-12-22 16:05:53 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts
+2026-12-22 16:05:53 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 16:05:54 IST  [migrator]  Tirion session sess_8139b9df7a684381 for ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts
+2026-12-22 16:06:13 IST  [migrator]  tirion-end: round 0, kind ok, requests 9, denials 1, changed 2
+2026-12-22 16:06:22 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts done: tier A in 1 turn, 9 requests
+2026-12-22 16:06:22 IST  [migrator]  migrator -> prover: tier A in 1 turn, 9 requests
+2026-12-22 16:06:22 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts
+2026-12-22 16:06:30 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts done: tier A
+2026-12-22 16:06:30 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 16:06:30 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts
+2026-12-22 16:06:36 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-decorators-api-property-decorator-ts, headSha 406bd90ce00cd0ea5537039acb843fcaeaf521cb
+2026-12-22 16:06:38 IST  [gatekeeper]  pr-opened: prNumber 15
+2026-12-22 16:06:39 IST  [gatekeeper]  opened pull request #15 at 406bd90
+2026-12-22 16:08:16 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 16:08:19 IST  [gatekeeper]  quality gate: NONE
+2026-12-22 16:08:19 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts done: pull request #15, checks passed, quality gate NONE
+2026-12-22 16:08:19 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts
+2026-12-22 16:08:19 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 16:08:24 IST  [gatekeeper]  needs_human: reasons the promotion kernel said reject (failed_receipt)
+2026-12-22 16:08:24 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts done: pull request #15 needs a person: the promotion kernel said reject (failed_receipt)
+2026-12-22 16:08:24 IST  [supervisor]  ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts needs_human: pull request #15 needs a person: the promotion kernel said reject (failed_receipt)
+2026-12-22 16:10:21 IST  [supervisor]  heartbeat
+2026-12-22 16:15:21 IST  [supervisor]  heartbeat
+2026-12-22 16:17:25 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/is-date-ctor.util.ts
+2026-12-22 16:17:30 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/is-date-ctor.util.ts done: 1 shortcuts at 1385771
+2026-12-22 16:17:30 IST  [surveyor]  surveyor -> planner: 1 shortcuts at 1385771
+2026-12-22 16:17:30 IST  [planner]  step 2/6 brief: shortcut:lib/utils/is-date-ctor.util.ts
+2026-12-22 16:17:30 IST  [planner]  step 2/6 brief: shortcut:lib/utils/is-date-ctor.util.ts done: brief of 20 lines for lib/utils/is-date-ctor.util.ts
+2026-12-22 16:17:30 IST  [planner]  planner -> migrator: brief of 20 lines for lib/utils/is-date-ctor.util.ts
+2026-12-22 16:17:30 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/is-date-ctor.util.ts
+2026-12-22 16:17:30 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 16:17:31 IST  [migrator]  Tirion session sess_77c56a54825d63d0 for shortcut:lib/utils/is-date-ctor.util.ts
+2026-12-22 16:19:50 IST  [migrator]  tirion-end: round 0, kind step_limit, requests 15, denials 2, changed 1
+2026-12-22 16:20:03 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 16:20:04 IST  [migrator]  Tirion session sess_77c56a54825d63d0 for shortcut:lib/utils/is-date-ctor.util.ts
+2026-12-22 16:20:21 IST  [supervisor]  heartbeat
+2026-12-22 16:21:19 IST  [migrator]  tirion-end: round 1, kind ok, requests 9, denials 0, changed 1
+2026-12-22 16:21:30 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 16:21:30 IST  [migrator]  Tirion session sess_77c56a54825d63d0 for shortcut:lib/utils/is-date-ctor.util.ts
+2026-12-22 16:21:42 IST  [migrator]  tirion-end: round 2, kind ok, requests 3, denials 0, changed 1
+2026-12-22 16:21:52 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/is-date-ctor.util.ts done: tier A in 3 turns, 27 requests
+2026-12-22 16:21:52 IST  [migrator]  migrator -> prover: tier A in 3 turns, 27 requests
+2026-12-22 16:21:52 IST  [prover]  step 4/6 prove: shortcut:lib/utils/is-date-ctor.util.ts
+2026-12-22 16:22:02 IST  [prover]  step 4/6 prove: shortcut:lib/utils/is-date-ctor.util.ts done: tier A
+2026-12-22 16:22:02 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 16:22:02 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/is-date-ctor.util.ts
+2026-12-22 16:22:06 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/shortcut/lib-utils-is-date-ctor-util-ts, headSha 5ad41e351d1d8c1a7501aa7737eb10bf0dca1e3b
+2026-12-22 16:22:09 IST  [gatekeeper]  pr-opened: prNumber 16
+2026-12-22 16:22:10 IST  [gatekeeper]  opened pull request #16 at 5ad41e3
+2026-12-22 16:23:42 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 16:23:43 IST  [gatekeeper]  quality gate: NONE
+2026-12-22 16:23:43 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/is-date-ctor.util.ts done: pull request #16, checks passed, quality gate NONE
+2026-12-22 16:23:43 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/is-date-ctor.util.ts
+2026-12-22 16:23:43 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 16:23:47 IST  [gatekeeper]  needs_human: reasons the promotion kernel said reject (failed_receipt)
+2026-12-22 16:23:47 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/is-date-ctor.util.ts done: pull request #16 needs a person: the promotion kernel said reject (failed_receipt)
+2026-12-22 16:23:47 IST  [supervisor]  shortcut:lib/utils/is-date-ctor.util.ts needs_human: pull request #16 needs a person: the promotion kernel said reject (failed_receipt)
+2026-12-22 16:25:21 IST  [supervisor]  heartbeat
+2026-12-22 16:30:21 IST  [supervisor]  heartbeat
+2026-12-22 16:32:47 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts
+2026-12-22 16:32:54 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts done: 1 strictNullChecks errors at 1385771
+2026-12-22 16:32:54 IST  [surveyor]  surveyor -> planner: 1 strictNullChecks errors at 1385771
+2026-12-22 16:32:54 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts
+2026-12-22 16:32:54 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts done: brief of 22 lines for lib/decorators/api-body.decorator.ts
+2026-12-22 16:32:54 IST  [planner]  planner -> migrator: brief of 22 lines for lib/decorators/api-body.decorator.ts
+2026-12-22 16:32:54 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts
+2026-12-22 16:32:54 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 16:32:55 IST  [migrator]  Tirion session sess_349883856ddcb8cb for ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts
+2026-12-22 16:33:23 IST  [migrator]  tirion-end: round 0, kind ok, requests 9, denials 1, changed 2
+2026-12-22 16:33:33 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts done: tier B in 1 turn, 9 requests
+2026-12-22 16:33:33 IST  [migrator]  migrator -> prover: tier B in 1 turn, 9 requests
+2026-12-22 16:33:33 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts
+2026-12-22 16:33:41 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts done: tier B: guard caps the tier at B
+2026-12-22 16:33:41 IST  [prover]  prover -> gatekeeper: tier B: guard caps the tier at B
+2026-12-22 16:33:41 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts
+2026-12-22 16:33:45 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-strictNullChecks/lib-decorators-api-body-decorator-ts, headSha 6a3036c2e340a67ea02dfd8cdd442dd77f7b9703
+2026-12-22 16:33:48 IST  [gatekeeper]  pr-opened: prNumber 17
+2026-12-22 16:33:49 IST  [gatekeeper]  opened pull request #17 at 6a3036c
+2026-12-22 16:34:51 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 16:34:52 IST  [gatekeeper]  quality gate: NONE
+2026-12-22 16:34:52 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts done: pull request #17, checks passed, quality gate NONE
+2026-12-22 16:34:52 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts
+2026-12-22 16:34:52 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 16:34:55 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 16:34:55 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts done: pull request #17 needs a person: tier B needs review
+2026-12-22 16:34:55 IST  [supervisor]  ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts needs_human: pull request #17 needs a person: tier B needs review
+2026-12-22 16:35:21 IST  [supervisor]  heartbeat
+2026-12-22 16:40:21 IST  [supervisor]  heartbeat
+2026-12-22 16:43:55 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts
+2026-12-22 16:44:02 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts done: 2 noImplicitAny errors at 1385771
+2026-12-22 16:44:02 IST  [surveyor]  surveyor -> planner: 2 noImplicitAny errors at 1385771
+2026-12-22 16:44:02 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts
+2026-12-22 16:44:02 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts done: brief of 21 lines for lib/decorators/api-response.decorator.ts
+2026-12-22 16:44:02 IST  [planner]  planner -> migrator: brief of 21 lines for lib/decorators/api-response.decorator.ts
+2026-12-22 16:44:02 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts
+2026-12-22 16:44:02 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 16:44:03 IST  [migrator]  Tirion session sess_b034676e993a916a for ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts
+2026-12-22 16:44:11 IST  [migrator]  tirion-end: round 0, kind ok, requests 4, denials 0, changed 2
+2026-12-22 16:44:20 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts done: tier A in 1 turn, 4 requests
+2026-12-22 16:44:20 IST  [migrator]  migrator -> prover: tier A in 1 turn, 4 requests
+2026-12-22 16:44:20 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts
+2026-12-22 16:44:29 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts done: tier A
+2026-12-22 16:44:29 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 16:44:29 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts
+2026-12-22 16:44:32 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-decorators-api-response-decorator-ts, headSha 8038dde8be83cacbef30919c64c01494bdc1e4d9
+2026-12-22 16:44:35 IST  [gatekeeper]  pr-opened: prNumber 18
+2026-12-22 16:44:36 IST  [gatekeeper]  opened pull request #18 at 8038dde
+2026-12-22 16:45:21 IST  [supervisor]  heartbeat
+2026-12-22 16:45:38 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 16:45:49 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 16:45:49 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts done: pull request #18, checks passed, quality gate OK
+2026-12-22 16:45:49 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts
+2026-12-22 16:45:49 IST  [gatekeeper]  promotion kernel: promote
+2026-12-22 16:45:54 IST  [gatekeeper]  merged: pr 18
+2026-12-22 16:45:54 IST  [gatekeeper]  merged pull request #18
+2026-12-22 16:45:54 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts done: merged pull request #18
+2026-12-22 16:45:54 IST  [supervisor]  ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts merged: merged pull request #18
+2026-12-22 16:50:21 IST  [supervisor]  heartbeat
+2026-12-22 16:54:54 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts
+2026-12-22 16:55:04 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts done: 2 noImplicitAny errors at 9775130
+2026-12-22 16:55:04 IST  [surveyor]  surveyor -> planner: 2 noImplicitAny errors at 9775130
+2026-12-22 16:55:04 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts
+2026-12-22 16:55:04 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts done: brief of 26 lines for lib/explorers/api-operation.explorer.ts
+2026-12-22 16:55:04 IST  [planner]  planner -> migrator: brief of 26 lines for lib/explorers/api-operation.explorer.ts
+2026-12-22 16:55:04 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts
+2026-12-22 16:55:04 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 16:55:05 IST  [migrator]  Tirion session sess_82b0c5f21a27012a for ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts
+2026-12-22 16:55:18 IST  [migrator]  tirion-end: round 0, kind ok, requests 8, denials 1, changed 2
+2026-12-22 16:55:27 IST  [supervisor]  heartbeat
+2026-12-22 16:55:27 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 16:55:27 IST  [migrator]  Tirion session sess_82b0c5f21a27012a for ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts
+2026-12-22 16:55:41 IST  [migrator]  tirion-end: round 1, kind ok, requests 3, denials 0, changed 2
+2026-12-22 16:55:49 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 16:55:50 IST  [migrator]  Tirion session sess_82b0c5f21a27012a for ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts
+2026-12-22 16:55:56 IST  [migrator]  tirion-end: round 2, kind ok, requests 3, denials 0, changed 2
+2026-12-22 16:56:04 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts done: tier A in 3 turns, 14 requests
+2026-12-22 16:56:04 IST  [migrator]  migrator -> prover: tier A in 3 turns, 14 requests
+2026-12-22 16:56:04 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts
+2026-12-22 16:56:14 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts done: tier A
+2026-12-22 16:56:14 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 16:56:14 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts
+2026-12-22 16:56:17 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-explorers-api-operation-explorer-ts, headSha 277ad3e56d93a51f2b7690514ae95e29476324ed
+2026-12-22 16:56:19 IST  [gatekeeper]  pr-opened: prNumber 19
+2026-12-22 16:56:21 IST  [gatekeeper]  opened pull request #19 at 277ad3e
+2026-12-22 16:57:54 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 16:57:56 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 16:57:56 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts done: pull request #19, checks passed, quality gate OK
+2026-12-22 16:57:56 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts
+2026-12-22 16:57:56 IST  [gatekeeper]  promotion kernel: promote
+2026-12-22 16:58:01 IST  [gatekeeper]  merged: pr 19
+2026-12-22 16:58:01 IST  [gatekeeper]  merged pull request #19
+2026-12-22 16:58:01 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts done: merged pull request #19
+2026-12-22 16:58:01 IST  [supervisor]  ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts merged: merged pull request #19
+2026-12-22 17:00:27 IST  [supervisor]  heartbeat
+2026-12-22 17:05:27 IST  [supervisor]  heartbeat
+2026-12-22 17:07:01 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/built-in-type-schema.util.ts
+2026-12-22 17:07:07 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/built-in-type-schema.util.ts done: 2 shortcuts at 0b0c900
+2026-12-22 17:07:07 IST  [surveyor]  surveyor -> planner: 2 shortcuts at 0b0c900
+2026-12-22 17:07:07 IST  [planner]  step 2/6 brief: shortcut:lib/utils/built-in-type-schema.util.ts
+2026-12-22 17:07:07 IST  [planner]  step 2/6 brief: shortcut:lib/utils/built-in-type-schema.util.ts done: brief of 21 lines for lib/utils/built-in-type-schema.util.ts
+2026-12-22 17:07:07 IST  [planner]  planner -> migrator: brief of 21 lines for lib/utils/built-in-type-schema.util.ts
+2026-12-22 17:07:07 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/built-in-type-schema.util.ts
+2026-12-22 17:07:07 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 17:07:08 IST  [migrator]  Tirion session sess_c0f2e7ef31daaa2f for shortcut:lib/utils/built-in-type-schema.util.ts
+2026-12-22 17:07:27 IST  [migrator]  tirion-end: round 0, kind ok, requests 9, denials 1, changed 1
+2026-12-22 17:07:39 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/built-in-type-schema.util.ts done: tier A in 1 turn, 9 requests
+2026-12-22 17:07:39 IST  [migrator]  migrator -> prover: tier A in 1 turn, 9 requests
+2026-12-22 17:07:39 IST  [prover]  step 4/6 prove: shortcut:lib/utils/built-in-type-schema.util.ts
+2026-12-22 17:07:48 IST  [prover]  step 4/6 prove: shortcut:lib/utils/built-in-type-schema.util.ts done: tier A
+2026-12-22 17:07:48 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 17:07:48 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/built-in-type-schema.util.ts
+2026-12-22 17:07:55 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/shortcut/lib-utils-built-in-type-schema-util-ts, headSha f3ae9a9136ac4573d6dc593df6d24fac063dd235
+2026-12-22 17:07:58 IST  [gatekeeper]  pr-opened: prNumber 20
+2026-12-22 17:07:59 IST  [gatekeeper]  opened pull request #20 at f3ae9a9
+2026-12-22 17:09:32 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 17:09:33 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 17:09:33 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/built-in-type-schema.util.ts done: pull request #20, checks passed, quality gate OK
+2026-12-22 17:09:33 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/built-in-type-schema.util.ts
+2026-12-22 17:09:33 IST  [gatekeeper]  promotion kernel: promote
+2026-12-22 17:09:37 IST  [gatekeeper]  merged: pr 20
+2026-12-22 17:09:37 IST  [gatekeeper]  merged pull request #20
+2026-12-22 17:09:37 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/built-in-type-schema.util.ts done: merged pull request #20
+2026-12-22 17:09:37 IST  [supervisor]  shortcut:lib/utils/built-in-type-schema.util.ts merged: merged pull request #20
+2026-12-22 17:10:27 IST  [supervisor]  heartbeat
+2026-12-22 17:15:27 IST  [supervisor]  heartbeat
+2026-12-22 17:18:38 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts
+2026-12-22 17:18:45 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts done: 4 strictNullChecks errors at 7c48e61
+2026-12-22 17:18:45 IST  [surveyor]  surveyor -> planner: 4 strictNullChecks errors at 7c48e61
+2026-12-22 17:18:45 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts
+2026-12-22 17:18:45 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts done: brief of 33 lines for lib/decorators/api-header.decorator.ts
+2026-12-22 17:18:45 IST  [planner]  planner -> migrator: brief of 33 lines for lib/decorators/api-header.decorator.ts
+2026-12-22 17:18:45 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts
+2026-12-22 17:18:45 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 17:18:47 IST  [migrator]  Tirion session sess_0060f82fd053180e for ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts
+2026-12-22 17:19:20 IST  [migrator]  tirion-end: round 0, kind ok, requests 10, denials 1, changed 2
+2026-12-22 17:19:28 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 17:19:29 IST  [migrator]  Tirion session sess_0060f82fd053180e for ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts
+2026-12-22 17:19:38 IST  [migrator]  tirion-end: round 1, kind ok, requests 3, denials 0, changed 2
+2026-12-22 17:19:45 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 17:19:46 IST  [migrator]  Tirion session sess_0060f82fd053180e for ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts
+2026-12-22 17:19:53 IST  [migrator]  tirion-end: round 2, kind ok, requests 3, denials 0, changed 2
+2026-12-22 17:19:59 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts done: tier BLOCKED in 3 turns, 16 requests
+2026-12-22 17:19:59 IST  [migrator]  migrator -> prover: tier BLOCKED in 3 turns, 16 requests
+2026-12-22 17:19:59 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts
+2026-12-22 17:20:05 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts done: tier BLOCKED: guard blocked; strict errors left
+2026-12-22 17:20:05 IST  [prover]  prover -> gatekeeper: tier BLOCKED: guard blocked; strict errors left
+2026-12-22 17:20:05 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts
+2026-12-22 17:20:05 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts done: no pull request for tier BLOCKED
+2026-12-22 17:20:05 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts
+2026-12-22 17:20:08 IST  [gatekeeper]  issue: issue 21, created true
+2026-12-22 17:20:08 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts done: opened issue #21
+2026-12-22 17:20:08 IST  [supervisor]  ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts issue: opened issue #21
+2026-12-22 17:20:27 IST  [supervisor]  heartbeat
+2026-12-22 17:25:27 IST  [supervisor]  heartbeat
+2026-12-22 17:29:08 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/document-builder.ts
+2026-12-22 17:29:24 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/document-builder.ts done: 3 noImplicitAny errors at 7c48e61
+2026-12-22 17:29:24 IST  [surveyor]  surveyor -> planner: 3 noImplicitAny errors at 7c48e61
+2026-12-22 17:29:24 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/document-builder.ts
+2026-12-22 17:29:24 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/document-builder.ts done: brief of 28 lines for lib/document-builder.ts
+2026-12-22 17:29:24 IST  [planner]  planner -> migrator: brief of 28 lines for lib/document-builder.ts
+2026-12-22 17:29:24 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/document-builder.ts
+2026-12-22 17:29:24 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 17:29:25 IST  [migrator]  Tirion session sess_d089148f51ef1173 for ratchet:noImplicitAny:lib/document-builder.ts
+2026-12-22 17:30:02 IST  [migrator]  tirion-end: round 0, kind step_limit, requests 16, denials 1, changed 2
+2026-12-22 17:30:09 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 17:30:10 IST  [migrator]  Tirion session sess_d089148f51ef1173 for ratchet:noImplicitAny:lib/document-builder.ts
+2026-12-22 17:30:21 IST  [migrator]  tirion-end: round 1, kind ok, requests 3, denials 0, changed 2
+2026-12-22 17:30:31 IST  [supervisor]  heartbeat
+2026-12-22 17:30:31 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 17:30:32 IST  [migrator]  Tirion session sess_d089148f51ef1173 for ratchet:noImplicitAny:lib/document-builder.ts
+2026-12-22 17:31:02 IST  [migrator]  tirion-end: round 2, kind ok, requests 5, denials 0, changed 2
+2026-12-22 17:31:12 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/document-builder.ts done: tier B in 3 turns, 24 requests
+2026-12-22 17:31:12 IST  [migrator]  migrator -> prover: tier B in 3 turns, 24 requests
+2026-12-22 17:31:12 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/document-builder.ts
+2026-12-22 17:31:21 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/document-builder.ts done: tier B: guard caps the tier at B
+2026-12-22 17:31:21 IST  [prover]  prover -> gatekeeper: tier B: guard caps the tier at B
+2026-12-22 17:31:21 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/document-builder.ts
+2026-12-22 17:31:29 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-document-builder-ts, headSha d95ca2901f9c4d48caf46f7d8df2f74445446b3a
+2026-12-22 17:31:34 IST  [gatekeeper]  pr-opened: prNumber 22
+2026-12-22 17:31:36 IST  [gatekeeper]  opened pull request #22 at d95ca29
+2026-12-22 17:33:10 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 17:33:11 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 17:33:11 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/document-builder.ts done: pull request #22, checks passed, quality gate OK
+2026-12-22 17:33:11 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/document-builder.ts
+2026-12-22 17:33:11 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 17:33:15 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 17:33:15 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/document-builder.ts done: pull request #22 needs a person: tier B needs review
+2026-12-22 17:33:15 IST  [supervisor]  ratchet:noImplicitAny:lib/document-builder.ts needs_human: pull request #22 needs a person: tier B needs review
+2026-12-22 17:35:31 IST  [supervisor]  heartbeat
+2026-12-22 17:40:31 IST  [supervisor]  heartbeat
+2026-12-22 17:42:15 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts
+2026-12-22 17:42:22 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts done: 3 noImplicitAny errors at 7c48e61
+2026-12-22 17:42:22 IST  [surveyor]  surveyor -> planner: 3 noImplicitAny errors at 7c48e61
+2026-12-22 17:42:22 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts
+2026-12-22 17:42:22 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts done: brief of 28 lines for lib/services/model-properties-accessor.ts
+2026-12-22 17:42:22 IST  [planner]  planner -> migrator: brief of 28 lines for lib/services/model-properties-accessor.ts
+2026-12-22 17:42:22 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts
+2026-12-22 17:42:22 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 17:42:23 IST  [migrator]  Tirion session sess_d2f2c823eecd3b03 for ratchet:noImplicitAny:lib/services/model-properties-accessor.ts
+2026-12-22 17:42:42 IST  [migrator]  tirion-end: round 0, kind ok, requests 9, denials 1, changed 2
+2026-12-22 17:42:50 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 17:42:51 IST  [migrator]  Tirion session sess_d2f2c823eecd3b03 for ratchet:noImplicitAny:lib/services/model-properties-accessor.ts
+2026-12-22 17:43:00 IST  [migrator]  tirion-end: round 1, kind ok, requests 3, denials 0, changed 2
+2026-12-22 17:43:06 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 17:43:07 IST  [migrator]  Tirion session sess_d2f2c823eecd3b03 for ratchet:noImplicitAny:lib/services/model-properties-accessor.ts
+2026-12-22 17:43:14 IST  [migrator]  tirion-end: round 2, kind ok, requests 3, denials 0, changed 2
+2026-12-22 17:43:23 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts done: tier B in 3 turns, 15 requests
+2026-12-22 17:43:23 IST  [migrator]  migrator -> prover: tier B in 3 turns, 15 requests
+2026-12-22 17:43:23 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts
+2026-12-22 17:43:32 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts done: tier B: JavaScript output changed; guard caps the tier at B
+2026-12-22 17:43:32 IST  [prover]  prover -> gatekeeper: tier B: JavaScript output changed; guard caps the tier at B
+2026-12-22 17:43:32 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts
+2026-12-22 17:43:40 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-services-model-properties-accessor-ts, headSha ba3ac1b0634fbaadffd240778f45817eefe34d97
+2026-12-22 17:43:43 IST  [gatekeeper]  pr-opened: prNumber 23
+2026-12-22 17:43:44 IST  [gatekeeper]  opened pull request #23 at ba3ac1b
+2026-12-22 17:45:18 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 17:45:20 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 17:45:20 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts done: pull request #23, checks passed, quality gate OK
+2026-12-22 17:45:20 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts
+2026-12-22 17:45:20 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 17:45:25 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 17:45:25 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/services/model-properties-accessor.ts done: pull request #23 needs a person: tier B needs review
+2026-12-22 17:45:25 IST  [supervisor]  ratchet:noImplicitAny:lib/services/model-properties-accessor.ts needs_human: pull request #23 needs a person: tier B needs review
+2026-12-22 17:45:31 IST  [supervisor]  heartbeat
+2026-12-22 17:50:31 IST  [supervisor]  heartbeat
+2026-12-22 17:54:25 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/get-class-extensions.util.ts
+2026-12-22 17:54:30 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/get-class-extensions.util.ts done: 1 shortcuts at 7c48e61
+2026-12-22 17:54:30 IST  [surveyor]  surveyor -> planner: 1 shortcuts at 7c48e61
+2026-12-22 17:54:30 IST  [planner]  step 2/6 brief: shortcut:lib/utils/get-class-extensions.util.ts
+2026-12-22 17:54:30 IST  [planner]  step 2/6 brief: shortcut:lib/utils/get-class-extensions.util.ts done: brief of 20 lines for lib/utils/get-class-extensions.util.ts
+2026-12-22 17:54:30 IST  [planner]  planner -> migrator: brief of 20 lines for lib/utils/get-class-extensions.util.ts
+2026-12-22 17:54:30 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/get-class-extensions.util.ts
+2026-12-22 17:54:30 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 17:54:31 IST  [migrator]  Tirion session sess_ef4b50527e7fc9d8 for shortcut:lib/utils/get-class-extensions.util.ts
+2026-12-22 17:54:52 IST  [migrator]  tirion-end: round 0, kind ok, requests 10, denials 1, changed 1
+2026-12-22 17:55:04 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/get-class-extensions.util.ts done: tier B in 1 turn, 10 requests
+2026-12-22 17:55:04 IST  [migrator]  migrator -> prover: tier B in 1 turn, 10 requests
+2026-12-22 17:55:04 IST  [prover]  step 4/6 prove: shortcut:lib/utils/get-class-extensions.util.ts
+2026-12-22 17:55:14 IST  [prover]  step 4/6 prove: shortcut:lib/utils/get-class-extensions.util.ts done: tier B: declaration output changed
+2026-12-22 17:55:14 IST  [prover]  prover -> gatekeeper: tier B: declaration output changed
+2026-12-22 17:55:14 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/get-class-extensions.util.ts
+2026-12-22 17:55:18 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/shortcut/lib-utils-get-class-extensions-util-ts, headSha 5fad781d5770d9d4786a733f831edd492b54678d
+2026-12-22 17:55:20 IST  [gatekeeper]  pr-opened: prNumber 24
+2026-12-22 17:55:21 IST  [gatekeeper]  opened pull request #24 at 5fad781
+2026-12-22 17:55:31 IST  [supervisor]  heartbeat
+2026-12-22 17:56:54 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 17:56:55 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 17:56:55 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/get-class-extensions.util.ts done: pull request #24, checks passed, quality gate OK
+2026-12-22 17:56:55 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/get-class-extensions.util.ts
+2026-12-22 17:56:55 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 17:56:57 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 17:56:57 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/get-class-extensions.util.ts done: pull request #24 needs a person: tier B needs review
+2026-12-22 17:56:57 IST  [supervisor]  shortcut:lib/utils/get-class-extensions.util.ts needs_human: pull request #24 needs a person: tier B needs review
+2026-12-22 18:00:31 IST  [supervisor]  heartbeat
+2026-12-22 18:05:31 IST  [supervisor]  heartbeat
+2026-12-22 18:05:58 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts
+2026-12-22 18:06:05 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts done: 1 strictNullChecks errors at 7c48e61
+2026-12-22 18:06:05 IST  [surveyor]  surveyor -> planner: 1 strictNullChecks errors at 7c48e61
+2026-12-22 18:06:05 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts
+2026-12-22 18:06:05 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts done: brief of 21 lines for lib/decorators/api-param.decorator.ts
+2026-12-22 18:06:05 IST  [planner]  planner -> migrator: brief of 21 lines for lib/decorators/api-param.decorator.ts
+2026-12-22 18:06:05 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts
+2026-12-22 18:06:05 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 18:06:06 IST  [migrator]  Tirion session sess_f466745d8ce5d49f for ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts
+2026-12-22 18:06:31 IST  [migrator]  tirion-end: round 0, kind ok, requests 10, denials 1, changed 2
+2026-12-22 18:06:42 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts done: tier B in 1 turn, 10 requests
+2026-12-22 18:06:42 IST  [migrator]  migrator -> prover: tier B in 1 turn, 10 requests
+2026-12-22 18:06:42 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts
+2026-12-22 18:06:51 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts done: tier B: JavaScript output changed
+2026-12-22 18:06:51 IST  [prover]  prover -> gatekeeper: tier B: JavaScript output changed
+2026-12-22 18:06:51 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts
+2026-12-22 18:06:55 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-strictNullChecks/lib-decorators-api-param-decorator-ts, headSha 8edb75dbfd2bf0b143519667c98be1451f73bc67
+2026-12-22 18:06:59 IST  [gatekeeper]  pr-opened: prNumber 25
+2026-12-22 18:07:01 IST  [gatekeeper]  opened pull request #25 at 8edb75d
+2026-12-22 18:08:34 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 18:08:35 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 18:08:35 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts done: pull request #25, checks passed, quality gate OK
+2026-12-22 18:08:35 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts
+2026-12-22 18:08:35 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 18:08:38 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 18:08:38 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts done: pull request #25 needs a person: tier B needs review
+2026-12-22 18:08:38 IST  [supervisor]  ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts needs_human: pull request #25 needs a person: tier B needs review
+2026-12-22 18:10:31 IST  [supervisor]  heartbeat
+2026-12-22 18:15:31 IST  [supervisor]  heartbeat
+2026-12-22 18:17:38 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts
+2026-12-22 18:17:49 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts done: 3 noImplicitAny errors at 7c48e61
+2026-12-22 18:17:49 IST  [surveyor]  surveyor -> planner: 3 noImplicitAny errors at 7c48e61
+2026-12-22 18:17:49 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts
+2026-12-22 18:17:49 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts done: brief of 28 lines for lib/type-helpers/deep-partial-type.helper.ts
+2026-12-22 18:17:49 IST  [planner]  planner -> migrator: brief of 28 lines for lib/type-helpers/deep-partial-type.helper.ts
+2026-12-22 18:17:49 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts
+2026-12-22 18:17:49 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 18:17:51 IST  [migrator]  Tirion session sess_1ab487dc3ae05924 for ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts
+2026-12-22 18:18:27 IST  [migrator]  tirion-end: round 0, kind ok, requests 9, denials 1, changed 2
+2026-12-22 18:18:34 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 18:18:35 IST  [migrator]  Tirion session sess_1ab487dc3ae05924 for ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts
+2026-12-22 18:18:42 IST  [migrator]  tirion-end: round 1, kind ok, requests 2, denials 0, changed 2
+2026-12-22 18:18:51 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts done: tier A in 2 turns, 11 requests
+2026-12-22 18:18:51 IST  [migrator]  migrator -> prover: tier A in 2 turns, 11 requests
+2026-12-22 18:18:51 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts
+2026-12-22 18:19:00 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts done: tier A
+2026-12-22 18:19:00 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 18:19:00 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts
+2026-12-22 18:19:04 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-type-helpers-deep-partial-type-helper-ts, headSha 64e0b00c9c50c8da196c19dc0d0cca6c0faef7cf
+2026-12-22 18:19:08 IST  [gatekeeper]  pr-opened: prNumber 26
+2026-12-22 18:19:09 IST  [gatekeeper]  opened pull request #26 at 64e0b00
+2026-12-22 18:20:12 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 18:20:14 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 18:20:14 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts done: pull request #26, checks passed, quality gate OK
+2026-12-22 18:20:14 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts
+2026-12-22 18:20:14 IST  [gatekeeper]  promotion kernel: promote
+2026-12-22 18:20:19 IST  [gatekeeper]  merged: pr 26
+2026-12-22 18:20:19 IST  [gatekeeper]  merged pull request #26
+2026-12-22 18:20:19 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts done: merged pull request #26
+2026-12-22 18:20:20 IST  [supervisor]  ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts merged: merged pull request #26
+2026-12-22 18:20:31 IST  [supervisor]  heartbeat
+2026-12-22 18:25:31 IST  [supervisor]  heartbeat
+2026-12-22 18:29:20 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts
+2026-12-22 18:29:30 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts done: 1 noImplicitAny errors at c3adf3c
+2026-12-22 18:29:30 IST  [surveyor]  surveyor -> planner: 1 noImplicitAny errors at c3adf3c
+2026-12-22 18:29:30 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts
+2026-12-22 18:29:30 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts done: brief of 24 lines for lib/type-helpers/intersection-type.helper.ts
+2026-12-22 18:29:30 IST  [planner]  planner -> migrator: brief of 24 lines for lib/type-helpers/intersection-type.helper.ts
+2026-12-22 18:29:30 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts
+2026-12-22 18:29:30 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 18:29:31 IST  [migrator]  Tirion session sess_f8cc79d2540140b4 for ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts
+2026-12-22 18:30:17 IST  [migrator]  tirion-end: round 0, kind step_limit, requests 15, denials 1, changed 2
+2026-12-22 18:30:27 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 18:30:28 IST  [migrator]  Tirion session sess_f8cc79d2540140b4 for ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts
+2026-12-22 18:30:31 IST  [supervisor]  heartbeat
+2026-12-22 18:30:38 IST  [migrator]  tirion-end: round 1, kind ok, requests 3, denials 0, changed 2
+2026-12-22 18:30:47 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts done: tier A in 2 turns, 18 requests
+2026-12-22 18:30:47 IST  [migrator]  migrator -> prover: tier A in 2 turns, 18 requests
+2026-12-22 18:30:47 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts
+2026-12-22 18:30:57 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts done: tier A
+2026-12-22 18:30:57 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 18:30:57 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts
+2026-12-22 18:31:01 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-type-helpers-intersection-type-helper-ts, headSha 6179a13096563ae74fef12d6c3b73f458438cf93
+2026-12-22 18:31:04 IST  [gatekeeper]  pr-opened: prNumber 27
+2026-12-22 18:31:05 IST  [gatekeeper]  opened pull request #27 at 6179a13
+2026-12-22 18:32:39 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 18:32:40 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 18:32:40 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts done: pull request #27, checks passed, quality gate OK
+2026-12-22 18:32:40 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts
+2026-12-22 18:32:40 IST  [gatekeeper]  promotion kernel: promote
+2026-12-22 18:32:45 IST  [gatekeeper]  merged: pr 27
+2026-12-22 18:32:45 IST  [gatekeeper]  merged pull request #27
+2026-12-22 18:32:45 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts done: merged pull request #27
+2026-12-22 18:32:45 IST  [supervisor]  ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts merged: merged pull request #27
+2026-12-22 18:35:32 IST  [supervisor]  heartbeat
+2026-12-22 18:40:32 IST  [supervisor]  heartbeat
+2026-12-22 18:41:46 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/get-class-parameters.util.ts
+2026-12-22 18:41:55 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/get-class-parameters.util.ts done: 3 shortcuts at b4f7a8c
+2026-12-22 18:41:55 IST  [surveyor]  surveyor -> planner: 3 shortcuts at b4f7a8c
+2026-12-22 18:41:55 IST  [planner]  step 2/6 brief: shortcut:lib/utils/get-class-parameters.util.ts
+2026-12-22 18:41:55 IST  [planner]  step 2/6 brief: shortcut:lib/utils/get-class-parameters.util.ts done: brief of 22 lines for lib/utils/get-class-parameters.util.ts
+2026-12-22 18:41:55 IST  [planner]  planner -> migrator: brief of 22 lines for lib/utils/get-class-parameters.util.ts
+2026-12-22 18:41:55 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/get-class-parameters.util.ts
+2026-12-22 18:41:55 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 18:41:56 IST  [migrator]  Tirion session sess_4766c4dd2be78981 for shortcut:lib/utils/get-class-parameters.util.ts
+2026-12-22 18:42:30 IST  [migrator]  tirion-end: round 0, kind ok, requests 13, denials 1, changed 1
+2026-12-22 18:42:39 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 18:42:40 IST  [migrator]  Tirion session sess_4766c4dd2be78981 for shortcut:lib/utils/get-class-parameters.util.ts
+2026-12-22 18:42:47 IST  [migrator]  tirion-end: round 1, kind ok, requests 2, denials 0, changed 1
+2026-12-22 18:42:58 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/get-class-parameters.util.ts done: tier B in 2 turns, 15 requests
+2026-12-22 18:42:58 IST  [migrator]  migrator -> prover: tier B in 2 turns, 15 requests
+2026-12-22 18:42:58 IST  [prover]  step 4/6 prove: shortcut:lib/utils/get-class-parameters.util.ts
+2026-12-22 18:43:10 IST  [prover]  step 4/6 prove: shortcut:lib/utils/get-class-parameters.util.ts done: tier B: declaration output changed
+2026-12-22 18:43:10 IST  [prover]  prover -> gatekeeper: tier B: declaration output changed
+2026-12-22 18:43:10 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/get-class-parameters.util.ts
+2026-12-22 18:43:16 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/shortcut/lib-utils-get-class-parameters-util-ts, headSha e8a149028a8b3104d5fa563b21a9dfccf308b0bb
+2026-12-22 18:43:47 IST  [gatekeeper]  pr-opened: prNumber 28
+2026-12-22 18:43:50 IST  [gatekeeper]  opened pull request #28 at e8a1490
+2026-12-22 18:44:52 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 18:44:53 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 18:44:53 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/get-class-parameters.util.ts done: pull request #28, checks passed, quality gate OK
+2026-12-22 18:44:53 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/get-class-parameters.util.ts
+2026-12-22 18:44:53 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 18:44:56 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 18:44:56 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/get-class-parameters.util.ts done: pull request #28 needs a person: tier B needs review
+2026-12-22 18:44:56 IST  [supervisor]  shortcut:lib/utils/get-class-parameters.util.ts needs_human: pull request #28 needs a person: tier B needs review
+2026-12-22 18:45:32 IST  [supervisor]  heartbeat
+2026-12-22 18:50:32 IST  [supervisor]  heartbeat
+2026-12-22 18:53:56 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts
+2026-12-22 18:54:03 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts done: 1 strictNullChecks errors at b4f7a8c
+2026-12-22 18:54:03 IST  [surveyor]  surveyor -> planner: 1 strictNullChecks errors at b4f7a8c
+2026-12-22 18:54:03 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts
+2026-12-22 18:54:03 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts done: brief of 22 lines for lib/decorators/api-query.decorator.ts
+2026-12-22 18:54:03 IST  [planner]  planner -> migrator: brief of 22 lines for lib/decorators/api-query.decorator.ts
+2026-12-22 18:54:03 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts
+2026-12-22 18:54:03 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 18:54:04 IST  [migrator]  Tirion session sess_ec5f24278fae0344 for ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts
+2026-12-22 18:54:18 IST  [migrator]  tirion-end: round 0, kind ok, requests 11, denials 2, changed 2
+2026-12-22 18:54:27 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts done: tier B in 1 turn, 11 requests
+2026-12-22 18:54:27 IST  [migrator]  migrator -> prover: tier B in 1 turn, 11 requests
+2026-12-22 18:54:27 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts
+2026-12-22 18:54:36 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts done: tier B: JavaScript output changed
+2026-12-22 18:54:36 IST  [prover]  prover -> gatekeeper: tier B: JavaScript output changed
+2026-12-22 18:54:36 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts
+2026-12-22 18:54:39 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-strictNullChecks/lib-decorators-api-query-decorator-ts, headSha b8f19eb43e24934c510db9f961690980173e208e
+2026-12-22 18:54:41 IST  [gatekeeper]  pr-opened: prNumber 29
+2026-12-22 18:54:43 IST  [gatekeeper]  opened pull request #29 at b8f19eb
+2026-12-22 18:55:32 IST  [supervisor]  heartbeat
+2026-12-22 18:55:44 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 18:55:46 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 18:55:46 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts done: pull request #29, checks passed, quality gate OK
+2026-12-22 18:55:46 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts
+2026-12-22 18:55:46 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 18:55:48 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 18:55:48 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts done: pull request #29 needs a person: tier B needs review
+2026-12-22 18:55:48 IST  [supervisor]  ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts needs_human: pull request #29 needs a person: tier B needs review
+2026-12-22 19:00:32 IST  [supervisor]  heartbeat
+2026-12-22 19:04:48 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts
+2026-12-22 19:04:55 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts done: 2 noImplicitAny errors at b4f7a8c
+2026-12-22 19:04:55 IST  [surveyor]  surveyor -> planner: 2 noImplicitAny errors at b4f7a8c
+2026-12-22 19:04:55 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts
+2026-12-22 19:04:55 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts done: brief of 26 lines for lib/type-helpers/omit-type.helper.ts
+2026-12-22 19:04:55 IST  [planner]  planner -> migrator: brief of 26 lines for lib/type-helpers/omit-type.helper.ts
+2026-12-22 19:04:55 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts
+2026-12-22 19:04:55 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 19:04:55 IST  [migrator]  Tirion session sess_5ee1f81e7366ccca for ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts
+2026-12-22 19:05:09 IST  [migrator]  tirion-end: round 0, kind ok, requests 10, denials 1, changed 2
+2026-12-22 19:05:18 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 19:05:19 IST  [migrator]  Tirion session sess_5ee1f81e7366ccca for ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts
+2026-12-22 19:05:23 IST  [migrator]  tirion-end: round 1, kind ok, requests 2, denials 0, changed 2
+2026-12-22 19:05:31 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 19:05:32 IST  [migrator]  Tirion session sess_5ee1f81e7366ccca for ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts
+2026-12-22 19:05:32 IST  [supervisor]  heartbeat
+2026-12-22 19:05:38 IST  [migrator]  tirion-end: round 2, kind ok, requests 3, denials 0, changed 2
+2026-12-22 19:05:47 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts done: tier A in 3 turns, 15 requests
+2026-12-22 19:05:47 IST  [migrator]  migrator -> prover: tier A in 3 turns, 15 requests
+2026-12-22 19:05:47 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts
+2026-12-22 19:05:55 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts done: tier A
+2026-12-22 19:05:55 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 19:05:55 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts
+2026-12-22 19:05:59 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-type-helpers-omit-type-helper-ts, headSha 905a2ff9749da8cf35603838a7f5ecffebf64841
+2026-12-22 19:06:01 IST  [gatekeeper]  pr-opened: prNumber 30
+2026-12-22 19:06:02 IST  [gatekeeper]  opened pull request #30 at 905a2ff
+2026-12-22 19:07:37 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 19:07:38 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 19:07:38 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts done: pull request #30, checks passed, quality gate OK
+2026-12-22 19:07:38 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts
+2026-12-22 19:07:38 IST  [gatekeeper]  promotion kernel: promote
+2026-12-22 19:07:44 IST  [gatekeeper]  merged: pr 30
+2026-12-22 19:07:44 IST  [gatekeeper]  merged pull request #30
+2026-12-22 19:07:44 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts done: merged pull request #30
+2026-12-22 19:07:44 IST  [supervisor]  ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts merged: merged pull request #30
+2026-12-22 19:10:32 IST  [supervisor]  heartbeat
+2026-12-22 19:15:32 IST  [supervisor]  heartbeat
+2026-12-22 19:16:44 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts
+2026-12-22 19:16:51 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts done: 2 noImplicitAny errors at 411751d
+2026-12-22 19:16:51 IST  [surveyor]  surveyor -> planner: 2 noImplicitAny errors at 411751d
+2026-12-22 19:16:51 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts
+2026-12-22 19:16:51 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts done: brief of 26 lines for lib/type-helpers/partial-type.helper.ts
+2026-12-22 19:16:51 IST  [planner]  planner -> migrator: brief of 26 lines for lib/type-helpers/partial-type.helper.ts
+2026-12-22 19:16:51 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts
+2026-12-22 19:16:51 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 19:16:52 IST  [migrator]  Tirion session sess_bbc008d438651907 for ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts
+2026-12-22 19:17:18 IST  [migrator]  tirion-end: round 0, kind step_limit, requests 15, denials 1, changed 2
+2026-12-22 19:17:25 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 19:17:26 IST  [migrator]  Tirion session sess_bbc008d438651907 for ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts
+2026-12-22 19:17:33 IST  [migrator]  tirion-end: round 1, kind ok, requests 2, denials 0, changed 2
+2026-12-22 19:17:42 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 19:17:43 IST  [migrator]  Tirion session sess_bbc008d438651907 for ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts
+2026-12-22 19:17:51 IST  [migrator]  tirion-end: round 2, kind ok, requests 2, denials 0, changed 2
+2026-12-22 19:18:00 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts done: tier A in 3 turns, 19 requests
+2026-12-22 19:18:00 IST  [migrator]  migrator -> prover: tier A in 3 turns, 19 requests
+2026-12-22 19:18:00 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts
+2026-12-22 19:18:08 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts done: tier A
+2026-12-22 19:18:08 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 19:18:08 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts
+2026-12-22 19:18:13 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-type-helpers-partial-type-helper-ts, headSha 85688fbd29a7f7a530ed260f4728febb5a2486f7
+2026-12-22 19:18:15 IST  [gatekeeper]  pr-opened: prNumber 31
+2026-12-22 19:18:17 IST  [gatekeeper]  opened pull request #31 at 85688fb
+2026-12-22 19:19:50 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 19:19:52 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 19:19:52 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts done: pull request #31, checks passed, quality gate OK
+2026-12-22 19:19:52 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts
+2026-12-22 19:19:52 IST  [gatekeeper]  promotion kernel: promote
+2026-12-22 19:19:57 IST  [gatekeeper]  merged: pr 31
+2026-12-22 19:19:57 IST  [gatekeeper]  merged pull request #31
+2026-12-22 19:19:57 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts done: merged pull request #31
+2026-12-22 19:19:57 IST  [supervisor]  ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts merged: merged pull request #31
+2026-12-22 19:20:32 IST  [supervisor]  heartbeat
+2026-12-22 19:25:32 IST  [supervisor]  heartbeat
+2026-12-22 19:28:57 IST  [surveyor]  step 1/6 survey: shortcut:lib/explorers/api-parameters.explorer.ts
+2026-12-22 19:29:03 IST  [surveyor]  step 1/6 survey: shortcut:lib/explorers/api-parameters.explorer.ts done: 9 shortcuts at 51ac3f2
+2026-12-22 19:29:03 IST  [surveyor]  surveyor -> planner: 9 shortcuts at 51ac3f2
+2026-12-22 19:29:03 IST  [planner]  step 2/6 brief: shortcut:lib/explorers/api-parameters.explorer.ts
+2026-12-22 19:29:03 IST  [planner]  step 2/6 brief: shortcut:lib/explorers/api-parameters.explorer.ts done: brief of 28 lines for lib/explorers/api-parameters.explorer.ts
+2026-12-22 19:29:03 IST  [planner]  planner -> migrator: brief of 28 lines for lib/explorers/api-parameters.explorer.ts
+2026-12-22 19:29:03 IST  [migrator]  step 3/6 fix: shortcut:lib/explorers/api-parameters.explorer.ts
+2026-12-22 19:29:03 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 19:29:04 IST  [migrator]  Tirion session sess_6a5ebd0fee1a576e for shortcut:lib/explorers/api-parameters.explorer.ts
+2026-12-22 19:29:53 IST  [migrator]  tirion-end: round 0, kind ok, requests 12, denials 2, changed 1
+2026-12-22 19:30:02 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 19:30:03 IST  [migrator]  Tirion session sess_6a5ebd0fee1a576e for shortcut:lib/explorers/api-parameters.explorer.ts
+2026-12-22 19:30:32 IST  [supervisor]  heartbeat
+2026-12-22 19:31:07 IST  [migrator]  tirion-end: round 1, kind ok, requests 4, denials 1, changed 1
+2026-12-22 19:31:15 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 19:31:16 IST  [migrator]  Tirion session sess_6a5ebd0fee1a576e for shortcut:lib/explorers/api-parameters.explorer.ts
+2026-12-22 19:31:30 IST  [migrator]  tirion-end: round 2, kind ok, requests 3, denials 1, changed 1
+2026-12-22 19:31:37 IST  [migrator]  step 3/6 fix: shortcut:lib/explorers/api-parameters.explorer.ts done: tier BLOCKED in 3 turns, 19 requests
+2026-12-22 19:31:37 IST  [migrator]  migrator -> prover: tier BLOCKED in 3 turns, 19 requests
+2026-12-22 19:31:37 IST  [prover]  step 4/6 prove: shortcut:lib/explorers/api-parameters.explorer.ts
+2026-12-22 19:31:44 IST  [prover]  step 4/6 prove: shortcut:lib/explorers/api-parameters.explorer.ts done: tier BLOCKED: strict errors left; build broken
+2026-12-22 19:31:44 IST  [prover]  prover -> gatekeeper: tier BLOCKED: strict errors left; build broken
+2026-12-22 19:31:44 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/explorers/api-parameters.explorer.ts
+2026-12-22 19:31:44 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/explorers/api-parameters.explorer.ts done: no pull request for tier BLOCKED
+2026-12-22 19:31:44 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/explorers/api-parameters.explorer.ts
+2026-12-22 19:31:47 IST  [gatekeeper]  issue: issue 32, created true
+2026-12-22 19:31:47 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/explorers/api-parameters.explorer.ts done: opened issue #32
+2026-12-22 19:31:47 IST  [supervisor]  shortcut:lib/explorers/api-parameters.explorer.ts issue: opened issue #32
+2026-12-22 19:35:32 IST  [supervisor]  heartbeat
+2026-12-22 19:40:32 IST  [supervisor]  heartbeat
+2026-12-22 19:40:47 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts
+2026-12-22 19:40:53 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts done: 2 strictNullChecks errors at 51ac3f2
+2026-12-22 19:40:53 IST  [surveyor]  surveyor -> planner: 2 strictNullChecks errors at 51ac3f2
+2026-12-22 19:40:53 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts
+2026-12-22 19:40:53 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts done: brief of 22 lines for lib/services/parameter-metadata-accessor.ts
+2026-12-22 19:40:53 IST  [planner]  planner -> migrator: brief of 22 lines for lib/services/parameter-metadata-accessor.ts
+2026-12-22 19:40:53 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts
+2026-12-22 19:40:53 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 19:40:54 IST  [migrator]  Tirion session sess_83969a1e83d591fb for ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts
+2026-12-22 19:41:20 IST  [migrator]  tirion-end: round 0, kind ok, requests 14, denials 1, changed 2
+2026-12-22 19:41:30 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts done: tier B in 1 turn, 14 requests
+2026-12-22 19:41:30 IST  [migrator]  migrator -> prover: tier B in 1 turn, 14 requests
+2026-12-22 19:41:30 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts
+2026-12-22 19:41:38 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts done: tier B: declaration output changed
+2026-12-22 19:41:38 IST  [prover]  prover -> gatekeeper: tier B: declaration output changed
+2026-12-22 19:41:38 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts
+2026-12-22 19:41:43 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-strictNullChecks/lib-services-parameter-metadata-accessor-ts, headSha 7274dedc80ce43038f47d1fcc332fc6d72932752
+2026-12-22 19:41:45 IST  [gatekeeper]  pr-opened: prNumber 33
+2026-12-22 19:41:47 IST  [gatekeeper]  opened pull request #33 at 7274ded
+2026-12-22 19:43:20 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 19:43:38 IST  [gatekeeper]  quality gate: UNKNOWN
+2026-12-22 19:43:38 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts done: pull request #33, checks passed, quality gate UNKNOWN
+2026-12-22 19:43:38 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts
+2026-12-22 19:43:38 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 19:43:41 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 19:43:41 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts done: pull request #33 needs a person: tier B needs review
+2026-12-22 19:43:41 IST  [supervisor]  ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts needs_human: pull request #33 needs a person: tier B needs review
+2026-12-22 19:43:41 IST  [supervisor]  the crew has run 6 hours without a person
+2026-12-22 19:45:32 IST  [supervisor]  heartbeat
+2026-12-22 19:50:33 IST  [supervisor]  heartbeat
+2026-12-22 19:52:41 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts
+2026-12-22 19:52:48 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts done: 2 noImplicitAny errors at 51ac3f2
+2026-12-22 19:52:48 IST  [surveyor]  surveyor -> planner: 2 noImplicitAny errors at 51ac3f2
+2026-12-22 19:52:48 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts
+2026-12-22 19:52:48 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts done: brief of 26 lines for lib/type-helpers/pick-type.helper.ts
+2026-12-22 19:52:48 IST  [planner]  planner -> migrator: brief of 26 lines for lib/type-helpers/pick-type.helper.ts
+2026-12-22 19:52:48 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts
+2026-12-22 19:52:48 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 19:52:50 IST  [migrator]  Tirion session sess_076508763f20159d for ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts
+2026-12-22 19:53:27 IST  [migrator]  tirion-end: round 0, kind step_limit, requests 15, denials 1, changed 2
+2026-12-22 19:53:37 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 19:53:38 IST  [migrator]  Tirion session sess_076508763f20159d for ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts
+2026-12-22 19:54:07 IST  [migrator]  tirion-end: round 1, kind ok, requests 5, denials 0, changed 2
+2026-12-22 19:54:17 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts done: tier A in 2 turns, 20 requests
+2026-12-22 19:54:17 IST  [migrator]  migrator -> prover: tier A in 2 turns, 20 requests
+2026-12-22 19:54:17 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts
+2026-12-22 19:54:25 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts done: tier A
+2026-12-22 19:54:25 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 19:54:25 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts
+2026-12-22 19:54:29 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-type-helpers-pick-type-helper-ts, headSha 88e6d586ddfcf68065e27bb39a653d947d109710
+2026-12-22 19:54:33 IST  [gatekeeper]  pr-opened: prNumber 34
+2026-12-22 19:54:34 IST  [gatekeeper]  opened pull request #34 at 88e6d58
+2026-12-22 19:55:33 IST  [supervisor]  heartbeat
+2026-12-22 19:56:06 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 19:56:07 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 19:56:07 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts done: pull request #34, checks passed, quality gate OK
+2026-12-22 19:56:07 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts
+2026-12-22 19:56:07 IST  [gatekeeper]  promotion kernel: promote
+2026-12-22 19:56:12 IST  [gatekeeper]  merged: pr 34
+2026-12-22 19:56:12 IST  [gatekeeper]  merged pull request #34
+2026-12-22 19:56:12 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts done: merged pull request #34
+2026-12-22 19:56:12 IST  [supervisor]  ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts merged: merged pull request #34
+2026-12-22 20:00:33 IST  [supervisor]  heartbeat
+2026-12-22 20:05:13 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts
+2026-12-22 20:05:28 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts done: 1 noImplicitAny errors at 1697823
+2026-12-22 20:05:28 IST  [surveyor]  surveyor -> planner: 1 noImplicitAny errors at 1697823
+2026-12-22 20:05:28 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts
+2026-12-22 20:05:28 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts done: brief of 24 lines for lib/utils/reverse-object-keys.util.ts
+2026-12-22 20:05:28 IST  [planner]  planner -> migrator: brief of 24 lines for lib/utils/reverse-object-keys.util.ts
+2026-12-22 20:05:28 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts
+2026-12-22 20:05:29 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 20:05:30 IST  [migrator]  Tirion session sess_5db03e32e6189857 for ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts
+2026-12-22 20:05:33 IST  [supervisor]  heartbeat
+2026-12-22 20:05:39 IST  [migrator]  tirion-end: round 0, kind ok, requests 3, denials 0, changed 2
+2026-12-22 20:05:48 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts done: tier B in 1 turn, 3 requests
+2026-12-22 20:05:48 IST  [migrator]  migrator -> prover: tier B in 1 turn, 3 requests
+2026-12-22 20:05:48 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts
+2026-12-22 20:05:56 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts done: tier B: declaration output changed
+2026-12-22 20:05:56 IST  [prover]  prover -> gatekeeper: tier B: declaration output changed
+2026-12-22 20:05:56 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts
+2026-12-22 20:06:16 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-utils-reverse-object-keys-util-ts, headSha cbf32c29062e1297af1c9bd885c0ba6a97c13091
+2026-12-22 20:06:30 IST  [gatekeeper]  pr-opened: prNumber 35
+2026-12-22 20:06:31 IST  [gatekeeper]  opened pull request #35 at cbf32c2
+2026-12-22 20:07:37 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 20:07:40 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 20:07:40 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts done: pull request #35, checks passed, quality gate OK
+2026-12-22 20:07:40 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts
+2026-12-22 20:07:40 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 20:07:50 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 20:07:50 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts done: pull request #35 needs a person: tier B needs review
+2026-12-22 20:07:50 IST  [supervisor]  ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts needs_human: pull request #35 needs a person: tier B needs review
+2026-12-22 20:10:33 IST  [supervisor]  heartbeat
+2026-12-22 20:15:33 IST  [supervisor]  heartbeat
+2026-12-22 20:16:50 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/is-built-in-type.util.ts
+2026-12-22 20:16:54 IST  [surveyor]  step 1/6 survey: shortcut:lib/utils/is-built-in-type.util.ts done: 1 shortcuts at 1697823
+2026-12-22 20:16:54 IST  [surveyor]  surveyor -> planner: 1 shortcuts at 1697823
+2026-12-22 20:16:54 IST  [planner]  step 2/6 brief: shortcut:lib/utils/is-built-in-type.util.ts
+2026-12-22 20:16:54 IST  [planner]  step 2/6 brief: shortcut:lib/utils/is-built-in-type.util.ts done: brief of 20 lines for lib/utils/is-built-in-type.util.ts
+2026-12-22 20:16:54 IST  [planner]  planner -> migrator: brief of 20 lines for lib/utils/is-built-in-type.util.ts
+2026-12-22 20:16:54 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/is-built-in-type.util.ts
+2026-12-22 20:16:54 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 20:16:55 IST  [migrator]  Tirion session sess_4c1dd475f08b0cde for shortcut:lib/utils/is-built-in-type.util.ts
+2026-12-22 20:18:04 IST  [migrator]  tirion-end: round 0, kind ok, requests 6, denials 1, changed 1
+2026-12-22 20:18:16 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 20:18:17 IST  [migrator]  Tirion session sess_4c1dd475f08b0cde for shortcut:lib/utils/is-built-in-type.util.ts
+2026-12-22 20:20:01 IST  [migrator]  tirion-end: round 1, kind ok, requests 9, denials 0, changed 1
+2026-12-22 20:20:12 IST  [migrator]  step 3/6 fix: shortcut:lib/utils/is-built-in-type.util.ts done: tier A in 2 turns, 15 requests
+2026-12-22 20:20:12 IST  [migrator]  migrator -> prover: tier A in 2 turns, 15 requests
+2026-12-22 20:20:12 IST  [prover]  step 4/6 prove: shortcut:lib/utils/is-built-in-type.util.ts
+2026-12-22 20:20:22 IST  [prover]  step 4/6 prove: shortcut:lib/utils/is-built-in-type.util.ts done: tier A
+2026-12-22 20:20:22 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 20:20:22 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/is-built-in-type.util.ts
+2026-12-22 20:20:29 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/shortcut/lib-utils-is-built-in-type-util-ts, headSha c08fc4c768092dd1108247e3e83dff6018363b71
+2026-12-22 20:20:31 IST  [gatekeeper]  pr-opened: prNumber 36
+2026-12-22 20:20:32 IST  [gatekeeper]  opened pull request #36 at c08fc4c
+2026-12-22 20:20:33 IST  [supervisor]  heartbeat
+2026-12-22 20:22:06 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 20:22:08 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 20:22:08 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/utils/is-built-in-type.util.ts done: pull request #36, checks passed, quality gate OK
+2026-12-22 20:22:08 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/is-built-in-type.util.ts
+2026-12-22 20:22:08 IST  [gatekeeper]  promotion kernel: promote
+2026-12-22 20:22:27 IST  [gatekeeper]  merged: pr 36
+2026-12-22 20:22:27 IST  [gatekeeper]  merged pull request #36
+2026-12-22 20:22:27 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/utils/is-built-in-type.util.ts done: merged pull request #36
+2026-12-22 20:22:27 IST  [supervisor]  shortcut:lib/utils/is-built-in-type.util.ts merged: merged pull request #36
+2026-12-22 20:25:33 IST  [supervisor]  heartbeat
+2026-12-22 20:30:33 IST  [supervisor]  heartbeat
+2026-12-22 20:31:27 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts
+2026-12-22 20:31:34 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts done: 1 strictNullChecks errors at f40ff1b
+2026-12-22 20:31:34 IST  [surveyor]  surveyor -> planner: 1 strictNullChecks errors at f40ff1b
+2026-12-22 20:31:34 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts
+2026-12-22 20:31:34 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts done: brief of 23 lines for lib/services/parameters-metadata-mapper.ts
+2026-12-22 20:31:34 IST  [planner]  planner -> migrator: brief of 23 lines for lib/services/parameters-metadata-mapper.ts
+2026-12-22 20:31:34 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts
+2026-12-22 20:31:34 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 20:31:36 IST  [migrator]  Tirion session sess_3ecb4818acdf1f73 for ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts
+2026-12-22 20:32:04 IST  [migrator]  tirion-end: round 0, kind ok, requests 8, denials 1, changed 2
+2026-12-22 20:32:11 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 20:32:12 IST  [migrator]  Tirion session sess_3ecb4818acdf1f73 for ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts
+2026-12-22 20:32:19 IST  [migrator]  tirion-end: round 1, kind ok, requests 3, denials 0, changed 2
+2026-12-22 20:32:28 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts done: tier A in 2 turns, 11 requests
+2026-12-22 20:32:28 IST  [migrator]  migrator -> prover: tier A in 2 turns, 11 requests
+2026-12-22 20:32:28 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts
+2026-12-22 20:32:37 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts done: tier A
+2026-12-22 20:32:37 IST  [prover]  prover -> gatekeeper: tier A
+2026-12-22 20:32:37 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts
+2026-12-22 20:32:42 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-strictNullChecks/lib-services-parameters-metadata-mapper-ts, headSha 2929946d28a3b42c7599dbd39b2f1542478eeb2d
+2026-12-22 20:33:06 IST  [gatekeeper]  pr-opened: prNumber 37
+2026-12-22 20:33:08 IST  [gatekeeper]  opened pull request #37 at 2929946
+2026-12-22 20:34:10 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 20:34:11 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 20:34:11 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts done: pull request #37, checks passed, quality gate OK
+2026-12-22 20:34:11 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts
+2026-12-22 20:34:11 IST  [gatekeeper]  promotion kernel: promote
+2026-12-22 20:34:16 IST  [gatekeeper]  merged: pr 37
+2026-12-22 20:34:16 IST  [gatekeeper]  merged pull request #37
+2026-12-22 20:34:16 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts done: merged pull request #37
+2026-12-22 20:34:16 IST  [supervisor]  ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts merged: merged pull request #37
+2026-12-22 20:35:33 IST  [supervisor]  heartbeat
+2026-12-22 20:40:33 IST  [supervisor]  heartbeat
+2026-12-22 20:43:16 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts
+2026-12-22 20:43:38 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts done: 3 noImplicitAny errors at 1581aab
+2026-12-22 20:43:38 IST  [surveyor]  surveyor -> planner: 3 noImplicitAny errors at 1581aab
+2026-12-22 20:43:38 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts
+2026-12-22 20:43:38 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts done: brief of 28 lines for lib/explorers/api-response.explorer.ts
+2026-12-22 20:43:38 IST  [planner]  planner -> migrator: brief of 28 lines for lib/explorers/api-response.explorer.ts
+2026-12-22 20:43:38 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts
+2026-12-22 20:43:38 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 20:43:40 IST  [migrator]  Tirion session sess_6a113097be976d3c for ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts
+2026-12-22 20:44:26 IST  [migrator]  tirion-end: round 0, kind ok, requests 6, denials 1, changed 2
+2026-12-22 20:44:34 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 20:44:35 IST  [migrator]  Tirion session sess_6a113097be976d3c for ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts
+2026-12-22 20:45:20 IST  [migrator]  tirion-end: round 1, kind ok, requests 3, denials 0, changed 2
+2026-12-22 20:45:27 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 20:45:28 IST  [migrator]  Tirion session sess_6a113097be976d3c for ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts
+2026-12-22 20:45:33 IST  [supervisor]  heartbeat
+2026-12-22 20:46:06 IST  [migrator]  tirion-end: round 2, kind ok, requests 3, denials 0, changed 2
+2026-12-22 20:46:15 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts done: tier B in 3 turns, 12 requests
+2026-12-22 20:46:15 IST  [migrator]  migrator -> prover: tier B in 3 turns, 12 requests
+2026-12-22 20:46:15 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts
+2026-12-22 20:46:24 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts done: tier B: JavaScript output changed; guard caps the tier at B
+2026-12-22 20:46:24 IST  [prover]  prover -> gatekeeper: tier B: JavaScript output changed; guard caps the tier at B
+2026-12-22 20:46:24 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts
+2026-12-22 20:46:33 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-explorers-api-response-explorer-ts, headSha 6d6c05610e4a1541e00dd00e46d601121b085c2b
+2026-12-22 20:46:49 IST  [gatekeeper]  pr-opened: prNumber 38
+2026-12-22 20:46:51 IST  [gatekeeper]  opened pull request #38 at 6d6c056
+2026-12-22 20:50:33 IST  [supervisor]  heartbeat
+2026-12-22 20:52:43 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 20:52:45 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 20:52:45 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts done: pull request #38, checks passed, quality gate OK
+2026-12-22 20:52:45 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts
+2026-12-22 20:52:45 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 20:52:47 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 20:52:47 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts done: pull request #38 needs a person: tier B needs review
+2026-12-22 20:52:47 IST  [supervisor]  ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts needs_human: pull request #38 needs a person: tier B needs review
+2026-12-22 20:55:33 IST  [supervisor]  heartbeat
+2026-12-22 21:00:33 IST  [supervisor]  heartbeat
+2026-12-22 21:01:47 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/swagger-explorer.ts
+2026-12-22 21:01:59 IST  [surveyor]  step 1/6 survey: ratchet:noImplicitAny:lib/swagger-explorer.ts done: 4 noImplicitAny errors at 1581aab
+2026-12-22 21:01:59 IST  [surveyor]  surveyor -> planner: 4 noImplicitAny errors at 1581aab
+2026-12-22 21:01:59 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/swagger-explorer.ts
+2026-12-22 21:01:59 IST  [planner]  step 2/6 brief: ratchet:noImplicitAny:lib/swagger-explorer.ts done: brief of 29 lines for lib/swagger-explorer.ts
+2026-12-22 21:01:59 IST  [planner]  planner -> migrator: brief of 29 lines for lib/swagger-explorer.ts
+2026-12-22 21:01:59 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/swagger-explorer.ts
+2026-12-22 21:01:59 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 21:02:00 IST  [migrator]  Tirion session sess_0bdbbebd934ade07 for ratchet:noImplicitAny:lib/swagger-explorer.ts
+2026-12-22 21:02:34 IST  [migrator]  tirion-end: round 0, kind ok, requests 14, denials 2, changed 2
+2026-12-22 21:02:41 IST  [migrator]  tirion-start: round 1, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 21:02:42 IST  [migrator]  Tirion session sess_0bdbbebd934ade07 for ratchet:noImplicitAny:lib/swagger-explorer.ts
+2026-12-22 21:04:09 IST  [migrator]  tirion-end: round 1, kind ok, requests 7, denials 0, changed 2
+2026-12-22 21:04:21 IST  [migrator]  tirion-start: round 2, model gemini-3.5-flash-lite, maxRequests 10
+2026-12-22 21:04:22 IST  [migrator]  Tirion session sess_0bdbbebd934ade07 for ratchet:noImplicitAny:lib/swagger-explorer.ts
+2026-12-22 21:04:33 IST  [migrator]  tirion-end: round 2, kind ok, requests 3, denials 0, changed 2
+2026-12-22 21:04:42 IST  [migrator]  step 3/6 fix: ratchet:noImplicitAny:lib/swagger-explorer.ts done: tier B in 3 turns, 24 requests
+2026-12-22 21:04:42 IST  [migrator]  migrator -> prover: tier B in 3 turns, 24 requests
+2026-12-22 21:04:42 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/swagger-explorer.ts
+2026-12-22 21:04:50 IST  [prover]  step 4/6 prove: ratchet:noImplicitAny:lib/swagger-explorer.ts done: tier B: JavaScript output changed; guard caps the tier at B
+2026-12-22 21:04:50 IST  [prover]  prover -> gatekeeper: tier B: JavaScript output changed; guard caps the tier at B
+2026-12-22 21:04:50 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/swagger-explorer.ts
+2026-12-22 21:04:58 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-noImplicitAny/lib-swagger-explorer-ts, headSha eec62e9bbe4cd846141bbef6d41ca2c01b3d5d1e
+2026-12-22 21:05:03 IST  [gatekeeper]  pr-opened: prNumber 39
+2026-12-22 21:05:04 IST  [gatekeeper]  opened pull request #39 at eec62e9
+2026-12-22 21:05:33 IST  [supervisor]  heartbeat
+2026-12-22 21:06:39 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 21:06:42 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 21:06:42 IST  [gatekeeper]  step 5/6 gate: ratchet:noImplicitAny:lib/swagger-explorer.ts done: pull request #39, checks passed, quality gate OK
+2026-12-22 21:06:42 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/swagger-explorer.ts
+2026-12-22 21:06:42 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 21:06:45 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 21:06:45 IST  [gatekeeper]  step 6/6 promote: ratchet:noImplicitAny:lib/swagger-explorer.ts done: pull request #39 needs a person: tier B needs review
+2026-12-22 21:06:45 IST  [supervisor]  ratchet:noImplicitAny:lib/swagger-explorer.ts needs_human: pull request #39 needs a person: tier B needs review
+2026-12-22 21:10:33 IST  [supervisor]  heartbeat
+2026-12-22 21:15:33 IST  [supervisor]  heartbeat
+2026-12-22 21:15:45 IST  [surveyor]  step 1/6 survey: shortcut:lib/plugin/metadata-loader.ts
+2026-12-22 21:15:51 IST  [surveyor]  step 1/6 survey: shortcut:lib/plugin/metadata-loader.ts done: 4 shortcuts at 1581aab
+2026-12-22 21:15:51 IST  [surveyor]  surveyor -> planner: 4 shortcuts at 1581aab
+2026-12-22 21:15:51 IST  [planner]  step 2/6 brief: shortcut:lib/plugin/metadata-loader.ts
+2026-12-22 21:15:51 IST  [planner]  step 2/6 brief: shortcut:lib/plugin/metadata-loader.ts done: brief of 23 lines for lib/plugin/metadata-loader.ts
+2026-12-22 21:15:51 IST  [planner]  planner -> migrator: brief of 23 lines for lib/plugin/metadata-loader.ts
+2026-12-22 21:15:51 IST  [migrator]  step 3/6 fix: shortcut:lib/plugin/metadata-loader.ts
+2026-12-22 21:15:51 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 21:15:52 IST  [migrator]  Tirion session sess_f2223172c4fead0a for shortcut:lib/plugin/metadata-loader.ts
+2026-12-22 21:16:27 IST  [migrator]  tirion-end: round 0, kind rate_limited, requests 10, denials 1, changed 1
+2026-12-22 21:16:36 IST  [migrator]  step 3/6 fix: shortcut:lib/plugin/metadata-loader.ts done: tier BLOCKED in 1 turn, 10 requests
+2026-12-22 21:16:36 IST  [migrator]  migrator -> prover: tier BLOCKED in 1 turn, 10 requests
+2026-12-22 21:16:36 IST  [prover]  step 4/6 prove: shortcut:lib/plugin/metadata-loader.ts
+2026-12-22 21:16:43 IST  [prover]  step 4/6 prove: shortcut:lib/plugin/metadata-loader.ts done: tier BLOCKED: guard blocked
+2026-12-22 21:16:43 IST  [prover]  prover -> gatekeeper: tier BLOCKED: guard blocked
+2026-12-22 21:16:43 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/plugin/metadata-loader.ts
+2026-12-22 21:16:43 IST  [gatekeeper]  step 5/6 gate: shortcut:lib/plugin/metadata-loader.ts done: no pull request for tier BLOCKED
+2026-12-22 21:16:43 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/plugin/metadata-loader.ts
+2026-12-22 21:16:58 IST  [gatekeeper]  issue: issue 40, created true
+2026-12-22 21:16:58 IST  [gatekeeper]  step 6/6 promote: shortcut:lib/plugin/metadata-loader.ts done: opened issue #40
+2026-12-22 21:16:58 IST  [supervisor]  shortcut:lib/plugin/metadata-loader.ts issue: opened issue #40
+2026-12-22 21:20:34 IST  [supervisor]  heartbeat
+2026-12-22 21:25:34 IST  [supervisor]  heartbeat
+2026-12-22 21:25:58 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts
+2026-12-22 21:26:05 IST  [surveyor]  step 1/6 survey: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts done: 1 strictNullChecks errors at 1581aab
+2026-12-22 21:26:05 IST  [surveyor]  surveyor -> planner: 1 strictNullChecks errors at 1581aab
+2026-12-22 21:26:05 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts
+2026-12-22 21:26:05 IST  [planner]  step 2/6 brief: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts done: brief of 22 lines for lib/utils/validate-global-prefix.util.ts
+2026-12-22 21:26:05 IST  [planner]  planner -> migrator: brief of 22 lines for lib/utils/validate-global-prefix.util.ts
+2026-12-22 21:26:05 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts
+2026-12-22 21:26:05 IST  [migrator]  tirion-start: round 0, model gemini-3.5-flash-lite, maxRequests 15
+2026-12-22 21:26:06 IST  [migrator]  Tirion session sess_ac66ec18ffa9cbca for ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts
+2026-12-22 21:26:07 IST  [migrator]  tirion-end: round 0, kind rate_limited, requests 0, denials 0, changed 0
+2026-12-22 21:26:07 IST  [migrator]  model-out: model gemini-3.5-flash-lite
+2026-12-22 21:26:07 IST  [migrator]  tirion-start: round 0, model gemini-3.1-flash-lite, maxRequests 15
+2026-12-22 21:26:08 IST  [migrator]  Tirion session sess_4c40f9fc12ca154c for ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts
+2026-12-22 21:26:24 IST  [migrator]  tirion-end: round 0, kind ok, requests 5, denials 0, changed 2
+2026-12-22 21:26:35 IST  [migrator]  step 3/6 fix: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts done: tier B in 1 turn, 5 requests
+2026-12-22 21:26:35 IST  [migrator]  migrator -> prover: tier B in 1 turn, 5 requests
+2026-12-22 21:26:35 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts
+2026-12-22 21:26:43 IST  [prover]  step 4/6 prove: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts done: tier B: JavaScript output changed; declaration output changed
+2026-12-22 21:26:43 IST  [prover]  prover -> gatekeeper: tier B: JavaScript output changed; declaration output changed
+2026-12-22 21:26:43 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts
+2026-12-22 21:26:49 IST  [gatekeeper]  pushed: branch strictly/2026-12-22/ratchet-strictNullChecks/lib-utils-validate-global-prefix-util-ts, headSha 1478ad0502773199ddd97eaf6c2bd861ac2bed62
+2026-12-22 21:26:55 IST  [gatekeeper]  pr-opened: prNumber 41
+2026-12-22 21:26:57 IST  [gatekeeper]  opened pull request #41 at 1478ad0
+2026-12-22 21:28:00 IST  [gatekeeper]  checks passed: build-test success, strictly-ratchet success, strictly-proof success
+2026-12-22 21:28:02 IST  [gatekeeper]  quality gate: PASSED
+2026-12-22 21:28:02 IST  [gatekeeper]  step 5/6 gate: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts done: pull request #41, checks passed, quality gate OK
+2026-12-22 21:28:02 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts
+2026-12-22 21:28:02 IST  [gatekeeper]  promotion kernel: reject (failed_receipt)
+2026-12-22 21:28:04 IST  [gatekeeper]  needs_human: reasons tier B needs review
+2026-12-22 21:28:04 IST  [gatekeeper]  step 6/6 promote: ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts done: pull request #41 needs a person: tier B needs review
+2026-12-22 21:28:04 IST  [supervisor]  ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts needs_human: pull request #41 needs a person: tier B needs review
+2026-12-22 21:28:11 IST  [reporter]  the Reporter agent wrote the paragraph in 1 try and 1 model requests (Tirion sess_9da783a147b403e4)
+2026-12-22 21:28:14 IST  [reporter]  morning report sent: https://github.com/abhi-abhi-101/swagger/issues/42
+2026-12-22 21:28:14 IST  [supervisor]  night 2026-12-22 ends: 10 merged, 22 for a person, 5 issues, 0 skipped, 3 errors, 510 model requests

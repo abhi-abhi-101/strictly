@@ -1,0 +1,6 @@
+PASS  events readable: 1218 events
+PASS  chain intact: all hashes valid
+PASS  seq contiguous: seqs valid
+PASS  timestamps monotonic: times valid
+PASS  untouched span: 7h 53m from 2026-12-22 13:35:12 IST to 2026-12-22 21:28:14 IST
+verify-run: PASS
