@@ -8,6 +8,23 @@ The crew runs on Future AGI's Omega: durable workflows that survive a pulled plu
 
 ## What a night looks like
 
+### The official run
+
+The crew ran against [our fork of nestjs/swagger](https://github.com/abhi-abhi-101/swagger) for 7.9 hours, all of them in a row without a person, as `verify-run` shows in [runs/2026-12-22/verify-run.txt](runs/2026-12-22/verify-run.txt). It worked through a queue of 40 items and set 85 more aside for later nights.
+
+| Outcome | Items |
+| --- | --- |
+| Merged on their own (tier A) | 10 |
+| Waiting for a person: tier B | 17 |
+| Waiting for a person: tier A with no SonarQube result | 5 |
+| Issues opened (blocked) | 5 |
+| Ended in an error | 3 |
+| Skipped when a limit was reached | 0 |
+
+It used 511 model requests, 510 for the fixes and one for the report. Two things outside the crew went wrong. SonarQube Cloud had an incident that stopped its pull request analysis for most of the first three hours, so five tier A changes that passed everything else had no quality gate and were left for a person instead of being merged. Three items stopped when the network to GitHub dropped (one DNS failure and two SSH timeouts); the crew logged each one and went on to the next item. The guard also blocked two fixes that added new `any` types ([issue #21](https://github.com/abhi-abhi-101/swagger/issues/21) and [issue #40](https://github.com/abhi-abhi-101/swagger/issues/40)). The morning report is [issue #42](https://github.com/abhi-abhi-101/swagger/issues/42) in the fork, and every event is in [runs/2026-12-22/](runs/2026-12-22/).
+
+### The practice night
+
 A short practice night against [our fork of nestjs/swagger](https://github.com/abhi-abhi-101/swagger) surveyed 126 work items and took the first two:
 
 - `lib/plugin/merge-options.ts`: Tirion typed one callback parameter in a single turn of 3 model requests. The compiled JavaScript and the declarations came out identical (tier A), the fork's CI proved the claim again, SonarQube's quality gate passed, the Omega kernel said promote, and the crew merged [pull request #4](https://github.com/abhi-abhi-101/swagger/pull/4).
@@ -109,6 +126,8 @@ The target, the flags, the limits and the models are set in `strictly.config.jso
 
 - The crew works on `noImplicitAny`, `strictNullChecks` and escape hatches, one file per item, one item at a time.
 - On free model quotas a night has room for about 700 model requests across two models, and "high demand" spells from the provider slow turns down.
+- The gate reads SonarQube's result once, as soon as the target's CI has finished. A late or missing analysis sends the change to a person even when everything else passed, which held back five tier A changes in the official run.
+- Git reaches GitHub over SSH, and a fetch or push that fails ends the item with an error. The crew does not retry it that night.
 - Tier B, C and BLOCKED always need a person. The design had a Reviewer agent that would comment on tier B changes and a dashboard; neither was built. The Planner orders the queue by fixed rules; the check for an agent's proposed order exists, but no agent is wired to it.
 - `verify-run` checks the run log. The promotion ledger cannot show that its last entry was removed, so the morning report records the number of decisions and the hash of the last one.
 

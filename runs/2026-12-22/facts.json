@@ -1,0 +1,1084 @@
+{
+  "night": "2026-12-22",
+  "startedAt": "2026-12-22T08:05:12.541Z",
+  "untouchedHours": 7.9,
+  "untouchedReached": true,
+  "logIntact": true,
+  "counts": {
+    "merged": 10,
+    "needsHuman": 22,
+    "issues": 5,
+    "skipped": 0,
+    "errors": 3,
+    "open": 0
+  },
+  "tiers": {
+    "A": 16,
+    "B": 17,
+    "C": 0,
+    "BLOCKED": 5
+  },
+  "items": [
+    {
+      "id": "ratchet:noImplicitAny:lib/extra/swagger-shim.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/extra/swagger-shim.ts",
+      "status": "needs_human",
+      "reason": "pull request #5 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 5,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/5",
+      "proof": "JavaScript identical, types changed, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 8
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/plugin/utils/ast-utils.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/plugin/utils/ast-utils.ts",
+      "status": "needs_human",
+      "reason": "pull request #6 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 6,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/6",
+      "proof": "JavaScript identical, types changed, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 11
+    },
+    {
+      "id": "shortcut:lib/services/response-object-factory.ts",
+      "job": "shortcut",
+      "path": "lib/services/response-object-factory.ts",
+      "status": "error",
+      "reason": "the gate step failed: push of strictly/2026-12-22/shortcut/lib-services-response-object-factory-ts failed: push-failed: git push failed (exit 128): ssh: Could not resolve hostname github.com: Temporary failure in name resolution\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n",
+      "tier": "A",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 12
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/plugin/utils/module-format.util.ts",
+      "job": "ratchet",
+      "flag": "strictNullChecks",
+      "path": "lib/plugin/utils/module-format.util.ts",
+      "status": "needs_human",
+      "reason": "pull request #7 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 7,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/7",
+      "proof": "JavaScript identical, types identical, guard B",
+      "guard": "B",
+      "findings": [
+        "new non-null assertion (!): 0 -> 1"
+      ],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 4
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/plugin/utils/plugin-utils.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/plugin/utils/plugin-utils.ts",
+      "status": "error",
+      "reason": "the survey step failed: git fetch failed (exit 128): ssh: connect to host github.com port 22: Connection timed out\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 0
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/plugin/visitors/controller-class.visitor.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/plugin/visitors/controller-class.visitor.ts",
+      "status": "needs_human",
+      "reason": "pull request #8 needs a person: the promotion kernel said reject (failed_receipt)",
+      "tier": "A",
+      "prNumber": 8,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/8",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 15
+    },
+    {
+      "id": "shortcut:lib/utils/draft-2020-12-to-oas30.util.ts",
+      "job": "shortcut",
+      "path": "lib/utils/draft-2020-12-to-oas30.util.ts",
+      "status": "needs_human",
+      "reason": "pull request #9 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 9,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/9",
+      "proof": "JavaScript changed, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 25
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/swagger-ui/helpers.ts",
+      "job": "ratchet",
+      "flag": "strictNullChecks",
+      "path": "lib/swagger-ui/helpers.ts",
+      "status": "error",
+      "reason": "the survey step failed: git fetch failed (exit 128): Connection timed out during banner exchange\r\nConnection to 4.186.157.192 port 22 timed out\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 0
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/plugin/visitors/model-class.visitor.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/plugin/visitors/model-class.visitor.ts",
+      "status": "needs_human",
+      "reason": "pull request #10 needs a person: the promotion kernel said reject (failed_receipt)",
+      "tier": "A",
+      "prNumber": 10,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/10",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 11
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/utils/enum.utils.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/utils/enum.utils.ts",
+      "status": "issue",
+      "reason": "opened issue #11",
+      "tier": "BLOCKED",
+      "issueNumber": 11,
+      "proof": "JavaScript changed, types changed, guard clean",
+      "guard": "clean",
+      "findings": [
+        "build: lib/utils/enum.utils.ts went from 0 to 1 errors",
+        "noImplicitAny: lib/utils/enum.utils.ts has 1 errors but is listed in strict-files.json",
+        "emit proof skipped because the item is blocked"
+      ],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 14
+    },
+    {
+      "id": "shortcut:lib/services/standard-schema-openapi.converter.ts",
+      "job": "shortcut",
+      "path": "lib/services/standard-schema-openapi.converter.ts",
+      "status": "issue",
+      "reason": "opened issue #12",
+      "tier": "BLOCKED",
+      "issueNumber": 12,
+      "proof": "JavaScript changed, types changed, guard clean",
+      "guard": "clean",
+      "findings": [
+        "strictNullChecks: lib/services/standard-schema-openapi.converter.ts went from 0 to 1 errors",
+        "emit proof skipped because the item is blocked"
+      ],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 15
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/swagger-ui/swagger-ui.ts",
+      "job": "ratchet",
+      "flag": "strictNullChecks",
+      "path": "lib/swagger-ui/swagger-ui.ts",
+      "status": "needs_human",
+      "reason": "pull request #13 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 13,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/13",
+      "proof": "JavaScript changed, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 15
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/decorators/helpers.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/decorators/helpers.ts",
+      "status": "needs_human",
+      "reason": "pull request #14 needs a person: the promotion kernel said reject (failed_receipt)",
+      "tier": "A",
+      "prNumber": 14,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/14",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 11
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/decorators/api-property.decorator.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/decorators/api-property.decorator.ts",
+      "status": "needs_human",
+      "reason": "pull request #15 needs a person: the promotion kernel said reject (failed_receipt)",
+      "tier": "A",
+      "prNumber": 15,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/15",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 9
+    },
+    {
+      "id": "shortcut:lib/utils/is-date-ctor.util.ts",
+      "job": "shortcut",
+      "path": "lib/utils/is-date-ctor.util.ts",
+      "status": "needs_human",
+      "reason": "pull request #16 needs a person: the promotion kernel said reject (failed_receipt)",
+      "tier": "A",
+      "prNumber": 16,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/16",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 27
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/decorators/api-body.decorator.ts",
+      "job": "ratchet",
+      "flag": "strictNullChecks",
+      "path": "lib/decorators/api-body.decorator.ts",
+      "status": "needs_human",
+      "reason": "pull request #17 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 17,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/17",
+      "proof": "JavaScript identical, types identical, guard B",
+      "guard": "B",
+      "findings": [
+        "new non-null assertion (!): 0 -> 1"
+      ],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 9
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/decorators/api-response.decorator.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/decorators/api-response.decorator.ts",
+      "status": "merged",
+      "reason": "merged pull request #18",
+      "tier": "A",
+      "prNumber": 18,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/18",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 4
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/explorers/api-operation.explorer.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/explorers/api-operation.explorer.ts",
+      "status": "merged",
+      "reason": "merged pull request #19",
+      "tier": "A",
+      "prNumber": 19,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/19",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 14
+    },
+    {
+      "id": "shortcut:lib/utils/built-in-type-schema.util.ts",
+      "job": "shortcut",
+      "path": "lib/utils/built-in-type-schema.util.ts",
+      "status": "merged",
+      "reason": "merged pull request #20",
+      "tier": "A",
+      "prNumber": 20,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/20",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 9
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/decorators/api-header.decorator.ts",
+      "job": "ratchet",
+      "flag": "strictNullChecks",
+      "path": "lib/decorators/api-header.decorator.ts",
+      "status": "issue",
+      "reason": "opened issue #21",
+      "tier": "BLOCKED",
+      "issueNumber": 21,
+      "proof": "JavaScript changed, types changed, guard BLOCKED",
+      "guard": "BLOCKED",
+      "findings": [
+        "new any: 6 -> 8",
+        "strictNullChecks: lib/decorators/api-header.decorator.ts has 1 errors but is listed in strict-files.json",
+        "emit proof skipped because the item is blocked"
+      ],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 16
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/document-builder.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/document-builder.ts",
+      "status": "needs_human",
+      "reason": "pull request #22 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 22,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/22",
+      "proof": "JavaScript identical, types identical, guard B",
+      "guard": "B",
+      "findings": [
+        "new double cast (as unknown as): 1 -> 2"
+      ],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 24
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/services/model-properties-accessor.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/services/model-properties-accessor.ts",
+      "status": "needs_human",
+      "reason": "pull request #23 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 23,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/23",
+      "proof": "JavaScript changed, types identical, guard B",
+      "guard": "B",
+      "findings": [
+        "4 new plain casts (more than 3)"
+      ],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 15
+    },
+    {
+      "id": "shortcut:lib/utils/get-class-extensions.util.ts",
+      "job": "shortcut",
+      "path": "lib/utils/get-class-extensions.util.ts",
+      "status": "needs_human",
+      "reason": "pull request #24 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 24,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/24",
+      "proof": "JavaScript identical, types changed, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 10
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/decorators/api-param.decorator.ts",
+      "job": "ratchet",
+      "flag": "strictNullChecks",
+      "path": "lib/decorators/api-param.decorator.ts",
+      "status": "needs_human",
+      "reason": "pull request #25 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 25,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/25",
+      "proof": "JavaScript changed, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 10
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/type-helpers/deep-partial-type.helper.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/type-helpers/deep-partial-type.helper.ts",
+      "status": "merged",
+      "reason": "merged pull request #26",
+      "tier": "A",
+      "prNumber": 26,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/26",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 11
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/type-helpers/intersection-type.helper.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/type-helpers/intersection-type.helper.ts",
+      "status": "merged",
+      "reason": "merged pull request #27",
+      "tier": "A",
+      "prNumber": 27,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/27",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 18
+    },
+    {
+      "id": "shortcut:lib/utils/get-class-parameters.util.ts",
+      "job": "shortcut",
+      "path": "lib/utils/get-class-parameters.util.ts",
+      "status": "needs_human",
+      "reason": "pull request #28 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 28,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/28",
+      "proof": "JavaScript identical, types changed, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 15
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/decorators/api-query.decorator.ts",
+      "job": "ratchet",
+      "flag": "strictNullChecks",
+      "path": "lib/decorators/api-query.decorator.ts",
+      "status": "needs_human",
+      "reason": "pull request #29 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 29,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/29",
+      "proof": "JavaScript changed, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 11
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/type-helpers/omit-type.helper.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/type-helpers/omit-type.helper.ts",
+      "status": "merged",
+      "reason": "merged pull request #30",
+      "tier": "A",
+      "prNumber": 30,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/30",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 15
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/type-helpers/partial-type.helper.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/type-helpers/partial-type.helper.ts",
+      "status": "merged",
+      "reason": "merged pull request #31",
+      "tier": "A",
+      "prNumber": 31,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/31",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 19
+    },
+    {
+      "id": "shortcut:lib/explorers/api-parameters.explorer.ts",
+      "job": "shortcut",
+      "path": "lib/explorers/api-parameters.explorer.ts",
+      "status": "issue",
+      "reason": "opened issue #32",
+      "tier": "BLOCKED",
+      "issueNumber": 32,
+      "proof": "JavaScript changed, types changed, guard clean",
+      "guard": "clean",
+      "findings": [
+        "build: lib/explorers/api-parameters.explorer.ts went from 0 to 1 errors",
+        "noImplicitAny: lib/explorers/api-parameters.explorer.ts went from 0 to 1 errors",
+        "strictNullChecks: lib/explorers/api-parameters.explorer.ts went from 0 to 1 errors",
+        "emit proof skipped because the item is blocked"
+      ],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 19
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/services/parameter-metadata-accessor.ts",
+      "job": "ratchet",
+      "flag": "strictNullChecks",
+      "path": "lib/services/parameter-metadata-accessor.ts",
+      "status": "needs_human",
+      "reason": "pull request #33 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 33,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/33",
+      "proof": "JavaScript identical, types changed, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 14
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/type-helpers/pick-type.helper.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/type-helpers/pick-type.helper.ts",
+      "status": "merged",
+      "reason": "merged pull request #34",
+      "tier": "A",
+      "prNumber": 34,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/34",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 20
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/utils/reverse-object-keys.util.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/utils/reverse-object-keys.util.ts",
+      "status": "needs_human",
+      "reason": "pull request #35 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 35,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/35",
+      "proof": "JavaScript identical, types changed, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 3
+    },
+    {
+      "id": "shortcut:lib/utils/is-built-in-type.util.ts",
+      "job": "shortcut",
+      "path": "lib/utils/is-built-in-type.util.ts",
+      "status": "merged",
+      "reason": "merged pull request #36",
+      "tier": "A",
+      "prNumber": 36,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/36",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 15
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/services/parameters-metadata-mapper.ts",
+      "job": "ratchet",
+      "flag": "strictNullChecks",
+      "path": "lib/services/parameters-metadata-mapper.ts",
+      "status": "merged",
+      "reason": "merged pull request #37",
+      "tier": "A",
+      "prNumber": 37,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/37",
+      "proof": "JavaScript identical, types identical, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 11
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/explorers/api-response.explorer.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/explorers/api-response.explorer.ts",
+      "status": "needs_human",
+      "reason": "pull request #38 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 38,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/38",
+      "proof": "JavaScript changed, types identical, guard B",
+      "guard": "B",
+      "findings": [
+        "4 new plain casts (more than 3)"
+      ],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 12
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/swagger-explorer.ts",
+      "job": "ratchet",
+      "flag": "noImplicitAny",
+      "path": "lib/swagger-explorer.ts",
+      "status": "needs_human",
+      "reason": "pull request #39 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 39,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/39",
+      "proof": "JavaScript changed, types identical, guard B",
+      "guard": "B",
+      "findings": [
+        "8 new plain casts (more than 3)"
+      ],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 24
+    },
+    {
+      "id": "shortcut:lib/plugin/metadata-loader.ts",
+      "job": "shortcut",
+      "path": "lib/plugin/metadata-loader.ts",
+      "status": "issue",
+      "reason": "opened issue #40",
+      "tier": "BLOCKED",
+      "issueNumber": 40,
+      "proof": "JavaScript changed, types changed, guard BLOCKED",
+      "guard": "BLOCKED",
+      "findings": [
+        "new any: 3 -> 6",
+        "emit proof skipped because the item is blocked"
+      ],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 10
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/utils/validate-global-prefix.util.ts",
+      "job": "ratchet",
+      "flag": "strictNullChecks",
+      "path": "lib/utils/validate-global-prefix.util.ts",
+      "status": "needs_human",
+      "reason": "pull request #41 needs a person: tier B needs review",
+      "tier": "B",
+      "prNumber": 41,
+      "prUrl": "https://github.com/abhi-abhi-101/swagger/pull/41",
+      "proof": "JavaScript changed, types changed, guard clean",
+      "guard": "clean",
+      "findings": [],
+      "repairRounds": 0,
+      "sonarFailed": [],
+      "requests": 5
+    }
+  ],
+  "setAside": [
+    {
+      "id": "ratchet:strictNullChecks:lib/decorators/helpers.ts",
+      "reason": "another item already works on lib/decorators/helpers.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/decorators/api-property.decorator.ts",
+      "reason": "another item already works on lib/decorators/api-property.decorator.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/decorators/api-response.decorator.ts",
+      "reason": "another item already works on lib/decorators/api-response.decorator.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/explorers/api-operation.explorer.ts",
+      "reason": "another item already works on lib/explorers/api-operation.explorer.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/document-builder.ts",
+      "reason": "another item already works on lib/document-builder.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/services/model-properties-accessor.ts",
+      "reason": "another item already works on lib/services/model-properties-accessor.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/type-helpers/intersection-type.helper.ts",
+      "reason": "another item already works on lib/type-helpers/intersection-type.helper.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/explorers/api-response.explorer.ts",
+      "reason": "another item already works on lib/explorers/api-response.explorer.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/plugin/utils/ast-utils.ts",
+      "reason": "another item already works on lib/plugin/utils/ast-utils.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/plugin/utils/plugin-utils.ts",
+      "reason": "another item already works on lib/plugin/utils/plugin-utils.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/plugin/visitors/controller-class.visitor.ts",
+      "reason": "another item already works on lib/plugin/visitors/controller-class.visitor.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/plugin/visitors/model-class.visitor.ts",
+      "reason": "another item already works on lib/plugin/visitors/model-class.visitor.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/services/schema-object-factory.ts",
+      "reason": "another item already works on lib/services/schema-object-factory.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/swagger-explorer.ts",
+      "reason": "another item already works on lib/swagger-explorer.ts tonight"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/swagger-module.ts",
+      "reason": "another item already works on lib/swagger-module.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/plugin/utils/ast-utils.ts",
+      "reason": "another item already works on lib/plugin/utils/ast-utils.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-header.decorator.ts",
+      "reason": "another item already works on lib/decorators/api-header.decorator.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/services/schema-object-factory.ts",
+      "reason": "another item already works on lib/services/schema-object-factory.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/swagger-explorer.ts",
+      "reason": "another item already works on lib/swagger-explorer.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/utils/enum.utils.ts",
+      "reason": "another item already works on lib/utils/enum.utils.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/decorators/helpers.ts",
+      "reason": "another item already works on lib/decorators/helpers.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/plugin/utils/type-reference-to-identifier.util.ts",
+      "reason": "another item already works on lib/plugin/utils/type-reference-to-identifier.util.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/services/model-properties-accessor.ts",
+      "reason": "another item already works on lib/services/model-properties-accessor.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/services/swagger-types-mapper.ts",
+      "reason": "another item already works on lib/services/swagger-types-mapper.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/type-helpers/intersection-type.helper.ts",
+      "reason": "another item already works on lib/type-helpers/intersection-type.helper.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/plugin/visitors/model-class.visitor.ts",
+      "reason": "another item already works on lib/plugin/visitors/model-class.visitor.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-param.decorator.ts",
+      "reason": "another item already works on lib/decorators/api-param.decorator.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/document-builder.ts",
+      "reason": "another item already works on lib/document-builder.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/services/parameter-metadata-accessor.ts",
+      "reason": "another item already works on lib/services/parameter-metadata-accessor.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/swagger-module.ts",
+      "reason": "another item already works on lib/swagger-module.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/type-helpers/mapped-types.utils.ts",
+      "reason": "another item already works on lib/type-helpers/mapped-types.utils.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/plugin/utils/plugin-utils.ts",
+      "reason": "another item already works on lib/plugin/utils/plugin-utils.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-property.decorator.ts",
+      "reason": "another item already works on lib/decorators/api-property.decorator.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/swagger-scanner.ts",
+      "reason": "another item already works on lib/swagger-scanner.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/type-helpers/deep-partial-type.helper.ts",
+      "reason": "another item already works on lib/type-helpers/deep-partial-type.helper.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/plugin/visitors/controller-class.visitor.ts",
+      "reason": "another item already works on lib/plugin/visitors/controller-class.visitor.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/plugin/visitors/abstract.visitor.ts",
+      "reason": "another item already works on lib/plugin/visitors/abstract.visitor.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-query.decorator.ts",
+      "reason": "another item already works on lib/decorators/api-query.decorator.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-response.decorator.ts",
+      "reason": "another item already works on lib/decorators/api-response.decorator.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/type-helpers/omit-type.helper.ts",
+      "reason": "another item already works on lib/type-helpers/omit-type.helper.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/type-helpers/partial-type.helper.ts",
+      "reason": "another item already works on lib/type-helpers/partial-type.helper.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/type-helpers/pick-type.helper.ts",
+      "reason": "another item already works on lib/type-helpers/pick-type.helper.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/explorers/api-operation.explorer.ts",
+      "reason": "another item already works on lib/explorers/api-operation.explorer.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/explorers/api-response.explorer.ts",
+      "reason": "another item already works on lib/explorers/api-response.explorer.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-body.decorator.ts",
+      "reason": "another item already works on lib/decorators/api-body.decorator.ts tonight"
+    },
+    {
+      "id": "shortcut:lib/utils/reverse-object-keys.util.ts",
+      "reason": "another item already works on lib/utils/reverse-object-keys.util.ts tonight"
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/swagger-module.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/type-helpers/mapped-types.utils.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/strip-dynamic-defaults.util.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/services/swagger-types-mapper.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "ratchet:noImplicitAny:lib/services/schema-object-factory.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/interfaces/open-api-spec.interface.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/explorers/api-callbacks.explorer.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-hide-property.decorator.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/plugin/utils/type-reference-to-identifier.util.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/swagger-transformer.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/plugin/visitors/abstract.visitor.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/remove-dangling-links.util.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "ratchet:strictNullChecks:lib/swagger-scanner.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/services/response-object-mapper.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/wrap-ref-in-all-of.util.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/merge-and-uniq.util.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/nullable-to-oas31.util.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/plugin/index.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/interfaces/swagger-document-options.interface.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/apply-example-max-depth.util.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/generate-schema.util.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/plugin/visitors/readonly.visitor.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-extension.decorator.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/interfaces/schema-object-metadata.interface.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/sort-object-lexicographically.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/remove-undefined-keys.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/interfaces/swagger-custom-options.interface.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-callbacks.decorator.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/interfaces/swagger-ui-options.interface.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/interfaces/module-route.interface.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/get-global-prefix.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-extra-models.decorator.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/assign-two-levels-deep.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-security.decorator.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/plugin/compiler-plugin.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/plugin/merge-options.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/services/mimetype-content-wrapper.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/utils/extend-metadata.util.ts",
+      "reason": "over the night's cap of 40 items"
+    },
+    {
+      "id": "shortcut:lib/decorators/api-operation.decorator.ts",
+      "reason": "over the night's cap of 40 items"
+    }
+  ],
+  "modelRequests": 510,
+  "tirionSessions": 76,
+  "restarts": [],
+  "sonarRepairs": {
+    "items": 0,
+    "rounds": 0,
+    "merged": 0
+  },
+  "strictFilesAdded": [
+    {
+      "flag": "noImplicitAny",
+      "files": 7
+    },
+    {
+      "flag": "strictNullChecks",
+      "files": 1
+    }
+  ],
+  "promotions": {
+    "decisions": 32,
+    "chainValid": true,
+    "lastHash": "d33c1df45ce87223a5a7195ea6a4382f0490c9e65ce0d817fadef6df41dad57d"
+  },
+  "failures": [
+    {
+      "cause": "the survey step failed",
+      "count": 2,
+      "example": "ratchet:noImplicitAny:lib/plugin/utils/plugin-utils.ts: the survey step failed: git fetch failed (exit 128): ssh: connect to host github.com port 22: Connection timed out\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n"
+    },
+    {
+      "cause": "the gate step failed",
+      "count": 1,
+      "example": "shortcut:lib/services/response-object-factory.ts: the gate step failed: push of strictly/2026-12-22/shortcut/lib-services-response-object-factory-ts failed: push-failed: git push failed (exit 128): ssh: Could not resolve hostname github.com: Temporary failure in name resolution\r\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n"
+    }
+  ]
+}
