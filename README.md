@@ -139,6 +139,12 @@ The target, the flags, the limits and the models are set in `strictly.config.jso
 - **GitHub Actions** runs the CI here and in the target fork.
 - **Gemini text-to-speech** made the demo video's voice-over, and **Whisper** checked it against the script.
 
+## Contributors
+
+- [abhi-abhi-101](https://github.com/abhi-abhi-101)
+- [Ayush-1574](https://github.com/Ayush-1574)
+- [101Vaibhav04](https://github.com/101Vaibhav04)
+
 ## Licence
 
 MIT. The example target is a fork of [nestjs/swagger](https://github.com/nestjs/swagger), which is MIT licensed.
