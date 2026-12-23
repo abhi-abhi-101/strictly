@@ -124,12 +124,12 @@ The target, the flags, the limits and the models are set in `strictly.config.jso
 
 ## Limitations
 
-- The crew works on `noImplicitAny`, `strictNullChecks` and escape hatches, one file per item, one item at a time.
-- On free model quotas a night has room for about 700 model requests across two models, and "high demand" spells from the provider slow turns down.
-- The gate reads SonarQube's result once, as soon as the target's CI has finished. A late or missing analysis sends the change to a person even when everything else passed, which held back five tier A changes in the official run.
-- Git reaches GitHub over SSH, and a fetch or push that fails ends the item with an error. The crew does not retry it that night.
-- Tier B, C and BLOCKED always need a person. The design had a Reviewer agent that would comment on tier B changes and a dashboard; neither was built. The Planner orders the queue by fixed rules; the check for an agent's proposed order exists, but no agent is wired to it.
-- `verify-run` checks the run log. The promotion ledger cannot show that its last entry was removed, so the morning report records the number of decisions and the hash of the last one.
+- The crew handles `noImplicitAny`, `strictNullChecks` and escape hatches, one file at a time.
+- Free model quotas allow about 700 model requests a night, and busy spells at the provider slow turns down.
+- A late or missing SonarQube analysis sends a change to a person; five tier A changes were held back this way in the official run.
+- A failed git fetch or push ends the item with an error, and it is not retried that night.
+- Tier B, C and BLOCKED always need a person. The planned Reviewer agent and dashboard were not built, and the Planner uses fixed rules.
+- The promotion ledger cannot show that its last entry was removed, so the morning report records the decision count and the last hash.
 
 ## Tools used
 
