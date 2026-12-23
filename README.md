@@ -123,11 +123,8 @@ The target, the flags, the limits and the models are set in `strictly.config.jso
 - `npm run plug-test -- --fake-tirion` runs the pull-the-plug test on your machine without a model.
 
 ## Limitations
-
-- The crew handles `noImplicitAny`, `strictNullChecks` and escape hatches, one file at a time.
 - Free model quotas allow about 700 model requests a night, and busy spells at the provider slow turns down.
 - A late or missing SonarQube analysis sends a change to a person; five tier A changes were held back this way in the official run.
-- Tier B, C and BLOCKED always need a person. The planned Reviewer agent and dashboard were not built, and the Planner uses fixed rules.
 - The promotion ledger cannot show that its last entry was removed, so the morning report records the decision count and the last hash.
 
 ## Tools used
