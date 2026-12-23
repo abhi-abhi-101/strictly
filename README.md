@@ -2,6 +2,8 @@
 
 Strictly is an overnight crew that makes a TypeScript codebase stricter while nobody is at the keyboard.
 
+- **SonarQube Cloud:** https://sonarcloud.io/project/overview?id=agentic-coders_strictly
+
 Each night it takes files that fail a stricter compiler flag (`noImplicitAny`, `strictNullChecks`) or that hide type errors behind escape hatches (`any`, `@ts-ignore`, casts). Tirion fixes them one file at a time. The crew then proves that each fix leaves the compiled JavaScript unchanged, and merges only what it can prove and what the target's own CI and SonarQube agree with. Everything else goes to a person with the evidence attached, and a morning report says what happened and why.
 
 The crew runs on Future AGI's Omega: durable workflows that survive a pulled plug, and the promotion kernel with its hash-chained ledger. Tirion is the only thing that writes code, both in the target repository at night and in this repository: all of Strictly's code was written in headless Tirion sessions, listed one by one in [docs/tirion-log.md](docs/tirion-log.md).
@@ -112,6 +114,7 @@ npm test
 | `npm run report -- --night <night>` | Writes the morning report for a night again |
 | `npm run verify-run -- runs/<night>` | Checks a run log |
 | `npm run plug-test -- --fake-tirion` | Kills a night halfway and checks that it recovers |
+| `npm run plug-test` | The same test with the real Tirion, which has to be installed and signed in |
 
 The target, the flags, the limits and the models are set in `strictly.config.json`. [docs/night-ops.md](docs/night-ops.md) is the checklist for starting, watching and stopping a night.
 
