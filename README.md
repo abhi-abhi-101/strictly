@@ -137,7 +137,7 @@ The target, the flags, the limits and the models are set in `strictly.config.jso
 - **Omega** (`@future-agi/omega-core`) is the runtime for the workflows, the night epochs, the Tirion subagent runs and the promotion kernel.
 - **SonarQube Cloud** analyses both repositories and gates every crew pull request.
 - **GitHub Actions** runs the CI here and in the target fork.
-
+- **Gemini text-to-speech** made the demo video's voice-over, and **Whisper** checked it against the script.
 
 ## Licence
 
